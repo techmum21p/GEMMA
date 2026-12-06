@@ -55,7 +55,10 @@ async def attach_second_opinion(
     if result.get("is_fallback"):
         return result
     try:
-        opinion = await asyncio.wait_for(get_second_opinion(patient_data), timeout)
+        # asyncio.timeout runs inline (wait_for would spawn a new task that can
+        # lose ollama_lock to a prefetch task created earlier).
+        async with asyncio.timeout(timeout):
+            opinion = await get_second_opinion(patient_data)
         primary = result.get("triage_level")
         if opinion is None or primary not in LEVEL_ORDER:
             return result
@@ -68,7 +71,8 @@ async def attach_second_opinion(
         }
         if relation != "agree":
             logger.info(
-                f"second-opinion disagreement: gemma4={primary} medgemma2={opinion['level']}"
+                f"second-opinion disagreement: gemma4={primary} "
+                f"medgemma2={opinion['level']} reason={opinion['reason'][:200]!r}"
             )
     except Exception as e:
         logger.warning(f"second opinion skipped: {e}")

@@ -145,3 +145,24 @@ console.log(JSON.stringify(out));
 """
     res = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True)
     assert res.stdout.strip() == "[true,true,true,true,true,true,true,true]"
+
+
+def test_slow_second_opinion_route_keeps_level():
+    import asyncio
+
+    async def slow(_patient):
+        await asyncio.sleep(1)
+        return {"level": "RED", "reason": "r"}
+
+    real = __import__("app.services.second_opinion_service", fromlist=["x"]).attach_second_opinion
+
+    async def short_attach(patient_data, result, timeout=60.0):
+        return await real(patient_data, result, timeout=0.05)
+
+    with patch("app.api.routes.triage.run_triage", AsyncMock(return_value=_result())), \
+         patch("app.services.second_opinion_service.get_second_opinion", new=slow), \
+         patch("app.api.routes.triage.attach_second_opinion", side_effect=short_attach):
+        r = client.post("/api/triage", data=FORM)
+    assert r.status_code == 200
+    assert r.json()["triage_level"] == "YELLOW"
+    assert r.json()["second_opinion"] is None

@@ -130,3 +130,20 @@ async def test_attach_never_changes_triage_level(second):
     with patch(GEN, new=AsyncMock(return_value=raw)):
         out = await svc.attach_second_opinion({"chief_complaint": "x"}, result)
     assert out["triage_level"] == "YELLOW"
+
+
+@pytest.mark.asyncio
+async def test_slow_second_opinion_times_out_inline():
+    async def slow(_patient):
+        await asyncio.sleep(1)
+        return {"level": "RED", "reason": "r"}
+
+    with patch.object(svc, "get_second_opinion", new=slow):
+        loop = asyncio.get_running_loop()
+        t = loop.time()
+        out = await svc.attach_second_opinion(
+            {"chief_complaint": "x"}, {"triage_level": "YELLOW"}, timeout=0.05
+        )
+    assert loop.time() - t < 0.5
+    assert out["second_opinion"] is None
+    assert out["triage_level"] == "YELLOW"

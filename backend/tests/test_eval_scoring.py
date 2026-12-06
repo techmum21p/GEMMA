@@ -181,5 +181,5 @@ def test_second_opinion_cli_smoke(tmp_path, monkeypatch, capsys):
     code = ev.main(["second-opinion", "--baseline", str(baseline)])
     out = capsys.readouterr().out
     assert "GATE:" in out and "skipped" in out
-    assert code in (0, 1)
+    assert code == 0
     assert list((tmp_path / "out").glob("second-opinion-*.json"))

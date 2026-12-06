@@ -40,7 +40,7 @@ Both models run locally via **Ollama** — zero cloud dependency.
 
 ### Second opinion
 
-After Gemma 4 sets the triage level, MedGemma 2 independently rates the same patient. If it rates the patient as more urgent, the result screen shows an amber notice with its one-line reason. It never changes the triage level, is skipped if it fails or times out, and adds about 2 seconds per triage call on a warm model. See `docs/ai_pipeline.md` for details.
+After Gemma 4 sets the triage level, MedGemma 2 independently rates the same patient. If it rates the patient as more urgent, the result screen shows an amber notice with its one-line reason. It never changes the triage level, is skipped if it fails or times out, and adds about 2 s when both models stay loaded in memory (about 17 GB); on machines that cannot hold both, each triage also pays a model reload, which slows the second opinion and the next Gemma 4 call (see the RAM note in the README requirements and troubleshooting sections). In the 56-case evaluation it caught 3 of Gemma 4's 4 misses (2 of 3 RED misses) with 0 false alerts across the 52 cases Gemma 4 got right. This is a single run on cases written by the assistant and reviewed by the product owner (clinician sign-off still pending); it feeds Stage 1a input only (no follow-up answers), and `red-atypical-mi` was missed by both models (both said YELLOW). See `docs/ai_pipeline.md` for details.
 
 ## Tech Stack
 

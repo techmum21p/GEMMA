@@ -224,9 +224,9 @@ Before calling MedGemma, `enrich_triage()` filters out placeholder conditions (`
 
 MedGemma 2 rates the same patient data independently. It never sees Gemma 4's output. The result is attached to the response as `second_opinion` (`level`, `reason`, `relation`, `flag`). `flag` is true only when MedGemma 2 rates the patient as more urgent than Gemma 4. The second opinion never changes `triage_level`; it only drives an amber notice on the result screen ("A second AI model rated this patient as more urgent (RED). Review carefully before deciding.") with the model's one-line reason. It is skipped for `is_fallback` results, and any failure or timeout (60 s) leaves `second_opinion` as null without affecting the triage response.
 
-**Evaluation (56 cases):** catch rate 0.75, 0 false alerts.
+**Evaluation (56 cases):** the second opinion caught 3 of Gemma 4's 4 misses (catch rate 0.75; 2 of the 3 RED misses) and raised 0 false alerts across the 52 cases Gemma 4 got right. Caveats: a single run; the cases were written by the assistant and reviewed by the product owner (clinician sign-off still pending); the eval feeds Stage 1a input only (no follow-up answers); `red-atypical-mi` was missed by both models (both said YELLOW).
 
-**Added latency:** about 2 seconds per triage call on a warm model (1.9 s mean in the eval; 2.0 s measured live). The Gemma 4 call itself takes about 85-100 s on the development laptop. Live end-to-end checks: 86 s for a case where both models agreed, 101 s for a case where the second opinion flagged RED against Gemma 4's YELLOW.
+**Added latency:** about 2 s when both models stay loaded in memory (about 17 GB); on machines that cannot hold both, each triage also pays a model reload, which slows the second opinion and the next Gemma 4 call (see the RAM note in the README requirements and troubleshooting sections) (1.9 s mean in the eval; 2.0 s measured live). The Gemma 4 call itself takes about 85-100 s on the development laptop. Live end-to-end checks: 86 s for a case where both models agreed, 101 s for a case where the second opinion flagged RED against Gemma 4's YELLOW.
 
 ---
 
