@@ -56,3 +56,10 @@ async def test_enrich_call_arguments():
     assert kw["json_mode"] is True
     assert kw["think"] is False
     assert kw["options"] == {"temperature": 0.1, "num_ctx": 4096, "num_predict": 2048}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("text", ["", "  "])
+async def test_enrich_empty_text_returns_empty(text):
+    with patch(GEN, new=AsyncMock(return_value=text)):
+        assert await enrich_mod.enrich_triage(TRIAGE) == []
