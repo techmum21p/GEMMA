@@ -2,11 +2,11 @@
 MedGemma PDF Enrichment Service.
 
 After Gemma 4 produces the final triage assessment (Stage 2a), this service
-uses MedGemma 4B to generate compact clinical consult notes for each
+uses MedGemma 2 (via medgemma_client) to generate compact clinical consult notes for each
 differential diagnosis. These notes appear in the physician section of the
 handoff PDF and are intended for the receiving doctor, not the BHW.
 
-MedGemma 4B is a medically fine-tuned variant of Gemma optimised for
+MedGemma is a medically fine-tuned variant of Gemma optimised for
 clinical language and medical imaging tasks. It is used here specifically
 for its clinical note generation capability — Gemma 4 E4B handles all
 primary triage reasoning because it outperforms MedGemma on general
@@ -24,11 +24,9 @@ import logging
 import re
 import time
 
-import httpx
-
 from app.core.config import settings
 from app.prompts.triage_prompt import build_medgemma_enrichment_prompt
-from app.services import ollama_lock
+from app.services import medgemma_client
 
 logger = logging.getLogger(__name__)
 
@@ -70,33 +68,24 @@ async def enrich_triage(triage_output: dict) -> list[dict]:
 
     t0 = time.perf_counter()
     try:
-        async with ollama_lock.get():
-            async with httpx.AsyncClient(timeout=180.0) as client:
-                resp = await client.post(
-                    f"{settings.OLLAMA_BASE_URL}/api/generate",
-                    json={
-                        "model": settings.MEDGEMMA_MODEL,
-                        "prompt": prompt,
-                        "stream": False,
-                        "format": "json",
-                        "options": {"temperature": 0.1, "num_ctx": 4096, "num_predict": 2048},
-                    },
-                )
-                resp.raise_for_status()
-                raw = resp.json().get("response", "").strip()
-                if not raw:
-                    raise ValueError("Empty response from MedGemma enrichment")
-
-                data = json.loads(raw)
-                enrichments = data.get("enrichments", data) if isinstance(data, dict) else data
-                if isinstance(enrichments, list):
-                    elapsed = time.perf_counter() - t0
-                    logger.info(
-                        f"  ✓ PDF enrichment complete in {elapsed:.2f}s — "
-                        f"{len(enrichments)} condition(s) enriched with clinical notes"
-                    )
-                    return enrichments
-                raise ValueError(f"Unexpected enrichment format: {type(enrichments)}")
+        raw = await medgemma_client.generate(
+            model=settings.MEDGEMMA_MODEL,
+            prompt=prompt,
+            json_mode=True,
+            think=False,
+            options={"temperature": 0.1, "num_ctx": 4096, "num_predict": 2048},
+            timeout=180.0,
+        )
+        data = json.loads(raw)
+        enrichments = data.get("enrichments", data) if isinstance(data, dict) else data
+        if isinstance(enrichments, list):
+            elapsed = time.perf_counter() - t0
+            logger.info(
+                f"  ✓ PDF enrichment complete in {elapsed:.2f}s — "
+                f"{len(enrichments)} condition(s) enriched with clinical notes"
+            )
+            return enrichments
+        raise ValueError(f"Unexpected enrichment format: {type(enrichments)}")
 
     except Exception as e:
         elapsed = time.perf_counter() - t0
