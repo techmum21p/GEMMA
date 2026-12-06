@@ -4,7 +4,7 @@
 
 GEMMA uses two models with strictly separated roles:
 
-- **MedGemma 4B** (`medgemma:4b`) — visual specialist (Stage 0) and clinical enricher (PDF time). When an image is present, it produces structured observations and a confidence-rated visual impression. At PDF generation, it annotates each confirmed diagnosis with physician-facing workup and escalation notes.
+- **MedGemma 2 E4B** (`medgemma2:e4b`) — visual specialist (Stage 0) and clinical enricher (PDF time). When an image is present, it produces structured observations and a confidence-rated visual impression. At PDF generation, it annotates each confirmed diagnosis with physician-facing workup and escalation notes.
 - **Gemma 4 E4B** (`gemma4:e4b`) — the sole clinical decision-maker. It reads all available evidence, runs red-flag checks, ranks conditions, assigns the triage level, writes the SOAP note, and generates follow-up questions. It is the only model that outputs a triage level.
 
 The two models never call each other. MedGemma's output is structured text that gets parsed and injected into Gemma 4's prompt as a labeled evidence block. Gemma 4 is then explicitly instructed to reason about how much weight to give each component based on confidence.
@@ -276,10 +276,10 @@ BHW generates PDF
 ## Why Gemma 4 as the Clinical Reasoner
 
 **MedGemma's strength is vision, not multi-factor text reasoning.**
-MedGemma 4B is fine-tuned on medical images — radiology, pathology, dermatology. Its Stage 0 Visual Impressions are genuinely useful clinical hypotheses when confidence is HIGH. But roughly half of GEMMA's triage cases will have no photo at all, and for those cases there is no reason to expect a 4B vision model to outperform a larger general model on complex multi-factor clinical reasoning.
+MedGemma 2 E4B is a medically tuned vision-language model. Its Stage 0 Visual Impressions are genuinely useful clinical hypotheses when confidence is HIGH. On the MedQA benchmark it now scores higher than Gemma 4 E4B (82.3 vs 74.0, per Google's model card; MedGemma 1.5 4B scored 69.1). Gemma 4 nonetheless stays the primary reasoner by design: roughly half of GEMMA's triage cases have no photo at all, and the Taglish triage pipeline (prompts, JSON schema, fallback handling) was built and validated around Gemma 4's general reasoning and instruction following.
 
 **The triage prompt is extremely instruction-heavy.**
-The Gemma 4 system prompt runs ~100 lines: a 7-step ordered reasoning process, red-flag condition lists with hard escalation rules, few-shot examples (stroke vs hypertensive urgency), differential diagnosis rules, SOAP note format constraints with field-by-field language rules (Taglish vs English per field), and a structured JSON schema. Gemma 4 E4B follows long, complex instruction sets reliably and produces well-formed JSON. Running this on MedGemma 4B would produce more frequent format failures, worse instruction following, and more fallbacks.
+The Gemma 4 system prompt runs ~100 lines: a 7-step ordered reasoning process, red-flag condition lists with hard escalation rules, few-shot examples (stroke vs hypertensive urgency), differential diagnosis rules, SOAP note format constraints with field-by-field language rules (Taglish vs English per field), and a structured JSON schema. Gemma 4 E4B follows long, complex instruction sets reliably and produces well-formed JSON. Switching the primary role to MedGemma 2 E4B would require re-validating this prompt and could bring more frequent format failures and more fallbacks.
 
 **Confidence gating makes the vision contribution safe.**
 MedGemma's Visual Impression now does name conditions — but Gemma 4 is the gatekeeper. A HIGH-confidence impression gets heavy weight; a LOW-confidence one is explicitly labeled weak context. This means a blurry or irrelevant field photo cannot push a misdiagnosis — Gemma 4 will downweight it by design. The architecture makes the failure mode of a poor image safe rather than dangerous.

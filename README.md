@@ -32,7 +32,7 @@ All data stays on the device. No account needed. Works without internet after fi
 | Model | Role |
 |---|---|
 | **Gemma 4 E4B** (`gemma4:e4b`) | Primary clinical reasoning — triage level, SOAP note, differential diagnosis, follow-up questions |
-| **MedGemma 4B** (`medgemma:4b`) | Medical image analysis (wounds, rashes, lesions) + physician-facing PDF clinical notes |
+| **MedGemma 2 E4B** (`medgemma2:e4b`) | Medical image analysis (wounds, rashes, lesions) + physician-facing PDF clinical notes |
 
 Both models run locally via **Ollama** — zero cloud dependency.
 
@@ -58,9 +58,11 @@ Both models run locally via **Ollama** — zero cloud dependency.
 |---|---|---|
 | Python | 3.11+ | 3.12 recommended |
 | Ollama | Latest | Must be running before starting GEMMA |
-| RAM | 16 GB | 24 GB recommended — both models must fit in memory alongside the OS |
-| Storage | ~8 GB free | ~3 GB for `gemma4:e4b`, ~4 GB for `medgemma:4b` |
+| RAM | 24 GB | Running both models together needs about 17 GB of RAM free, in addition to the OS |
+| Storage | ~18 GB free | ~9.6 GB for `gemma4:e4b`, ~7.5 GB for `medgemma2:e4b` |
 | OS | Windows 10/11 or macOS 12+ | Linux also works |
+
+MedGemma 2 is distributed under the HAI-DEF Terms of Use.
 
 ---
 
@@ -86,11 +88,11 @@ brew install ollama
 
 ### 3. Pull the AI models
 
-This is a one-time download (~7 GB total). Make sure you're on WiFi.
+This is a one-time download (~17 GB total). Make sure you're on WiFi.
 
 ```bash
 ollama pull gemma4:e4b
-ollama pull medgemma:4b
+ollama pull medgemma2:e4b
 ```
 
 Verify both are ready:
@@ -131,7 +133,7 @@ Open `.env` and fill in your values:
 ```env
 OLLAMA_BASE_URL=http://localhost:11434
 GEMMA_MODEL=gemma4:e4b
-MEDGEMMA_MODEL=medgemma:4b
+MEDGEMMA_MODEL=medgemma2:e4b
 DATABASE_URL=sqlite+aiosqlite:///./gemma.db
 
 APP_HOST=0.0.0.0
@@ -182,7 +184,7 @@ Open **Command Prompt** or **PowerShell**:
 
 ```powershell
 ollama pull gemma4:e4b
-ollama pull medgemma:4b
+ollama pull medgemma2:e4b
 ```
 
 Verify both are ready:
@@ -229,7 +231,7 @@ Open `.env` in Notepad or any editor and fill in your values:
 ```env
 OLLAMA_BASE_URL=http://localhost:11434
 GEMMA_MODEL=gemma4:e4b
-MEDGEMMA_MODEL=medgemma:4b
+MEDGEMMA_MODEL=medgemma2:e4b
 DATABASE_URL=sqlite+aiosqlite:///./gemma.db
 
 APP_HOST=0.0.0.0
@@ -423,7 +425,8 @@ All settings are in `backend/.env`. See `backend/.env.example` for the full temp
 |---|---|---|
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama API base URL |
 | `GEMMA_MODEL` | `gemma4:e4b` | Primary reasoning model |
-| `MEDGEMMA_MODEL` | `medgemma:4b` | Image analysis + PDF enrichment model |
+| `MEDGEMMA_MODEL` | `medgemma2:e4b` | Image analysis + PDF enrichment model |
+| `MEDGEMMA_IMAGE_MODEL` | *(empty)* | Optional override for image analysis only (e.g. `medgemma:4b`); empty uses `MEDGEMMA_MODEL` |
 | `DATABASE_URL` | `sqlite+aiosqlite:///./gemma.db` | SQLite database path |
 | `APP_HOST` | `0.0.0.0` | Server bind host (`0.0.0.0` allows LAN/hotspot access) |
 | `APP_PORT` | `8000` | Server port |
@@ -459,7 +462,7 @@ taskkill /PID <PID> /F
 **Slow inference / model loading**
 - First inference after startup loads the model into RAM — expect 30–60 seconds
 - Subsequent calls are faster (model stays loaded in Ollama)
-- 24 GB RAM is recommended — on 16 GB machines, both models competing for memory alongside the OS will cause significant slowdowns or swap. Close all other applications.
+- 24 GB RAM is recommended — both models together need about 17 GB, so on 16 GB machines they compete for memory alongside the OS will cause significant slowdowns or swap. Close all other applications.
 
 **PDF opens blank on mobile**
 - Tap the **"↗ All Pages"** button in the PDF viewer header to open it in a new tab
@@ -538,4 +541,4 @@ GEMMA/
 ---
 
 *GEMMA — Guided Emergency & Medical Management Assistant*
-*Built with Gemma 4 E4B + MedGemma 4B via Ollama*
+*Built with Gemma 4 E4B + MedGemma 2 E4B via Ollama*
