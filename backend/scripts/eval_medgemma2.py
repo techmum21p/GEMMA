@@ -10,6 +10,7 @@ from scripts.eval_scoring import (
     IMAGE_FALLBACK_TEXT,
     score_image_case,
     summarize_image_records,
+    triage_exit_code,
     summarize_triage_records,
 )
 
@@ -102,7 +103,10 @@ async def _run_triage(limit: int | None) -> int:
     print(f"Wrote {_write_output('triage', {'summary': summary, 'results': results})}")
     if summary['errors'] or summary['fallbacks']:
         print(f"WARNING: {summary['errors']} error(s) and {summary['fallbacks']} fallback(s) excluded from accuracy (scored {summary['n']} of {len(results)}).", file=sys.stderr)
-    return 1 if summary['errors'] else 0
+    code = triage_exit_code(summary, len(results))
+    if code and not summary['errors']:
+        print("ERROR: no cases were scored (all fell back); is Ollama reachable?", file=sys.stderr)
+    return code
 
 
 def main(argv: list[str] | None = None) -> int:

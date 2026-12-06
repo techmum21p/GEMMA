@@ -47,7 +47,7 @@ No GPU, cloud account, API key, Docker, or dependency chain. Ollama ships as a s
 
 For Barangay Platero, this matters enormously. The person setting up is not a DevOps engineer — it may be the BHW supervisor or a municipal health volunteer. Ollama's zero-configuration setup means the entire AI backend is running in under ten minutes by anyone who can follow a README. No inference server to configure, no CUDA driver conflicts, no firewall rules. The models are on disk, Ollama serves them, and GEMMA calls them — locally, offline, and reliably.
 
-On tested hardware (24GB RAM, Apple M4, no discrete GPU), a full Gemma 4 E4B triage inference completes in 35–40 seconds — well within the consultation window, and fast enough that the BHW can record vitals while the model reasons. For Windows deployment, 24GB RAM is the recommended minimum — both models resident need about 17GB of RAM, so 16GB leaves insufficient headroom with OS overhead.
+On tested hardware (24GB RAM, Apple M4, no discrete GPU), a full Gemma 4 E4B triage inference completes in 35–40 seconds — well within the consultation window, and fast enough that the BHW can record vitals while the model reasons. For Windows deployment, 24GB RAM is the minimum — both models resident need about 17GB of RAM, so 16GB leaves insufficient headroom with OS overhead.
 
 ---
 

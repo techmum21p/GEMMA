@@ -29,7 +29,7 @@ Both inputs pass the selected file to `_processImageFile()` in `camera.js`, whic
 
 **Trigger:** BHW captures or uploads a photo at intake. Runs before any triage call.
 **File:** `app/services/image_service.py` → `analyze_image()`
-**Call:** Direct `httpx` POST to Ollama `/api/generate` with base64 image array. Temperature 0.1. No lock acquired (intentional — runs before the triage lock window).
+**Call:** `medgemma_client.generate` (Ollama `/api/generate` with base64 image array, temperature 0.1, `think: false`). The client takes `ollama_lock` itself, so Stage 0 can wait behind a background enrichment prefetch.
 
 MedGemma receives the base64-encoded image and the chief complaint. Its system prompt (`IMAGE_SYSTEM_PROMPT` in `image_prompt.py`) instructs it to output **exactly four labeled sections**:
 
@@ -219,9 +219,9 @@ Before calling MedGemma, `enrich_triage()` filters out placeholder conditions (`
 
 ## Concurrency
 
-Both `_call_gemma()` (Stages 1a and 2a) and `enrich_triage()` (PDF enrichment) acquire `ollama_lock` before posting to Ollama — a shared asyncio semaphore in `app/services/ollama_lock.py` that prevents concurrent model calls from queuing up against a single local Ollama instance.
+`_call_gemma()` (Stages 1a and 2a) and `medgemma_client.generate` (Stage 0 image analysis and PDF enrichment) acquire `ollama_lock` before posting to Ollama — a shared asyncio semaphore in `app/services/ollama_lock.py` that prevents concurrent model calls from queuing up against a single local Ollama instance.
 
-`analyze_image()` (Stage 0) does **not** acquire the lock. This is intentional: image analysis is a one-shot call that completes before the triage lock window opens, and not acquiring it here prevents a deadlock if image analysis and a concurrent triage are running.
+`analyze_image()` (Stage 0) goes through `medgemma_client.generate`, which takes the lock and sends `think: false`. A Stage 0 call may therefore queue behind an in-flight enrichment prefetch (and vice versa); calls are serialised, one model at a time.
 
 ---
 

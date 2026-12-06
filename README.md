@@ -462,7 +462,7 @@ taskkill /PID <PID> /F
 **Slow inference / model loading**
 - First inference after startup loads the model into RAM — expect 30–60 seconds
 - Subsequent calls are faster (model stays loaded in Ollama)
-- 24 GB RAM is recommended — both models together need about 17 GB, so on 16 GB machines they compete for memory alongside the OS will cause significant slowdowns or swap. Close all other applications.
+- 24 GB RAM is the minimum — both models together need about 17 GB, so on 16 GB machines they compete with the OS for memory, causing significant slowdowns or swap. Close all other applications.
 
 **PDF opens blank on mobile**
 - Tap the **"↗ All Pages"** button in the PDF viewer header to open it in a new tab

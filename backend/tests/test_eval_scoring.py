@@ -104,3 +104,11 @@ def test_image_records_exclude_errors():
           "findings": IMAGE_FALLBACK_TEXT}
     s = summarize_image_records([good, err, fb])
     assert s == {"n": 1, "category_rate": 1.0, "condition_rate": 1.0, "errors": 2}
+
+
+def test_triage_exit_code():
+    from scripts.eval_scoring import triage_exit_code
+    assert triage_exit_code({"errors": 1, "n": 3}, 4) == 1
+    assert triage_exit_code({"errors": 0, "n": 0}, 4) == 1
+    assert triage_exit_code({"errors": 0, "n": 0}, 0) == 0
+    assert triage_exit_code({"errors": 0, "n": 3}, 4) == 0

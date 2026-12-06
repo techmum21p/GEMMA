@@ -2,7 +2,7 @@
 Prompt templates for the GEMMA AI triage pipeline.
 
 This module contains all system prompts and prompt-builder functions used by
-Gemma 4 E4B and MedGemma 4B.  The design philosophy is that clinical
+Gemma 4 E4B and MedGemma 2.  The design philosophy is that clinical
 reasoning rules live here — not scattered across service code — making them
 easy for a domain expert to audit and iterate.
 

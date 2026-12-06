@@ -2,7 +2,7 @@
 MedGemma Image Analysis Service — Stage 0 of the GEMMA triage pipeline.
 
 When a BHW takes a field photo (wound, rash, eye condition, etc.), this
-service sends the base64-encoded image to MedGemma 4B via Ollama's
+service sends the base64-encoded image to MedGemma 2 (the configured model) via Ollama's
 multimodal /api/generate endpoint. MedGemma produces a structured four-
 section report: Category, Observations, Visual Impression, and Confidence.
 
@@ -27,6 +27,8 @@ from app.services import medgemma_client
 
 logger = logging.getLogger(__name__)
 
+IMAGE_FALLBACK_TEXT = "Hindi ma-analyze ang larawan. Mangyaring ilarawan ng BHW ang nakita."
+
 
 def _encode_image(image_path: str) -> str:
     """Read an image file and return its base64-encoded string for the Ollama images array."""
@@ -36,7 +38,7 @@ def _encode_image(image_path: str) -> str:
 
 async def analyze_image(image_path: str, chief_complaint: str, model: str | None = None) -> str:
     """
-    Stage 0: Send a field photo to MedGemma 4B for visual assessment.
+    Stage 0: Send a field photo to MedGemma 2 (the configured model) for visual assessment.
 
     Posts the image as a base64 array to Ollama's multimodal /api/generate
     endpoint. MedGemma returns a structured plain-text report with four
@@ -88,4 +90,4 @@ async def analyze_image(image_path: str, chief_complaint: str, model: str | None
     except Exception as e:
         elapsed = time.perf_counter() - t0
         logger.error(f"  ✗ Stage 0 failed after {elapsed:.2f}s: {e}")
-        return "Hindi ma-analyze ang larawan. Mangyaring ilarawan ng BHW ang nakita."
+        return IMAGE_FALLBACK_TEXT

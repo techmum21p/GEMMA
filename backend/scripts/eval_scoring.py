@@ -1,5 +1,6 @@
 """Pure scoring helpers for the MedGemma 2 evaluation harness (no I/O)."""
 from app.prompts.triage_prompt import _parse_medgemma_findings
+from app.services.image_service import IMAGE_FALLBACK_TEXT
 
 _SEVERITY = {"GREEN": 0, "YELLOW": 1, "RED": 2}
 
@@ -48,7 +49,6 @@ def score_triage(results: list[dict]) -> dict:
     }
 
 
-IMAGE_FALLBACK_TEXT = "Hindi ma-analyze ang larawan. Mangyaring ilarawan ng BHW ang nakita."
 
 
 def summarize_triage_records(records: list[dict]) -> dict:
@@ -82,3 +82,12 @@ def summarize_image_records(records: list[dict]) -> dict:
     summary = summarize_image(good)
     summary["errors"] = len(records) - len(good)
     return summary
+
+
+def triage_exit_code(summary: dict, total_cases: int) -> int:
+    """Non-zero if any case errored, or nothing was scored despite having cases."""
+    if summary.get("errors"):
+        return 1
+    if total_cases > 0 and summary.get("n", 0) == 0:
+        return 1
+    return 0

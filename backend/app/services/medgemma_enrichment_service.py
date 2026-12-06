@@ -9,9 +9,8 @@ handoff PDF and are intended for the receiving doctor, not the BHW.
 MedGemma is a medically fine-tuned variant of Gemma optimised for
 clinical language and medical imaging tasks. It is used here specifically
 for its clinical note generation capability — Gemma 4 E4B handles all
-primary triage reasoning because it outperforms MedGemma on general
-clinical reasoning benchmarks (MedQA: Gemma 3 27B 85.3% vs MedGemma 4B
-69.1%). MedGemma's strength is specialist clinical documentation.
+primary triage reasoning by design, with MedGemma 2 E4B as the
+specialist for clinical documentation and image findings.
 
 Enrichment runs as a background prefetch (enrichment_cache.py) triggered
 immediately after Stage 2a completes, so PDF generation is near-instant.

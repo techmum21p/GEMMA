@@ -1,7 +1,7 @@
 """
 MedGemma image prompt templates — Stage 0 of the GEMMA triage pipeline.
 
-IMAGE_SYSTEM_PROMPT instructs MedGemma 4B to produce a structured four-section
+IMAGE_SYSTEM_PROMPT instructs MedGemma 2 to produce a structured four-section
 report from a field photograph taken by a BHW.  The four sections are:
 
   Category        — one of WOUND | SKIN | EYE | ORAL | MUSCULOSKELETAL |
