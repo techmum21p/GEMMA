@@ -1,14 +1,17 @@
-"""Evaluation CLI. Run from backend/: python -m scripts.eval_medgemma2 <images|triage> ..."""
+"""Evaluation CLI. Run from backend/: python -m scripts.eval_medgemma2 <images|triage|second-opinion> ..."""
 import argparse
 import asyncio
 import json
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
 from scripts.eval_scoring import (
     IMAGE_FALLBACK_TEXT,
     score_image_case,
+    score_second_opinion,
+    second_opinion_gate,
     summarize_image_records,
     triage_exit_code,
     summarize_triage_records,
@@ -109,6 +112,67 @@ async def _run_triage(limit: int | None) -> int:
     return code
 
 
+def _newest_baseline() -> Path | None:
+    for path in sorted(OUT_DIR.glob("triage-*.json"), reverse=True):
+        try:
+            if "results" in json.loads(path.read_text(encoding="utf-8")):
+                return path
+        except (OSError, ValueError):
+            continue
+    return None
+
+
+async def _run_second_opinion(baseline_arg: str | None) -> int:
+    from app.services.second_opinion_service import LEVEL_ORDER, get_second_opinion
+
+    baseline_path = Path(baseline_arg) if baseline_arg else _newest_baseline()
+    if baseline_path is None or not baseline_path.exists():
+        print("ERROR: no baseline triage file found (run the triage subcommand first or pass --baseline).", file=sys.stderr)
+        return 1
+    baseline = {r["id"]: r for r in json.loads(baseline_path.read_text(encoding="utf-8"))["results"]}
+    cases = [c for c in _load("triage_cases.json") if c.get("signed_off")]
+    print(f"Baseline: {baseline_path}")
+
+    records, skipped = [], 0
+    print(f"  {'id':<26}{'expected':<9}{'gemma4':<8}{'medgemma2':<10}")
+    for case in cases:
+        base = baseline.get(case["id"])
+        if not base or base.get("error") or base.get("is_fallback") or base.get("actual") not in LEVEL_ORDER:
+            skipped += 1
+            print(f"  {case['id']:<26}skipped (no scored baseline record)")
+            continue
+        patient = {
+            "chief_complaint": case["chief_complaint"], "age": case["age"], "sex": case["sex"],
+            "bp": case["bp"], "temperature": case["temperature"], "heart_rate": None, "spo2": None,
+            "followup_answers": None, "initial_assessment": None, "image_findings": None,
+        }
+        start = time.perf_counter()
+        opinion = await get_second_opinion(patient)
+        seconds = time.perf_counter() - start
+        second = opinion["level"] if opinion else None
+        rec = {"id": case["id"], "expected": case["expected_level"], "primary": base["actual"],
+               "second": second, "seconds": round(seconds, 2)}
+        records.append(rec)
+        if second is not None and LEVEL_ORDER[second] > LEVEL_ORDER[rec["primary"]]:
+            flag = "ALERT" if LEVEL_ORDER[rec["primary"]] < LEVEL_ORDER[rec["expected"]] else "false alert"
+        else:
+            flag = "-"
+        print(f"  {case['id']:<26}{rec['expected']:<9}{rec['primary']:<8}{str(second):<10}{flag}")
+
+    if skipped:
+        print(f"Skipped {skipped} case(s) without a scored baseline record.")
+    summary = score_second_opinion(records)
+    summary["skipped"] = skipped
+    passed = second_opinion_gate(summary)
+    print(json.dumps(summary, indent=2))
+    print(f"GATE: {'PASS' if passed else 'FAIL'}")
+    print(f"Wrote {_write_output('second-opinion', {'baseline': str(baseline_path), 'summary': summary, 'gate_pass': passed, 'results': records})}")
+    if not records:
+        print("ERROR: nothing was scored.", file=sys.stderr)
+        return 1
+    return 0 if passed else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="eval_medgemma2")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -116,9 +180,13 @@ def main(argv: list[str] | None = None) -> int:
     pi.add_argument("--models", nargs="+", default=["medgemma:4b", "medgemma2:e4b"])
     pt = sub.add_parser("triage", help="run Gemma 4 triage over cases")
     pt.add_argument("--limit", type=int, default=None, help="only run the first N cases")
+    ps = sub.add_parser("second-opinion", help="evaluate the MedGemma 2 second opinion against a triage baseline")
+    ps.add_argument("--baseline", default=None, help="triage-*.json baseline (default: newest with results)")
     args = p.parse_args(argv)
     if args.cmd == "images":
         return asyncio.run(_run_images(args.models))
+    if args.cmd == "second-opinion":
+        return asyncio.run(_run_second_opinion(args.baseline))
     return asyncio.run(_run_triage(args.limit))
 
 

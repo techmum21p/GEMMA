@@ -112,3 +112,74 @@ def test_triage_exit_code():
     assert triage_exit_code({"errors": 0, "n": 0}, 4) == 1
     assert triage_exit_code({"errors": 0, "n": 0}, 0) == 0
     assert triage_exit_code({"errors": 0, "n": 3}, 4) == 0
+
+
+from scripts.eval_scoring import score_second_opinion, second_opinion_gate  # noqa: E402
+
+
+def _so(i, expected, primary, second, seconds=1.0):
+    return {"id": i, "expected": expected, "primary": primary, "second": second, "seconds": seconds}
+
+
+def test_score_second_opinion_counts():
+    s = score_second_opinion([
+        _so("a", "RED", "YELLOW", "RED"),
+        _so("b", "RED", "YELLOW", "YELLOW"),
+        _so("c", "GREEN", "GREEN", "YELLOW"),
+        _so("d", "YELLOW", "YELLOW", "YELLOW"),
+        _so("e", "RED", "RED", None),
+    ])
+    assert s["n"] == 4
+    assert s["no_opinion"] == 1
+    assert s["primary_misses"] == 2
+    assert s["caught"] == 1
+    assert s["catch_rate"] == 0.5
+    assert s["red_misses"] == 2
+    assert s["red_caught"] == 1
+    assert s["primary_ok"] == 2
+    assert s["false_alerts"] == 1
+    assert s["false_alert_rate"] == 0.5
+
+
+def test_score_second_opinion_no_misses():
+    s = score_second_opinion([_so("a", "RED", "RED", "RED"), _so("b", "GREEN", "GREEN", "GREEN")])
+    assert s["primary_misses"] == 0
+    assert s["catch_rate"] == 0.0
+    assert second_opinion_gate(s) is False
+
+
+def test_gate_thresholds():
+    base = {"primary_misses": 4, "catch_rate": 0.5, "false_alert_rate": 0.15, "no_opinion": 0, "n": 10}
+    assert second_opinion_gate(base) is True
+    assert second_opinion_gate({**base, "catch_rate": 0.49}) is False
+    assert second_opinion_gate({**base, "false_alert_rate": 0.16}) is False
+    assert second_opinion_gate({**base, "no_opinion": 2, "n": 8}) is False
+
+
+def test_score_second_opinion_empty():
+    s = score_second_opinion([])
+    assert s["n"] == 0 and s["no_opinion"] == 0 and s["catch_rate"] == 0.0
+    assert s["false_alert_rate"] == 0.0 and s["mean_seconds"] == 0.0
+
+
+def test_second_opinion_cli_smoke(tmp_path, monkeypatch, capsys):
+    import scripts.eval_medgemma2 as ev
+    import app.services.second_opinion_service as so
+
+    cases = [c for c in ev._load("triage_cases.json") if c.get("signed_off")][:2]
+    baseline = tmp_path / "triage-x.json"
+    baseline.write_text(json.dumps({"summary": {}, "results": [
+        {"id": cases[0]["id"], "expected": cases[0]["expected_level"], "actual": "GREEN"},
+        {"id": cases[1]["id"], "expected": cases[1]["expected_level"], "actual": None, "error": "boom"},
+    ]}))
+    monkeypatch.setattr(ev, "OUT_DIR", tmp_path / "out")
+
+    async def fake(_patient):
+        return {"level": "RED", "reason": "x"}
+
+    monkeypatch.setattr(so, "get_second_opinion", fake)
+    code = ev.main(["second-opinion", "--baseline", str(baseline)])
+    out = capsys.readouterr().out
+    assert "GATE:" in out and "skipped" in out
+    assert code in (0, 1)
+    assert list((tmp_path / "out").glob("second-opinion-*.json"))

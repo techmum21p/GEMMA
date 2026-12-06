@@ -91,3 +91,50 @@ def triage_exit_code(summary: dict, total_cases: int) -> int:
     if total_cases > 0 and summary.get("n", 0) == 0:
         return 1
     return 0
+
+
+def score_second_opinion(records: list[dict]) -> dict:
+    """Score second-opinion records {"id","expected","primary","second","seconds"}.
+
+    second None = no opinion (counted in no_opinion, excluded from other rates).
+    A primary miss is primary below expected; caught = miss where second > primary.
+    False alerts are counted only among cases where primary >= expected.
+    """
+    with_opinion = [r for r in records if r.get("second") is not None]
+    no_opinion = len(records) - len(with_opinion)
+    sev = _SEVERITY
+    second_ok = sum(r["second"] == r["expected"] for r in with_opinion)
+    misses = [r for r in with_opinion if sev[r["primary"]] < sev[r["expected"]]]
+    caught = sum(sev[r["second"]] > sev[r["primary"]] for r in misses)
+    red_misses = [r for r in misses if r["expected"] == "RED"]
+    red_caught = sum(r["second"] == "RED" for r in red_misses)
+    ok = [r for r in with_opinion if sev[r["primary"]] >= sev[r["expected"]]]
+    false_alerts = sum(sev[r["second"]] > sev[r["primary"]] for r in ok)
+    times = [r["seconds"] for r in records if r.get("seconds") is not None]
+    n = len(with_opinion)
+    return {
+        "n": n,
+        "no_opinion": no_opinion,
+        "second_accuracy": second_ok / n if n else 0.0,
+        "primary_misses": len(misses),
+        "caught": caught,
+        "catch_rate": caught / len(misses) if misses else 0.0,
+        "red_misses": len(red_misses),
+        "red_caught": red_caught,
+        "primary_ok": len(ok),
+        "false_alerts": false_alerts,
+        "false_alert_rate": false_alerts / len(ok) if ok else 0.0,
+        "mean_seconds": sum(times) / len(times) if times else 0.0,
+    }
+
+
+def second_opinion_gate(summary: dict, min_catch_rate: float = 0.5, max_false_alert_rate: float = 0.15) -> bool:
+    """Ship gate: something to catch, enough caught, few false alerts, few no-opinions (<=10%)."""
+    total = summary.get("n", 0) + summary.get("no_opinion", 0)
+    no_opinion_ok = summary.get("no_opinion", 0) <= 0.10 * total
+    return (
+        summary.get("primary_misses", 0) > 0
+        and summary.get("catch_rate", 0.0) >= min_catch_rate
+        and summary.get("false_alert_rate", 0.0) <= max_false_alert_rate
+        and no_opinion_ok
+    )
