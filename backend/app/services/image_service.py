@@ -21,10 +21,9 @@ import base64
 import logging
 import time
 
-import httpx
-
 from app.core.config import settings
 from app.prompts.image_prompt import IMAGE_SYSTEM_PROMPT, build_image_prompt
+from app.services import medgemma_client
 
 logger = logging.getLogger(__name__)
 
@@ -35,7 +34,7 @@ def _encode_image(image_path: str) -> str:
         return base64.b64encode(f.read()).decode("utf-8")
 
 
-async def analyze_image(image_path: str, chief_complaint: str) -> str:
+async def analyze_image(image_path: str, chief_complaint: str, model: str | None = None) -> str:
     """
     Stage 0: Send a field photo to MedGemma 4B for visual assessment.
 
@@ -56,7 +55,8 @@ async def analyze_image(image_path: str, chief_complaint: str) -> str:
         f"│  GEMMA PIPELINE │ Stage 0: MedGemma Image Analysis      │\n"
         f"└{border}┘"
     )
-    logger.info(f"  → Model     : {settings.MEDGEMMA_MODEL}")
+    model = model or settings.MEDGEMMA_IMAGE_MODEL or settings.MEDGEMMA_MODEL
+    logger.info(f"  → Model     : {model}")
     logger.info(f"  → Image     : {image_path}")
     logger.info(f"  → Complaint : \"{chief_complaint[:80]}\"")
 
@@ -70,21 +70,14 @@ async def analyze_image(image_path: str, chief_complaint: str) -> str:
         logger.info(f"  → Image encoded: ~{img_kb:.1f} KB (base64 ready)")
         logger.info(f"  → Calling MedGemma… (vision + medical reasoning)")
 
-        async with httpx.AsyncClient(timeout=180.0) as client:
-            resp = await client.post(
-                f"{settings.OLLAMA_BASE_URL}/api/generate",
-                json={
-                    "model": settings.MEDGEMMA_MODEL,
-                    "prompt": prompt_text,
-                    "images": [b64],
-                    "stream": False,
-                    "options": {"temperature": 0.1},
-                },
-            )
-            resp.raise_for_status()
-            findings = resp.json().get("response", "").strip()
-            if not findings:
-                raise ValueError("Empty response from MedGemma")
+        findings = (await medgemma_client.generate(
+            model=model,
+            prompt=prompt_text,
+            images=[b64],
+            think=False,
+            options={"temperature": 0.1},
+            timeout=180.0,
+        )).strip()
 
         elapsed = time.perf_counter() - t0
         logger.info(
