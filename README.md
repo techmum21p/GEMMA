@@ -59,7 +59,7 @@ Both models run locally via **Ollama** — zero cloud dependency.
 | Python | 3.11+ | 3.12 recommended |
 | Ollama | Latest | Must be running before starting GEMMA |
 | RAM | 24 GB | Running both models together needs about 17 GB of RAM free, in addition to the OS |
-| Storage | ~18 GB free | ~9.6 GB for `gemma4:e4b`, ~7.5 GB for `medgemma2:e4b` |
+| Storage | ~21 GB free | ~9.6 GB for `gemma4:e4b`, ~7.5 GB for `medgemma2:e4b`, ~3.3 GB for `medgemma:4b` |
 | OS | Windows 10/11 or macOS 12+ | Linux also works |
 
 MedGemma 2 is distributed under the HAI-DEF Terms of Use.
@@ -88,7 +88,7 @@ brew install ollama
 
 ### 3. Pull the AI models
 
-This is a one-time download (~17 GB total). Make sure you're on WiFi.
+This is a one-time download (~21 GB total). Make sure you're on WiFi.
 
 ```bash
 ollama pull gemma4:e4b
