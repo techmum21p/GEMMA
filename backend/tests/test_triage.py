@@ -237,3 +237,17 @@ def test_test_fallback_endpoint_empty_body():
     })
     assert res.status_code == 200
     assert res.json()["is_fallback"] is True
+
+
+@pytest.mark.asyncio
+async def test_triage_stages_use_configured_temperature(monkeypatch):
+    from app.core.config import settings
+    monkeypatch.setattr(settings, "GEMMA_TEMPERATURE", 0.2, raising=False)
+    mock = AsyncMock(return_value=VALID_RESPONSE)
+    with patch("app.services.triage_service._call_gemma", new=mock), \
+         patch("app.services.enrichment_cache.prefetch"):
+        await run_triage(dict(SAMPLE_PATIENT))
+        await run_triage({**SAMPLE_PATIENT, "followup_answers": {"q": "a"}})
+    assert mock.await_count == 2
+    for call in mock.await_args_list:
+        assert call.kwargs["temperature"] == 0.2

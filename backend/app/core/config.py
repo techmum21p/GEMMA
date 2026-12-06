@@ -20,6 +20,7 @@ class Settings(BaseSettings):
 
     OLLAMA_BASE_URL: str = "http://localhost:11434"
     GEMMA_MODEL: str = "gemma4:e4b"
+    GEMMA_TEMPERATURE: float = 1.0  # Gemma 4 triage stages 1a and 2a
     MEDGEMMA_MODEL: str = "medgemma2:e4b"
     MEDGEMMA_IMAGE_MODEL: str = "medgemma:4b"  # image stage only; empty = use MEDGEMMA_MODEL
     DATABASE_URL: str = "sqlite+aiosqlite:///./gemma.db"

@@ -361,7 +361,7 @@ async def _run_initial_triage(patient_data: dict) -> dict:
     t0 = time.perf_counter()
     try:
         triage_prompt = build_gemma4_triage_prompt(patient_data)
-        raw = await _call_gemma(triage_prompt, num_predict=4096, num_ctx=8192, temperature=1.0)
+        raw = await _call_gemma(triage_prompt, num_predict=4096, num_ctx=8192, temperature=settings.GEMMA_TEMPERATURE)
 
         parse_t0 = time.perf_counter()
         result = _parse_triage_json(raw)
@@ -400,7 +400,7 @@ async def _run_refined_triage(patient_data: dict) -> dict:
     t0 = time.perf_counter()
     try:
         triage_prompt = build_gemma4_triage_prompt(patient_data)
-        raw = await _call_gemma(triage_prompt, num_predict=4096, num_ctx=8192, temperature=1.0)
+        raw = await _call_gemma(triage_prompt, num_predict=4096, num_ctx=8192, temperature=settings.GEMMA_TEMPERATURE)
 
         parse_t0 = time.perf_counter()
         result = _parse_triage_json(raw)
