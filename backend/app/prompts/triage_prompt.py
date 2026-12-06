@@ -357,8 +357,11 @@ def build_patient_context(patient_data: dict) -> str:
     parts = []
 
     demo = []
-    if patient_data.get("age"):
-        demo.append(f"Age: {patient_data['age']} years old")
+    age = patient_data.get("age")
+    if age is not None and age != "":
+        # Age 0 is a real value: an infant under 1 year old (not "missing")
+        suffix = " (infant, under 1 year)" if str(age) == "0" else ""
+        demo.append(f"Age: {age} years old{suffix}")
     if patient_data.get("sex"):
         sex_label = "Male" if patient_data["sex"] == "M" else "Female" if patient_data["sex"] == "F" else patient_data["sex"]
         demo.append(f"Sex: {sex_label}")

@@ -79,7 +79,7 @@ def _build_fallback_with_patient_data(patient_data: dict) -> dict:
         vitals.append(f"HR: {patient_data['heart_rate']} bpm")
     if patient_data.get("spo2"):
         vitals.append(f"SpO2: {patient_data['spo2']}%")
-    if patient_data.get("age"):
+    if patient_data.get("age") is not None and patient_data.get("age") != "":
         vitals.append(f"Age: {patient_data['age']}")
     if patient_data.get("sex"):
         vitals.append(f"Sex: {patient_data['sex']}")
@@ -341,7 +341,7 @@ async def _run_initial_triage(patient_data: dict) -> dict:
     """
     _stage_header("Stage 1a", "Initial Triage Assessment — Gemma 4 E4B")
     complaint = (patient_data.get("chief_complaint") or "")[:80]
-    age = patient_data.get("age") or "?"
+    age = patient_data.get("age") if patient_data.get("age") is not None else "?"
     sex = patient_data.get("sex") or "?"
     vitals = []
     if patient_data.get("bp"):

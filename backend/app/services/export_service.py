@@ -79,7 +79,7 @@ def generate_excel_report(shift: dict, patients: list[dict]) -> str:
             "#": i,
             "Petsa at Oras": time_str,
             "Pangalan": p.get("name") or "—",
-            "Edad": p.get("age") or "—",
+            "Edad": p.get("age") if p.get("age") is not None else "—",
             "Kasarian": p.get("sex") or "—",
             "Chief Complaint": p.get("chief_complaint", ""),
             "Triage Level": p.get("triage_level", ""),

@@ -416,7 +416,7 @@ async function simulateAIFailure() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         chief_complaint: complaint,
-        age: parseInt(document.getElementById('input-age')?.value) || null,
+        age: Number.isNaN(parseInt(document.getElementById('input-age')?.value)) ? null : parseInt(document.getElementById('input-age').value),
         sex: sexEl ? sexEl.value : null,
         bp: bp || null,
         temperature: document.getElementById('input-temp')?.value.trim() || null,
@@ -546,7 +546,8 @@ async function proceedToSummary() {
 
   const complaint = readComplaint();
   const name      = document.getElementById('input-name').value.trim() || null;
-  const age       = parseInt(document.getElementById('input-age').value) || null;
+  const ageParsed = parseInt(document.getElementById('input-age').value);
+  const age       = Number.isNaN(ageParsed) ? null : ageParsed;  // 0 = infant, a real age
   const address   = document.getElementById('input-address').value.trim() || null;
   const bpSysP = document.getElementById('input-bp-sys')?.value.trim() || '';
   const bpDiaP = document.getElementById('input-bp-dia')?.value.trim() || '';
@@ -562,7 +563,7 @@ async function proceedToSummary() {
 
   // Age chip
   const chipAge = document.getElementById('chip-age');
-  if (age) { chipAge.textContent = `${age}y`; chipAge.classList.remove('hidden'); }
+  if (age !== null && age !== undefined) { chipAge.textContent = `${age}y`; chipAge.classList.remove('hidden'); }
   else chipAge.classList.add('hidden');
 
   // Sex chip
@@ -846,7 +847,7 @@ function renderPatientLog() {
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-3 h-3 rounded-full flex-shrink-0 ${dotColors[p.triage_level] || 'bg-yellow-400'}"></div>
           <span class="font-semibold text-sm truncate">${p.name || 'Anonymous'}</span>
-          ${p.age ? `<span class="text-xs text-gray-400 flex-shrink-0">${p.age}${p.sex || ''}</span>` : ''}
+          ${p.age !== null && p.age !== undefined ? `<span class="text-xs text-gray-400 flex-shrink-0">${p.age}${p.sex || ''}</span>` : ''}
         </div>
         <span class="text-xs text-gray-400 flex-shrink-0">${timeStr}</span>
       </div>

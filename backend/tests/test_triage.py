@@ -251,3 +251,36 @@ async def test_triage_stages_use_configured_temperature(monkeypatch):
     assert mock.await_count == 2
     for call in mock.await_args_list:
         assert call.kwargs["temperature"] == 0.2
+
+
+# ── Infant age 0 must reach the model and the fallback note ─────────────────
+
+def test_patient_context_keeps_age_zero_for_infants():
+    from app.prompts.triage_prompt import build_patient_context
+    ctx = build_patient_context({"chief_complaint": "lagnat at ayaw dumede", "age": 0, "sex": "M"})
+    assert "Age: 0 years old" in ctx
+    assert "infant" in ctx.lower()
+
+
+def test_patient_context_omits_age_when_missing():
+    from app.prompts.triage_prompt import build_patient_context
+    assert "Age:" not in build_patient_context({"chief_complaint": "ubo", "age": None})
+
+
+def test_fallback_soap_keeps_age_zero():
+    from app.services.triage_service import _build_fallback_with_patient_data
+    result = _build_fallback_with_patient_data({"chief_complaint": "lagnat", "age": 0, "sex": "F"})
+    assert "Age: 0" in result["soap_summary"]["O"]
+    assert result["is_fallback"] is True
+
+
+def test_fallback_soap_omits_age_when_missing():
+    from app.services.triage_service import _build_fallback_with_patient_data
+    result = _build_fallback_with_patient_data({"chief_complaint": "lagnat", "age": None})
+    assert "Age" not in result["soap_summary"]["O"]
+
+
+def test_build_patient_data_keeps_age_zero_from_form():
+    from app.api.routes.triage import _build_patient_data
+    assert _build_patient_data("lagnat", age="0")["age"] == 0
+    assert _build_patient_data("lagnat", age="")["age"] is None

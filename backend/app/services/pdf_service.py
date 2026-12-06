@@ -156,7 +156,7 @@ def _build_html(patient: dict, bhw_name: str) -> str:
     age     = patient.get("age")
     sex_raw = patient.get("sex")
     sex     = {"M": "Male", "F": "Female"}.get(sex_raw, "—") if sex_raw else "—"
-    age_sex = f"{age or '—'} y/o / {sex}"
+    age_sex = f"{'—' if age is None else age} y/o / {sex}"
     address = patient.get("address") or "—"
     status  = patient.get("status") or "Pending"
 
@@ -516,7 +516,7 @@ def _generate_with_reportlab(patient: dict, bhw_name: str, pdf_path: str, enrich
 
     info_tbl = Table([
         [Paragraph("Name",         LBL), Paragraph(e(name),  VAL),
-         Paragraph("Age / Sex",    LBL), Paragraph(f"{age or '—'} y/o / {sex}", VAL)],
+         Paragraph("Age / Sex",    LBL), Paragraph(f"{'—' if age is None else age} y/o / {sex}", VAL)],
         [Paragraph("Address",      LBL), Paragraph(e(address), VAL),
          Paragraph("Date &amp; Time", LBL), Paragraph(e(ts_str), VAL)],
         [Paragraph("BHW on Duty",  LBL), Paragraph(e(bhw_name), VAL),
