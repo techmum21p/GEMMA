@@ -71,3 +71,36 @@ def test_triage_cases_file_valid():
     assert all(c["expected_level"] in {"RED", "YELLOW", "GREEN"} for c in cases)
     assert all(c["signed_off"] is False for c in cases)
     assert sum(c["expected_level"] == "RED" for c in cases) >= 6
+
+
+from scripts.eval_scoring import (  # noqa: E402
+    IMAGE_FALLBACK_TEXT,
+    summarize_image_records,
+    summarize_triage_records,
+)
+
+
+def test_triage_records_exclude_errors_and_fallbacks():
+    s = summarize_triage_records([
+        {"id": "a", "expected": "RED", "actual": "RED"},
+        {"id": "b", "expected": "YELLOW", "actual": None, "error": "boom"},
+        {"id": "c", "expected": "RED", "actual": "YELLOW", "is_fallback": True},
+        {"id": "d", "expected": "GREEN", "actual": None},
+    ])
+    assert s["n"] == 1 and s["accuracy"] == 1.0 and s["red_missed"] == 0
+    assert s["errors"] == 2 and s["fallbacks"] == 1
+
+
+def test_triage_outage_only_run():
+    recs = [{"id": str(i), "expected": "RED", "actual": None, "error": "down"} for i in range(3)]
+    s = summarize_triage_records(recs)
+    assert s["n"] == 0 and s["accuracy"] == 0.0 and s["errors"] == 3 and s["red_missed"] == 0
+
+
+def test_image_records_exclude_errors():
+    good = {"score": {"category_match": True, "condition_hit": True, "confidence": "HIGH"}, "findings": "x"}
+    err = {"score": None, "error": "model not found"}
+    fb = {"score": {"category_match": False, "condition_hit": False, "confidence": None},
+          "findings": IMAGE_FALLBACK_TEXT}
+    s = summarize_image_records([good, err, fb])
+    assert s == {"n": 1, "category_rate": 1.0, "condition_rate": 1.0, "errors": 2}

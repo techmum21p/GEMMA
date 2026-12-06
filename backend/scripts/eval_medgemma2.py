@@ -6,7 +6,12 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from scripts.eval_scoring import score_image_case, score_triage, summarize_image
+from scripts.eval_scoring import (
+    IMAGE_FALLBACK_TEXT,
+    score_image_case,
+    summarize_image_records,
+    summarize_triage_records,
+)
 
 DATA_DIR = Path(__file__).resolve().parent / "eval_data"
 OUT_DIR = Path(__file__).resolve().parent / "eval_out"
@@ -33,23 +38,31 @@ async def _run_images(models: list[str]) -> int:
 
     report: dict = {}
     for model in models:
-        scores, details = [], []
+        details = []
         for case in cases:
+            rec: dict = {"id": case["id"]}
             try:
                 findings = await analyze_image(case["path"], case["chief_complaint"], model=model)
-                score = score_image_case(findings, case["expected_category"], case["expected_conditions"])
-            except Exception as exc:  # keep going; record the failure
-                findings, score = f"ERROR: {exc}", {"category_match": False, "condition_hit": False, "confidence": None}
-            scores.append(score)
-            details.append({"id": case["id"], "score": score, "findings": findings})
-        report[model] = {"summary": summarize_image(scores), "cases": details}
+                if findings.strip() == IMAGE_FALLBACK_TEXT:
+                    rec["error"] = "analyze_image returned its failure fallback"
+                else:
+                    rec["findings"] = findings
+                    rec["score"] = score_image_case(findings, case["expected_category"], case["expected_conditions"])
+            except Exception as exc:
+                rec["error"] = str(exc)
+            details.append(rec)
+        report[model] = {"summary": summarize_image_records(details), "cases": details}
 
-    print(f"{'model':<20}{'n':>4}{'category':>10}{'condition':>11}")
+    print(f"{'model':<20}{'n':>4}{'category':>10}{'condition':>11}{'errors':>8}")
+    total_errors = 0
     for model, r in report.items():
         s = r["summary"]
-        print(f"{model:<20}{s['n']:>4}{s['category_rate']:>10.2f}{s['condition_rate']:>11.2f}")
+        total_errors += s["errors"]
+        print(f"{model:<20}{s['n']:>4}{s['category_rate']:>10.2f}{s['condition_rate']:>11.2f}{s['errors']:>8}")
     print(f"Wrote {_write_output('images', report)}")
-    return 0
+    if total_errors:
+        print(f"ERROR: {total_errors} image case(s) failed and were excluded from rates.", file=sys.stderr)
+    return 1 if total_errors else 0
 
 
 async def _run_triage(limit: int | None) -> int:
@@ -69,18 +82,27 @@ async def _run_triage(limit: int | None) -> int:
             "bp": case["bp"], "temperature": case["temperature"], "heart_rate": None, "spo2": None,
             "followup_answers": None, "initial_assessment": None, "image_findings": None,
         }
+        rec = {"id": case["id"], "expected": case["expected_level"], "actual": None}
         try:
-            actual = (await run_triage(patient)).get("triage_level", "YELLOW")
+            out = await run_triage(patient)
+            level = out.get("triage_level")
+            if level:
+                rec["actual"] = level
+                rec["is_fallback"] = bool(out.get("is_fallback"))
+            else:
+                rec["error"] = "missing triage_level in result"
         except Exception as exc:
-            print(f"  {case['id']}: ERROR {exc}", file=sys.stderr)
-            actual = "YELLOW"
-        results.append({"id": case["id"], "expected": case["expected_level"], "actual": actual})
-        print(f"  {case['id']:<26} expected={case['expected_level']:<7} actual={actual}")
+            rec["error"] = str(exc)
+        results.append(rec)
+        status = f"ERROR {rec['error']}" if rec.get("error") else f"actual={rec['actual']}" + (" (fallback)" if rec.get("is_fallback") else "")
+        print(f"  {case['id']:<26} expected={case['expected_level']:<7} {status}")
 
-    summary = score_triage(results)
+    summary = summarize_triage_records(results)
     print(json.dumps(summary, indent=2))
     print(f"Wrote {_write_output('triage', {'summary': summary, 'results': results})}")
-    return 0
+    if summary['errors'] or summary['fallbacks']:
+        print(f"WARNING: {summary['errors']} error(s) and {summary['fallbacks']} fallback(s) excluded from accuracy (scored {summary['n']} of {len(results)}).", file=sys.stderr)
+    return 1 if summary['errors'] else 0
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -46,3 +46,39 @@ def score_triage(results: list[dict]) -> dict:
         "over_triage": over,
         "red_missed": red_missed,
     }
+
+
+IMAGE_FALLBACK_TEXT = "Hindi ma-analyze ang larawan. Mangyaring ilarawan ng BHW ang nakita."
+
+
+def summarize_triage_records(records: list[dict]) -> dict:
+    """Score raw triage records, excluding errored and fallback ones (counted separately).
+
+    Record: {"id", "expected", "actual", "error"?, "is_fallback"?}. A record with an
+    error, or without a valid actual level, counts as an error; is_fallback counts as a fallback.
+    """
+    scored, errors, fallbacks = [], 0, 0
+    for r in records:
+        if r.get("error") or r.get("actual") not in _SEVERITY:
+            errors += 1
+        elif r.get("is_fallback"):
+            fallbacks += 1
+        else:
+            scored.append({"id": r["id"], "expected": r["expected"], "actual": r["actual"]})
+    summary = score_triage(scored)
+    summary["errors"] = errors
+    summary["fallbacks"] = fallbacks
+    return summary
+
+
+def is_image_error(record: dict) -> bool:
+    """True for a raw image record that carries an error or the analyze_image fallback text."""
+    return bool(record.get("error")) or (record.get("findings") or "").strip() == IMAGE_FALLBACK_TEXT
+
+
+def summarize_image_records(records: list[dict]) -> dict:
+    """Summarize image records ({"score"?, "findings"?, "error"?}); errored ones are excluded and counted."""
+    good = [r["score"] for r in records if not is_image_error(r) and r.get("score")]
+    summary = summarize_image(good)
+    summary["errors"] = len(records) - len(good)
+    return summary
