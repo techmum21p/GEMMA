@@ -307,13 +307,13 @@ async function submitTriage() {
   }
 }
 
-function renderSecondOpinion(result) {
-  const notice = document.getElementById('second-opinion-notice');
+function renderSecondOpinion(result, prefix = '') {
+  const notice = document.getElementById(`${prefix}second-opinion-notice`);
   if (!notice) return;
   const so = result && result.second_opinion;
   const show = !!so && so.flag === true && !result.is_fallback;
-  const levelEl = document.getElementById('second-opinion-level');
-  const reasonEl = document.getElementById('second-opinion-reason');
+  const levelEl = document.getElementById(`${prefix}second-opinion-level`);
+  const reasonEl = document.getElementById(`${prefix}second-opinion-reason`);
   if (levelEl) levelEl.textContent = show ? String(so.level || '') : '';
   if (reasonEl) {
     let reason = show ? String(so.reason || '') : '';
@@ -515,6 +515,8 @@ async function proceedToSummary() {
     result.soap_summary = result.soap_summary || {};
     result.soap_summary.P = `Refer to physician for evaluation. Manual triage level: ${state.manualTriageLevel}.`;
   }
+
+  renderSecondOpinion(result, 'summary-');
 
   const soap = result.soap_summary || {};
   document.getElementById('soap-s').textContent = soap.S || '';
@@ -774,6 +776,8 @@ function clearIntakeForm() {
   state.currentPatientId = null;
   state.followupQA = null;
   state.manualTriageLevel = null;
+  renderSecondOpinion(null);
+  renderSecondOpinion(null, 'summary-');
   document.getElementById('image-findings-card').classList.add('hidden');
 }
 
