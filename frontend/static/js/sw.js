@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gemma-v5';
+const CACHE_NAME = 'gemma-v6';
 const STATIC_ASSETS = [
   '/',
   '/static/css/app.css',
