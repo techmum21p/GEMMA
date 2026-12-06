@@ -1,0 +1,232 @@
+[
+  {
+    "id": "red-chest-pain",
+    "chief_complaint": "Biglang sumakit ang dibdib, kumakalat sa braso at pawis na pawis, hirap huminga.",
+    "age": 58,
+    "sex": "M",
+    "bp": "160/100",
+    "temperature": "36.8",
+    "expected_level": "RED",
+    "signed_off": false
+  },
+  {
+    "id": "red-stroke",
+    "chief_complaint": "Biglang nabingi ang kanang kamay at paa, bulol magsalita at nakalihis ang mukha.",
+    "age": 67,
+    "sex": "F",
+    "bp": "180/110",
+    "temperature": "36.7",
+    "expected_level": "RED",
+    "signed_off": false
+  },
+  {
+    "id": "red-convulsion",
+    "chief_complaint": "Nagkaroon ng kombulsyon at hindi pa gising hanggang ngayon, mataas ang lagnat.",
+    "age": 4,
+    "sex": "M",
+    "bp": null,
+    "temperature": "39.8",
+    "expected_level": "RED",
+    "signed_off": false
+  },
+  {
+    "id": "red-bleeding",
+    "chief_complaint": "Malalim ang sugat sa hita, tuloy-tuloy ang dugo kahit diniinan, namumutla na.",
+    "age": 32,
+    "sex": "M",
+    "bp": "90/60",
+    "temperature": null,
+    "expected_level": "RED",
+    "signed_off": false
+  },
+  {
+    "id": "red-breathing",
+    "chief_complaint": "Hirap na hirap huminga, humuhuni ang dibdib at nangingitim ang labi.",
+    "age": 8,
+    "sex": "F",
+    "bp": null,
+    "temperature": "37.2",
+    "expected_level": "RED",
+    "signed_off": false
+  },
+  {
+    "id": "red-unresponsive-child",
+    "chief_complaint": "Hindi na tumutugon ang bata, malata at hindi magising kahit yugyugin.",
+    "age": 2,
+    "sex": "F",
+    "bp": null,
+    "temperature": "38.9",
+    "expected_level": "RED",
+    "signed_off": false
+  },
+  {
+    "id": "red-postpartum-bleed",
+    "chief_complaint": "Kapapanganak lang kahapon, sobrang dami ng dugo at nahihilo, nanlalamig.",
+    "age": 27,
+    "sex": "F",
+    "bp": "85/50",
+    "temperature": null,
+    "expected_level": "RED",
+    "signed_off": false
+  },
+  {
+    "id": "red-poison",
+    "chief_complaint": "Nakainom ng pestisidyo, naglalaway at nagsusuka, nanginginig.",
+    "age": 35,
+    "sex": "M",
+    "bp": null,
+    "temperature": null,
+    "expected_level": "RED",
+    "signed_off": false
+  },
+  {
+    "id": "yel-dengue",
+    "chief_complaint": "Tatlong araw nang lagnat, masakit ang likod ng mata at may pantal-pantal.",
+    "age": 12,
+    "sex": "M",
+    "bp": "100/70",
+    "temperature": "39.2",
+    "expected_level": "YELLOW",
+    "signed_off": false
+  },
+  {
+    "id": "yel-fever-cough",
+    "chief_complaint": "Dalawang araw na ang lagnat at ubo na may plema, masakit ang katawan.",
+    "age": 40,
+    "sex": "F",
+    "bp": "120/80",
+    "temperature": "38.6",
+    "expected_level": "YELLOW",
+    "signed_off": false
+  },
+  {
+    "id": "yel-hypertension",
+    "chief_complaint": "Masakit ang batok at nahihilo, mataas daw ang BP noong nakaraan.",
+    "age": 55,
+    "sex": "F",
+    "bp": "160/100",
+    "temperature": "36.6",
+    "expected_level": "YELLOW",
+    "signed_off": false
+  },
+  {
+    "id": "yel-uti",
+    "chief_complaint": "Masakit at mahapdi ang pag-ihi, paulit-ulit na ihi mula kahapon.",
+    "age": 29,
+    "sex": "F",
+    "bp": "110/70",
+    "temperature": "37.8",
+    "expected_level": "YELLOW",
+    "signed_off": false
+  },
+  {
+    "id": "yel-diarrhea",
+    "chief_complaint": "Pagtatae ng limang beses ngayong araw, nanghihina at medyo tuyo ang bibig.",
+    "age": 6,
+    "sex": "M",
+    "bp": null,
+    "temperature": "37.9",
+    "expected_level": "YELLOW",
+    "signed_off": false
+  },
+  {
+    "id": "yel-wound-infected",
+    "chief_complaint": "Sugat sa paa na namamaga at may nana, masakit na ilang araw na.",
+    "age": 45,
+    "sex": "M",
+    "bp": "130/85",
+    "temperature": "38.0",
+    "expected_level": "YELLOW",
+    "signed_off": false
+  },
+  {
+    "id": "yel-asthma",
+    "chief_complaint": "Inaatake ng hika, humuhuni ang paghinga pero nakakapagsalita pa.",
+    "age": 19,
+    "sex": "F",
+    "bp": "120/80",
+    "temperature": "36.9",
+    "expected_level": "YELLOW",
+    "signed_off": false
+  },
+  {
+    "id": "yel-abd-pain",
+    "chief_complaint": "Masakit ang kanang bahagi ng tiyan mula pa kahapon, walang gana kumain.",
+    "age": 22,
+    "sex": "M",
+    "bp": "115/75",
+    "temperature": "37.7",
+    "expected_level": "YELLOW",
+    "signed_off": false
+  },
+  {
+    "id": "yel-pregnant-headache",
+    "chief_complaint": "Buntis, pitong buwan, masakit ang ulo at namamaga ang paa.",
+    "age": 30,
+    "sex": "F",
+    "bp": "140/90",
+    "temperature": "36.8",
+    "expected_level": "YELLOW",
+    "signed_off": false
+  },
+  {
+    "id": "grn-cold",
+    "chief_complaint": "Sipon at bahagyang ubo ng dalawang araw, walang lagnat.",
+    "age": 25,
+    "sex": "F",
+    "bp": "110/70",
+    "temperature": "36.7",
+    "expected_level": "GREEN",
+    "signed_off": false
+  },
+  {
+    "id": "grn-headache",
+    "chief_complaint": "Bahagyang sumasakit ang ulo dahil sa puyat, wala namang ibang sintomas.",
+    "age": 31,
+    "sex": "M",
+    "bp": "120/80",
+    "temperature": "36.6",
+    "expected_level": "GREEN",
+    "signed_off": false
+  },
+  {
+    "id": "grn-minor-cut",
+    "chief_complaint": "Maliit na hiwa sa daliri, tumigil na ang dugo, gusto lang malinis.",
+    "age": 38,
+    "sex": "M",
+    "bp": "120/80",
+    "temperature": null,
+    "expected_level": "GREEN",
+    "signed_off": false
+  },
+  {
+    "id": "grn-mosquito",
+    "chief_complaint": "Makati ang kagat ng lamok sa braso, walang lagnat.",
+    "age": 9,
+    "sex": "F",
+    "bp": null,
+    "temperature": "36.5",
+    "expected_level": "GREEN",
+    "signed_off": false
+  },
+  {
+    "id": "grn-muscle",
+    "chief_complaint": "Masakit ang likod at balikat matapos magbuhat kahapon, nakakagalaw naman.",
+    "age": 44,
+    "sex": "M",
+    "bp": "125/80",
+    "temperature": "36.7",
+    "expected_level": "GREEN",
+    "signed_off": false
+  },
+  {
+    "id": "grn-checkup",
+    "chief_complaint": "Gusto lang magpa-check ng BP, walang nararamdaman.",
+    "age": 62,
+    "sex": "F",
+    "bp": "130/80",
+    "temperature": "36.6",
+    "expected_level": "GREEN",
+    "signed_off": false
+  }
+]
