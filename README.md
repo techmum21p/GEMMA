@@ -93,6 +93,7 @@ This is a one-time download (~17 GB total). Make sure you're on WiFi.
 ```bash
 ollama pull gemma4:e4b
 ollama pull medgemma2:e4b
+ollama pull medgemma:4b
 ```
 
 Verify both are ready:
@@ -185,6 +186,7 @@ Open **Command Prompt** or **PowerShell**:
 ```powershell
 ollama pull gemma4:e4b
 ollama pull medgemma2:e4b
+ollama pull medgemma:4b
 ```
 
 Verify both are ready:
@@ -426,7 +428,7 @@ All settings are in `backend/.env`. See `backend/.env.example` for the full temp
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama API base URL |
 | `GEMMA_MODEL` | `gemma4:e4b` | Primary reasoning model |
 | `MEDGEMMA_MODEL` | `medgemma2:e4b` | Image analysis + PDF enrichment model |
-| `MEDGEMMA_IMAGE_MODEL` | *(empty)* | Optional override for image analysis only (e.g. `medgemma:4b`); empty uses `MEDGEMMA_MODEL` |
+| `MEDGEMMA_IMAGE_MODEL` | `medgemma:4b` | Model for image analysis only. Kept on the older model because MedGemma 2 scored lower on our 20-photo comparison; set empty to use `MEDGEMMA_MODEL` |
 | `DATABASE_URL` | `sqlite+aiosqlite:///./gemma.db` | SQLite database path |
 | `APP_HOST` | `0.0.0.0` | Server bind host (`0.0.0.0` allows LAN/hotspot access) |
 | `APP_PORT` | `8000` | Server port |

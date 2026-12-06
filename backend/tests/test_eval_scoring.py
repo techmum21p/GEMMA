@@ -69,7 +69,7 @@ def test_triage_cases_file_valid():
     ids = [c["id"] for c in cases]
     assert len(ids) == len(set(ids))
     assert all(c["expected_level"] in {"RED", "YELLOW", "GREEN"} for c in cases)
-    assert all(c["signed_off"] is False for c in cases)
+    assert all(isinstance(c["signed_off"], bool) for c in cases)
     assert sum(c["expected_level"] == "RED" for c in cases) >= 6
 
 

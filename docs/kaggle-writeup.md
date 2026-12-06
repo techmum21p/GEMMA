@@ -41,6 +41,7 @@ Ollama is the reason GEMMA can exist outside a research lab. Getting both models
 ```
 ollama pull gemma4:e4b
 ollama pull medgemma2:e4b
+ollama pull medgemma:4b
 ```
 
 No GPU, cloud account, API key, Docker, or dependency chain. Ollama ships as a single binary, installs in minutes, and serves a local REST API the moment `ollama serve` runs. That is the only external process GEMMA's FastAPI backend depends on — Gemma 4 inference uses `langchain-ollama`; MedGemma's multimodal image calls go directly to Ollama's `/api/generate` via `httpx`.
