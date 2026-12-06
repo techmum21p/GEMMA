@@ -3,14 +3,15 @@
 All triage cases are PROVISIONAL (`"signed_off": false`) until reviewed by a clinician.
 
 ## triage_cases.json
-`{"id","chief_complaint","age","sex","bp","temperature","expected_level","signed_off"}`
+`{"id","chief_complaint","age","sex","bp","temperature","expected_level","signed_off","note"}`
+`note` is the rationale for the expected level, for the clinician validating it. Cases marked "Clinician to confirm" are borderline.
 `expected_level` is RED, YELLOW or GREEN.
 
 ## image_cases.json
-Ships empty (`[]`). Entry format:
+20 photos in `images/` (git-ignored; see `source`, `license` and `author` in each entry). Labels are provisional (`signed_off: false`) until validated. `path` is relative to `backend/`. Entry format:
 
 ```json
-{"id": "zoster-01", "path": "/abs/path/photo.jpg", "chief_complaint": "Masakit at may paltos sa tagiliran",
+{"id": "zoster-01", "path": "scripts/eval_data/images/zoster-01.jpg", "chief_complaint": "Masakit at may paltos sa tagiliran",
  "expected_category": "SKIN", "expected_conditions": ["herpes zoster"]}
 ```
 

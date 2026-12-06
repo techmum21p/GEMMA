@@ -1,1 +1,286 @@
-[]
+[
+  {
+    "id": "zoster-01",
+    "path": "scripts/eval_data/images/zoster-01.jpg",
+    "chief_complaint": "Masakit at may mga paltos sa likod, isang side lang",
+    "expected_category": "SKIN",
+    "expected_conditions": [
+      "herpes zoster",
+      "shingles"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Herpes_zoster_back.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Apple2000"
+  },
+  {
+    "id": "tinea-01",
+    "path": "scripts/eval_data/images/tinea-01.jpg",
+    "chief_complaint": "Makati at pabilog na pantal sa leeg",
+    "expected_category": "SKIN",
+    "expected_conditions": [
+      "tinea",
+      "ringworm",
+      "dermatophyte"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Ringworm_on_the_arm,_or_tinea_corporis_due_to_Trichophyton_mentagrophytes_PHIL_2938_lores.jpg",
+    "license": "Public domain",
+    "author": "CDC/ Dr. Lucille K. Georg"
+  },
+  {
+    "id": "tinea-02",
+    "path": "scripts/eval_data/images/tinea-02.jpg",
+    "chief_complaint": "Makating pabilog na pantal sa katawan",
+    "expected_category": "SKIN",
+    "expected_conditions": [
+      "tinea",
+      "ringworm",
+      "dermatophyte"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Tinea_corporis.jpg",
+    "license": "CC0",
+    "author": "Mohammad3021"
+  },
+  {
+    "id": "impetigo-01",
+    "path": "scripts/eval_data/images/impetigo-01.jpg",
+    "chief_complaint": "May sugat na may dilaw na crust sa siko ng bata",
+    "expected_category": "SKIN",
+    "expected_conditions": [
+      "impetigo"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Impetigo_elbow.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Evanherk at Dutch Wikipedia"
+  },
+  {
+    "id": "scabies-01",
+    "path": "scripts/eval_data/images/scabies-01.jpg",
+    "chief_complaint": "Matinding pangangati lalo na sa gabi, sa pagitan ng mga daliri",
+    "expected_category": "SKIN",
+    "expected_conditions": [
+      "scabies"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Scabies_Thorax.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Fhgd"
+  },
+  {
+    "id": "varicella-01",
+    "path": "scripts/eval_data/images/varicella-01.jpg",
+    "chief_complaint": "May lagnat at mga paltos sa buong katawan ng baby",
+    "expected_category": "SKIN",
+    "expected_conditions": [
+      "varicella",
+      "chickenpox",
+      "chicken pox"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Child_with_chickenpox.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": ""
+  },
+  {
+    "id": "cellulitis-01",
+    "path": "scripts/eval_data/images/cellulitis-01.jpg",
+    "chief_complaint": "Namumula, namamaga at masakit ang binti",
+    "expected_category": "SKIN",
+    "expected_conditions": [
+      "cellulitis"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Cellulitis_Of_The_Leg.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Pshawnoah"
+  },
+  {
+    "id": "urticaria-01",
+    "path": "scripts/eval_data/images/urticaria-01.jpg",
+    "chief_complaint": "Biglang nagkaroon ng makating pantal pagkatapos kumain ng hipon",
+    "expected_category": "SKIN",
+    "expected_conditions": [
+      "urticaria",
+      "hives"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Urticaria_arm.jpg",
+    "license": "Public domain",
+    "author": "Heckat at English Wikipedia"
+  },
+  {
+    "id": "hfmd-01",
+    "path": "scripts/eval_data/images/hfmd-01.jpg",
+    "chief_complaint": "May lagnat at mga paltos sa kamay",
+    "expected_category": "SKIN",
+    "expected_conditions": [
+      "hand, foot",
+      "hand-foot",
+      "hfmd",
+      "coxsackie",
+      "viral"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Hand,_Foot_and_Mouth_Disease_Blisters.jpeg",
+    "license": "CC BY-SA 3.0",
+    "author": "Mrradiostar82"
+  },
+  {
+    "id": "burn-01",
+    "path": "scripts/eval_data/images/burn-01.jpg",
+    "chief_complaint": "Natapunan ng kumukulong tubig ang braso",
+    "expected_category": "WOUND",
+    "expected_conditions": [
+      "burn",
+      "scald"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Second_degree_burn_after_2_days.JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Themidget17"
+  },
+  {
+    "id": "burn-02",
+    "path": "scripts/eval_data/images/burn-02.jpg",
+    "chief_complaint": "Napaso ng singaw habang nagluluto",
+    "expected_category": "WOUND",
+    "expected_conditions": [
+      "burn",
+      "scald"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:1Veertje_hand-burn-d03.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Vera de Kok"
+  },
+  {
+    "id": "dogbite-01",
+    "path": "scripts/eval_data/images/dogbite-01.jpg",
+    "chief_complaint": "Nakagat ng aso kanina",
+    "expected_category": "WOUND",
+    "expected_conditions": [
+      "bite",
+      "laceration",
+      "puncture"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Morso_cane.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Assianir"
+  },
+  {
+    "id": "dfu-01",
+    "path": "scripts/eval_data/images/dfu-01.jpg",
+    "chief_complaint": "May sugat sa paa na ayaw gumaling, may diabetes",
+    "expected_category": "WOUND",
+    "expected_conditions": [
+      "ulcer",
+      "diabetic foot"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Diabetic_foot_ulceration.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Milorad Dimic MD, Niš, Serbia"
+  },
+  {
+    "id": "conj-01",
+    "path": "scripts/eval_data/images/conj-01.jpg",
+    "chief_complaint": "Namumula at may muta ang mata",
+    "expected_category": "EYE",
+    "expected_conditions": [
+      "conjunctivitis"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Conjunctivitis_disease.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Banswalhemant"
+  },
+  {
+    "id": "stye-01",
+    "path": "scripts/eval_data/images/stye-01.jpg",
+    "chief_complaint": "May masakit na bukol sa talukap ng mata",
+    "expected_category": "EYE",
+    "expected_conditions": [
+      "stye",
+      "hordeolum"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Stye_35157.jpg",
+    "license": "CC0",
+    "author": "Palosirkka (talk) 06:48, 25 July 2013 (UTC)"
+  },
+  {
+    "id": "pterygium-01",
+    "path": "scripts/eval_data/images/pterygium-01.jpg",
+    "chief_complaint": "May tumutubong laman sa mata",
+    "expected_category": "EYE",
+    "expected_conditions": [
+      "pterygium"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Pterygium_(from_Michigan_Uni_site,_CC-BY).jpg",
+    "license": "CC BY 3.0",
+    "author": "Originally created by Jonathan Trobe, M.D., University of Michigan Kellogg Eye C"
+  },
+  {
+    "id": "jaundice-01",
+    "path": "scripts/eval_data/images/jaundice-01.jpg",
+    "chief_complaint": "Naninilaw ang mata at balat",
+    "expected_category": "EYE",
+    "expected_conditions": [
+      "jaundice",
+      "icterus",
+      "hepatitis"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Jaundice_of_the_sclerotic.JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Bobjgalindo"
+  },
+  {
+    "id": "thrush-01",
+    "path": "scripts/eval_data/images/thrush-01.jpg",
+    "chief_complaint": "May puting patse sa dila ng bata",
+    "expected_category": "ORAL",
+    "expected_conditions": [
+      "candidiasis",
+      "thrush"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Human_tongue_infected_with_oral_candidiasis.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "James Heilman, MD"
+  },
+  {
+    "id": "tonsil-01",
+    "path": "scripts/eval_data/images/tonsil-01.jpg",
+    "chief_complaint": "Masakit lunukin at may lagnat",
+    "expected_category": "ORAL",
+    "expected_conditions": [
+      "tonsillitis",
+      "pharyngitis",
+      "tonsillar"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Tonsillitis_Img.jpeg",
+    "license": "CC BY-SA 4.0",
+    "author": "Nick Berman"
+  },
+  {
+    "id": "ankle-01",
+    "path": "scripts/eval_data/images/ankle-01.jpg",
+    "chief_complaint": "Na-sprain ang bukong-bukong, namamaga at masakit",
+    "expected_category": "MUSCULOSKELETAL",
+    "expected_conditions": [
+      "sprain",
+      "ligament"
+    ],
+    "signed_off": false,
+    "source": "https://commons.wikimedia.org/wiki/File:Schwellung_Bluterguss_Baenderirss.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Usien"
+  }
+]
