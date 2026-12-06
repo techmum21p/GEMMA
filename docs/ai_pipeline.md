@@ -217,6 +217,19 @@ Before calling MedGemma, `enrich_triage()` filters out placeholder conditions (`
 
 ---
 
+## Second Opinion — MedGemma 2: Independent Cross-Check
+
+**Trigger:** After every successful Gemma 4 triage (Stage 1a and Stage 2a) in `POST /api/triage` and `POST /api/triage/image`.
+**File:** `app/services/second_opinion_service.py` → `attach_second_opinion()`
+
+MedGemma 2 rates the same patient data independently. It never sees Gemma 4's output. The result is attached to the response as `second_opinion` (`level`, `reason`, `relation`, `flag`). `flag` is true only when MedGemma 2 rates the patient as more urgent than Gemma 4. The second opinion never changes `triage_level`; it only drives an amber notice on the result screen ("A second AI model rated this patient as more urgent (RED). Review carefully before deciding.") with the model's one-line reason. It is skipped for `is_fallback` results, and any failure or timeout (60 s) leaves `second_opinion` as null without affecting the triage response.
+
+**Evaluation (56 cases):** catch rate 0.75, 0 false alerts.
+
+**Added latency:** about 2 seconds per triage call on a warm model (1.9 s mean in the eval; 2.0 s measured live). The Gemma 4 call itself takes about 85-100 s on the development laptop. Live end-to-end checks: 86 s for a case where both models agreed, 101 s for a case where the second opinion flagged RED against Gemma 4's YELLOW.
+
+---
+
 ## Concurrency
 
 `_call_gemma()` (Stages 1a and 2a) and `medgemma_client.generate` (Stage 0 image analysis and PDF enrichment) acquire `ollama_lock` before posting to Ollama — a shared asyncio semaphore in `app/services/ollama_lock.py` that prevents concurrent model calls from queuing up against a single local Ollama instance.

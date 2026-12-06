@@ -307,8 +307,26 @@ async function submitTriage() {
   }
 }
 
+function renderSecondOpinion(result) {
+  const notice = document.getElementById('second-opinion-notice');
+  if (!notice) return;
+  const so = result && result.second_opinion;
+  const show = !!so && so.flag === true && !result.is_fallback;
+  const levelEl = document.getElementById('second-opinion-level');
+  const reasonEl = document.getElementById('second-opinion-reason');
+  if (levelEl) levelEl.textContent = show ? String(so.level || '') : '';
+  if (reasonEl) {
+    let reason = show ? String(so.reason || '') : '';
+    if (reason.length > 300) reason = reason.slice(0, 297) + '...';
+    reasonEl.textContent = reason;
+  }
+  notice.classList.toggle('hidden', !show);
+  notice.classList.toggle('flex', show);
+}
+
 function renderTriageResult(result) {
   const isFallback = result.is_fallback === true;
+  renderSecondOpinion(result);
 
   const fallbackBanner = document.getElementById('fallback-banner');
   const aiContent = document.getElementById('ai-result-content');

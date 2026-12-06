@@ -38,6 +38,10 @@ Both models run locally via **Ollama** — zero cloud dependency.
 
 ---
 
+### Second opinion
+
+After Gemma 4 sets the triage level, MedGemma 2 independently rates the same patient. If it rates the patient as more urgent, the result screen shows an amber notice with its one-line reason. It never changes the triage level, is skipped if it fails or times out, and adds about 2 seconds per triage call on a warm model. See `docs/ai_pipeline.md` for details.
+
 ## Tech Stack
 
 | Layer | Technology |

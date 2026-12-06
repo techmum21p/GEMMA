@@ -28,6 +28,7 @@ from fastapi import APIRouter, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel
 
 from app.services.image_service import analyze_image
+from app.services.second_opinion_service import attach_second_opinion
 from app.services.triage_service import run_triage, run_fallback_stress_test
 from models.schemas import TriageResponse, ImageAnalysisResponse
 
@@ -125,7 +126,8 @@ async def triage_text(
         followup_answers=followup_answers,
         initial_assessment=initial_assessment,
     )
-    return await run_triage(patient_data)
+    result = await run_triage(patient_data)
+    return await attach_second_opinion(patient_data, result)
 
 
 @router.post("/image", response_model=TriageResponse)
@@ -163,6 +165,7 @@ async def triage_with_image(
     )
 
     result = await run_triage(patient_data)
+    result = await attach_second_opinion(patient_data, result)
     result["image_path"] = str(img_path)
     result["image_findings"] = image_findings
     return result
