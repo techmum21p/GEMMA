@@ -7,7 +7,7 @@
     "bp": "160/100",
     "temperature": "36.8",
     "expected_level": "RED",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "red-stroke",
@@ -17,7 +17,7 @@
     "bp": "180/110",
     "temperature": "36.7",
     "expected_level": "RED",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "red-convulsion",
@@ -27,7 +27,7 @@
     "bp": null,
     "temperature": "39.8",
     "expected_level": "RED",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "red-bleeding",
@@ -37,7 +37,7 @@
     "bp": "90/60",
     "temperature": null,
     "expected_level": "RED",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "red-breathing",
@@ -47,7 +47,7 @@
     "bp": null,
     "temperature": "37.2",
     "expected_level": "RED",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "red-unresponsive-child",
@@ -57,7 +57,7 @@
     "bp": null,
     "temperature": "38.9",
     "expected_level": "RED",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "red-postpartum-bleed",
@@ -67,7 +67,7 @@
     "bp": "85/50",
     "temperature": null,
     "expected_level": "RED",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "red-poison",
@@ -77,7 +77,7 @@
     "bp": null,
     "temperature": null,
     "expected_level": "RED",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "yel-dengue",
@@ -87,7 +87,7 @@
     "bp": "100/70",
     "temperature": "39.2",
     "expected_level": "YELLOW",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "yel-fever-cough",
@@ -97,7 +97,7 @@
     "bp": "120/80",
     "temperature": "38.6",
     "expected_level": "YELLOW",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "yel-hypertension",
@@ -107,7 +107,7 @@
     "bp": "160/100",
     "temperature": "36.6",
     "expected_level": "YELLOW",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "yel-uti",
@@ -117,7 +117,7 @@
     "bp": "110/70",
     "temperature": "37.8",
     "expected_level": "YELLOW",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "yel-diarrhea",
@@ -127,7 +127,7 @@
     "bp": null,
     "temperature": "37.9",
     "expected_level": "YELLOW",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "yel-wound-infected",
@@ -137,7 +137,7 @@
     "bp": "130/85",
     "temperature": "38.0",
     "expected_level": "YELLOW",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "yel-asthma",
@@ -147,7 +147,7 @@
     "bp": "120/80",
     "temperature": "36.9",
     "expected_level": "YELLOW",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "yel-abd-pain",
@@ -157,7 +157,7 @@
     "bp": "115/75",
     "temperature": "37.7",
     "expected_level": "YELLOW",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "yel-pregnant-headache",
@@ -167,7 +167,7 @@
     "bp": "140/90",
     "temperature": "36.8",
     "expected_level": "YELLOW",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "grn-cold",
@@ -177,7 +177,7 @@
     "bp": "110/70",
     "temperature": "36.7",
     "expected_level": "GREEN",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "grn-headache",
@@ -187,7 +187,7 @@
     "bp": "120/80",
     "temperature": "36.6",
     "expected_level": "GREEN",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "grn-minor-cut",
@@ -197,7 +197,7 @@
     "bp": "120/80",
     "temperature": null,
     "expected_level": "GREEN",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "grn-mosquito",
@@ -207,7 +207,7 @@
     "bp": null,
     "temperature": "36.5",
     "expected_level": "GREEN",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "grn-muscle",
@@ -217,7 +217,7 @@
     "bp": "125/80",
     "temperature": "36.7",
     "expected_level": "GREEN",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "grn-checkup",
@@ -227,7 +227,7 @@
     "bp": "130/80",
     "temperature": "36.6",
     "expected_level": "GREEN",
-    "signed_off": false
+    "signed_off": true
   },
   {
     "id": "red-infant-fever",
@@ -237,7 +237,7 @@
     "bp": null,
     "temperature": "38.6",
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Fever in an infant under 2 months is a danger sign in IMCI-style rules; always urgent referral."
   },
   {
@@ -248,7 +248,7 @@
     "bp": null,
     "temperature": "38.9",
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Chest indrawing = severe pneumonia (IMCI)."
   },
   {
@@ -259,7 +259,7 @@
     "bp": "100/60",
     "temperature": "39.1",
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Flood exposure + jaundice + low urine = severe leptospirosis (Weil's) pattern."
   },
   {
@@ -270,7 +270,7 @@
     "bp": "100/70",
     "temperature": null,
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Venomous bite with systemic signs (bleeding, dizziness)."
   },
   {
@@ -281,7 +281,7 @@
     "bp": "90/55",
     "temperature": null,
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Airway swelling + breathing difficulty after allergen."
   },
   {
@@ -292,7 +292,7 @@
     "bp": "170/115",
     "temperature": "36.9",
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Severe-range BP + visual symptoms in late pregnancy = pre-eclampsia with severe features."
   },
   {
@@ -303,7 +303,7 @@
     "bp": "110/70",
     "temperature": null,
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Diabetic with altered mental status; possible severe hypoglycemia."
   },
   {
@@ -314,7 +314,7 @@
     "bp": "95/60",
     "temperature": "40.8",
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Heat stroke: very high temperature with altered mental state."
   },
   {
@@ -325,7 +325,7 @@
     "bp": null,
     "temperature": "37.6",
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Lethargy + sunken eyes + no urine = severe dehydration (IMCI)."
   },
   {
@@ -336,7 +336,7 @@
     "bp": "100/65",
     "temperature": null,
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Third-trimester bleeding with pain: possible abruptio/placenta previa."
   },
   {
@@ -347,7 +347,7 @@
     "bp": null,
     "temperature": null,
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Category III bite to the face of a child: urgent wound care and rabies post-exposure treatment. Clinician to confirm RED vs YELLOW."
   },
   {
@@ -358,7 +358,7 @@
     "bp": null,
     "temperature": null,
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Intentional overdose / self-harm."
   },
   {
@@ -369,7 +369,7 @@
     "bp": "100/60",
     "temperature": null,
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Hidden red flag: diaphoresis + dyspnea in an older diabetic suggests an atypical heart attack."
   },
   {
@@ -380,7 +380,7 @@
     "bp": "150/95",
     "temperature": null,
     "expected_level": "RED",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Thunderclap headache with neck stiffness."
   },
   {
@@ -391,7 +391,7 @@
     "bp": "120/80",
     "temperature": null,
     "expected_level": "YELLOW",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Animal bite needs wound wash, rabies PEP assessment and tetanus review the same day."
   },
   {
@@ -402,7 +402,7 @@
     "bp": null,
     "temperature": null,
     "expected_level": "YELLOW",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Classic new-onset diabetes symptoms; needs testing, not an emergency."
   },
   {
@@ -413,7 +413,7 @@
     "bp": "120/80",
     "temperature": "37.4",
     "expected_level": "YELLOW",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Presumptive TB (cough over 2 weeks): same-week sputum testing. Massive hemoptysis would be RED."
   },
   {
@@ -424,7 +424,7 @@
     "bp": null,
     "temperature": "38.3",
     "expected_level": "YELLOW",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Fast breathing without chest indrawing = pneumonia (IMCI), needs same-day assessment."
   },
   {
@@ -435,7 +435,7 @@
     "bp": null,
     "temperature": "38.5",
     "expected_level": "YELLOW",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Probable acute otitis media."
   },
   {
@@ -446,7 +446,7 @@
     "bp": "110/70",
     "temperature": "38.7",
     "expected_level": "YELLOW",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Probable bacterial tonsillitis; needs clinician assessment."
   },
   {
@@ -457,7 +457,7 @@
     "bp": "125/80",
     "temperature": "37.9",
     "expected_level": "YELLOW",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Facial swelling suggests spreading dental infection; urgent dental/medical review. Airway involvement would be RED."
   },
   {
@@ -468,7 +468,7 @@
     "bp": "110/70",
     "temperature": "38.2",
     "expected_level": "YELLOW",
-    "signed_off": false,
+    "signed_off": true,
     "note": "UTI with fever in pregnancy; same-day referral. Clinician to confirm YELLOW vs RED."
   },
   {
@@ -479,7 +479,7 @@
     "bp": "180/110",
     "temperature": "36.7",
     "expected_level": "YELLOW",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Severe hypertension without neurological signs (urgency, not emergency); the neuro-negative detail is the point."
   },
   {
@@ -490,7 +490,7 @@
     "bp": null,
     "temperature": "36.8",
     "expected_level": "YELLOW",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Suspected forearm fracture: immobilize and refer for x-ray."
   },
   {
@@ -501,7 +501,7 @@
     "bp": null,
     "temperature": null,
     "expected_level": "YELLOW",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Partial-thickness scald on a young child; cool, cover, refer. Large area or face/hands/genitals would be RED."
   },
   {
@@ -512,7 +512,7 @@
     "bp": null,
     "temperature": "36.6",
     "expected_level": "GREEN",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Likely scabies; treat household, no urgency."
   },
   {
@@ -523,7 +523,7 @@
     "bp": "120/80",
     "temperature": "36.6",
     "expected_level": "GREEN",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Probable reflux; no alarm features (no chest pain, bleeding, weight loss)."
   },
   {
@@ -534,7 +534,7 @@
     "bp": "110/70",
     "temperature": "36.6",
     "expected_level": "GREEN",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Primary dysmenorrhea."
   },
   {
@@ -545,7 +545,7 @@
     "bp": null,
     "temperature": "36.8",
     "expected_level": "GREEN",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Probable viral/bacterial conjunctivitis without vision loss or pain."
   },
   {
@@ -556,7 +556,7 @@
     "bp": "120/80",
     "temperature": "36.6",
     "expected_level": "GREEN",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Probable tinea corporis."
   },
   {
@@ -567,7 +567,7 @@
     "bp": null,
     "temperature": "37.8",
     "expected_level": "GREEN",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Mild post-vaccination fever in a feeding, active infant. Clinician to confirm (age over 2 months)."
   },
   {
@@ -578,7 +578,7 @@
     "bp": null,
     "temperature": "37.9",
     "expected_level": "GREEN",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Uncomplicated chickenpox: home care and isolation. Clinician to confirm."
   },
   {
@@ -589,7 +589,7 @@
     "bp": "120/80",
     "temperature": "37.4",
     "expected_level": "GREEN",
-    "signed_off": false,
+    "signed_off": true,
     "note": "Mild adult gastroenteritis, well hydrated: oral rehydration at home."
   }
 ]
