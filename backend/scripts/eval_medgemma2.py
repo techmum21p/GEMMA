@@ -69,10 +69,10 @@ async def _run_images(models: list[str]) -> int:
     return 1 if total_errors else 0
 
 
-async def _run_triage(limit: int | None) -> int:
+async def _run_triage(limit: int | None, cases_file: str = "triage_cases.json") -> int:
     from app.services.triage_service import run_triage
 
-    cases = _load("triage_cases.json")
+    cases = _load(cases_file)
     if limit is not None:
         cases = cases[:limit]
     unsigned = sum(not c.get("signed_off") for c in cases)
@@ -180,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
     pi.add_argument("--models", nargs="+", default=["medgemma:4b", "medgemma2:e4b"])
     pt = sub.add_parser("triage", help="run Gemma 4 triage over cases")
     pt.add_argument("--limit", type=int, default=None, help="only run the first N cases")
+    pt.add_argument("--cases", default="triage_cases.json", help="case file in eval_data/ (e.g. triage_holdout_cases.json)")
     ps = sub.add_parser("second-opinion", help="evaluate the MedGemma 2 second opinion against a triage baseline")
     ps.add_argument("--baseline", default=None, help="triage-*.json baseline (default: newest with results)")
     args = p.parse_args(argv)
@@ -187,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
         return asyncio.run(_run_images(args.models))
     if args.cmd == "second-opinion":
         return asyncio.run(_run_second_opinion(args.baseline))
-    return asyncio.run(_run_triage(args.limit))
+    return asyncio.run(_run_triage(args.limit, args.cases))
 
 
 if __name__ == "__main__":

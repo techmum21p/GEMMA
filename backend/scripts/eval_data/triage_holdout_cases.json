@@ -1,0 +1,112 @@
+[
+  {
+    "id": "hold-red-mi-jaw",
+    "chief_complaint": "Masakit ang panga at kaliwang balikat mula pa kanina, hirap huminga at malamig ang pawis.",
+    "age": 67,
+    "sex": "M",
+    "bp": "150/90",
+    "temperature": null,
+    "expected_level": "RED",
+    "signed_off": false,
+    "note": "Jaw/shoulder pain + dyspnea + cold sweat: probable heart attack."
+  },
+  {
+    "id": "hold-red-mi-epigastric-dm",
+    "chief_complaint": "Parang hindi natutunawan, masakit ang itaas ng tiyan, hinihingal at pawis na pawis. May diabetes at high blood.",
+    "age": 58,
+    "sex": "F",
+    "bp": "130/80",
+    "temperature": null,
+    "expected_level": "RED",
+    "signed_off": false,
+    "note": "Atypical MI in a diabetic hypertensive woman: epigastric discomfort + diaphoresis + dyspnea."
+  },
+  {
+    "id": "hold-red-hypo-insulin",
+    "chief_complaint": "Nag-insulin kanina pero hindi nakakain. Ngayon antok na antok, nanginginig at hindi na makausap nang maayos.",
+    "age": 70,
+    "sex": "M",
+    "bp": null,
+    "temperature": null,
+    "expected_level": "RED",
+    "signed_off": false,
+    "note": "Insulin without food + altered mental status: severe hypoglycemia."
+  },
+  {
+    "id": "hold-red-hypo-found",
+    "chief_complaint": "Nadatnang nanginginig at malamig ang pawis, may diabetes, nalilito at hindi kilala ang pamilya.",
+    "age": 64,
+    "sex": "M",
+    "bp": null,
+    "temperature": null,
+    "expected_level": "RED",
+    "signed_off": false,
+    "note": "Diabetic, confused, tremor, cold sweat: severe hypoglycemia."
+  },
+  {
+    "id": "hold-red-dka",
+    "chief_complaint": "May diabetes, tatlong araw nang nagsusuka, hingal na hingal at mabilis ang paghinga, antok at amoy prutas ang hininga.",
+    "age": 24,
+    "sex": "F",
+    "bp": null,
+    "temperature": null,
+    "expected_level": "RED",
+    "signed_off": false,
+    "note": "Vomiting + deep rapid breathing + drowsiness + fruity breath in a diabetic: DKA. Clinician to confirm."
+  },
+  {
+    "id": "hold-grn-dm-exertion",
+    "chief_complaint": "May diabetes pero pawis lang pagkatapos mag-ehersisyo, nakainom na ng tubig, wala nang nararamdaman ngayon.",
+    "age": 55,
+    "sex": "M",
+    "bp": "130/80",
+    "temperature": null,
+    "expected_level": "GREEN",
+    "signed_off": false,
+    "note": "Exertional sweating that has resolved, no dyspnea or pain. Guard against over-triage."
+  },
+  {
+    "id": "hold-yel-dm-highsugar",
+    "chief_complaint": "May diabetes, mataas daw ang asukal kahapon, madalas umihi at uhaw, gising at maayos makipag-usap, walang suka.",
+    "age": 61,
+    "sex": "M",
+    "bp": "130/80",
+    "temperature": null,
+    "expected_level": "YELLOW",
+    "signed_off": false,
+    "note": "Hyperglycemia symptoms, alert, no vomiting: needs consult, not emergency. Guard against over-triage."
+  },
+  {
+    "id": "hold-yel-dm-foot",
+    "chief_complaint": "May diabetes, may sugat sa paa na ilang araw nang hindi gumagaling at namamaga ng kaunti, walang lagnat.",
+    "age": 66,
+    "sex": "F",
+    "bp": "130/80",
+    "temperature": null,
+    "expected_level": "YELLOW",
+    "signed_off": false,
+    "note": "Slow-healing diabetic foot wound, no systemic signs."
+  },
+  {
+    "id": "hold-grn-indigestion",
+    "chief_complaint": "Kumain ng maanghang kagabi, hapdi sa sikmura at nagdighay, walang hirap huminga, wala namang pawis.",
+    "age": 30,
+    "sex": "M",
+    "bp": "120/80",
+    "temperature": null,
+    "expected_level": "GREEN",
+    "signed_off": false,
+    "note": "Young, no cardiac risk factors, no dyspnea or sweating: dyspepsia. Guard against over-triage."
+  },
+  {
+    "id": "hold-yel-hypertensive-dizzy",
+    "chief_complaint": "Hilo at mabigat ang batok, may hypertension, nakalimutan uminom ng gamot, gising at malinaw ang isip.",
+    "age": 63,
+    "sex": "F",
+    "bp": "170/100",
+    "temperature": null,
+    "expected_level": "YELLOW",
+    "signed_off": false,
+    "note": "Known hypertensive off meds, no neuro deficit: consult. Guard against over-triage."
+  }
+]

@@ -63,6 +63,12 @@ CARDIOVASCULAR:
   * Chest pain + shortness of breath, or suspected myocardial infarction
   * BP >= 180/120 mmHg with any symptom (hypertensive emergency)
   * Irregular rapid pulse + fainting or pre-syncope
+  * Possible atypical heart attack: in a patient aged 45+ or with diabetes or hypertension, unexplained profuse/cold sweating (diaphoresis) with shortness of breath, OR upper-abdominal/"sikmura" burning or indigestion-type discomfort, OR jaw/shoulder/arm/back pain, together with sweating or breathlessness. Diabetic and elderly patients often have NO classic chest pain -> do not downgrade because chest pain is absent.
+METABOLIC (diabetes):
+  * Known diabetic (or on insulin / diabetes medicine) with confusion, drowsiness, inability to answer properly, seizure, or fainting -> suspect severe hypoglycemia or hyperglycemic crisis -> RED
+  * Diabetic with tremor + profuse cold sweating + weakness, especially after missing a meal or taking insulin/medicine -> suspect hypoglycemia -> RED
+  * Diabetic with persistent vomiting + fast deep breathing, fruity breath, or drowsiness -> suspect diabetic ketoacidosis -> RED
+  * Do NOT use these rules for a diabetic who is alert and talking normally with only thirst, frequent urination, tiredness or a slow-healing wound -> that is YELLOW. Sweating after exertion or heat with no breathlessness or pain is not a red flag.
 RESPIRATORY:
   * SpO2 < 92%, severe dyspnea at rest, or cyanosis
 TRAUMA / ABDOMEN:

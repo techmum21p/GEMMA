@@ -20,6 +20,7 @@ Started 2026-12-06. Times are local, taken from file timestamps and the Ollama s
 | 6 | Holdout, AFTER rule (rule text doubled by a duplicate chain) | same 10 cases | 22:50 | 23:20 | ~29 min (inflated: two jobs shared Ollama) | `triage-20261206-232001.json` |
 | 7 | Full triage, AFTER rule (doubled rule, overlapping jobs) | 56 cases | 23:20 | 01:27 | ~127 min (inflated; baseline was ~91) | `triage-20261207-012747.json` |
 | 8 | Noise check, single-copy rule | 5 shifted cases x 3 reps | ~01:28 | 01:50 | ~22 min | `triage-20261207-014958.json` |
+| 9 | Control: same 15 cases, NO rule | 5 shifted cases x 3 reps | 08:16 | 08:40 | ~24 min | `triage-20261207-084043.json` |
 
 Result files are in `backend/scripts/eval_out/` (git-ignored, so the per-case JSON stays local).
 
@@ -86,7 +87,20 @@ Fixed: `red-atypical-mi`, `red-hypoglycemia`, and 5/5 RED holdout cases. Changed
 
 **Noise check (run 8, single-copy rule, 3 reps each):** pneumonia-child RED 1/3, snakebite RED 1/3, dengue YELLOW 2/3, conjunctivitis GREEN 1/3, chickenpox GREEN 2/3. These cases are unstable at temperature 1.0, but I did not run the same reps without the rule, so I can't say the rule is or isn't the cause.
 
-**Status:** uncommitted in the working tree. Pre-set rule ("nothing in the 56 gets worse") was not met on the single-run numbers; the noise check is inconclusive.
+**Control (run 9, no rule, same 15 cases):**
+
+| Case (expected) | With rule | No rule |
+|---|---|---|
+| `red-pneumonia-child` (RED) | 1/3 | 0/3 |
+| `red-snakebite` (RED) | 1/3 | 1/3 |
+| `yel-dengue` (YELLOW) | 2/3 | 3/3 |
+| `grn-conjunctivitis` (GREEN) | 1/3 | 2/3 |
+| `grn-chickenpox` (GREEN) | 2/3 | 2/3 |
+| **Total correct** | **7/15** | **8/15** |
+
+Without the rule, the two RED cases are just as unstable (pneumonia 0/3 RED, snakebite 1/3), and RED misses are 5 of 6 vs 4 of 6 with the rule. So the earlier RED->YELLOW regressions on `red-pneumonia-child` and `red-snakebite` were run-to-run noise (the single baseline run was likely lucky), not an effect of the rule. The one-case difference on 15 is within noise.
+
+**Status / decision:** the rule is kept and committed. It fixes `red-atypical-mi`, `red-hypoglycemia` and 5/5 RED holdout cases and shows no measurable harm elsewhere. Caveats: single runs at temperature 1.0, small samples, my own labels (holdout unsigned). `red-pneumonia-child` and `red-snakebite` are unstable even without the rule and are separate prompt-tuning candidates.
 
 ## 7. Cases that need clinician review
 
