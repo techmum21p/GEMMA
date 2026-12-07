@@ -46,7 +46,7 @@ After Gemma 4 sets the triage level, MedGemma 2 independently rates the same pat
 
 | Layer | Technology |
 |---|---|
-| Backend | FastAPI (Python 3.11+) |
+| Backend | FastAPI (Python 3.12) |
 | AI runtime | Ollama (local) |
 | AI orchestration | Direct `httpx` to Ollama API |
 | Database | SQLite via SQLAlchemy + aiosqlite |
@@ -60,7 +60,7 @@ After Gemma 4 sets the triage level, MedGemma 2 independently rates the same pat
 
 | Dependency | Minimum Version | Notes |
 |---|---|---|
-| Python | 3.11+ | 3.12 recommended |
+| Python | 3.12 | Developed and tested on 3.12.5 |
 | Ollama | Latest | Must be running before starting GEMMA |
 | RAM | 24 GB | Running both models together needs about 17 GB of RAM free, in addition to the OS |
 | Storage | ~21 GB free | ~9.6 GB for `gemma4:e4b`, ~7.5 GB for `medgemma2:e4b`, ~3.3 GB for `medgemma:4b` |
@@ -72,7 +72,7 @@ MedGemma 2 is distributed under the HAI-DEF Terms of Use.
 
 ## Installation — macOS
 
-### 1. Install Python 3.11+
+### 1. Install Python 3.12
 
 ```bash
 # Check if you already have it
@@ -167,7 +167,7 @@ Open [http://localhost:8000](http://localhost:8000) in your browser.
 
 ## Installation — Windows
 
-### 1. Install Python 3.11+
+### 1. Install Python 3.12
 
 Download from [python.org](https://www.python.org/downloads/). During installation:
 - Check **"Add Python to PATH"**
