@@ -106,7 +106,7 @@
         <option value="">Choose one...</option>
       </select>
       <img id="demo-photo" alt="Sample patient photo" class="mt-3 rounded-xl max-h-48" hidden />
-      <p class="text-xs text-gray-500 mt-2">${data.credits.join('<br>')}</p>`;
+      <p class="text-xs text-gray-500 mt-2" ${data.credits.length ? "" : "hidden"}>Photo credit: ${data.credits.join("<br>")}</p>`;
     byId('screen-intake').prepend(card);
     const select = byId('demo-pick');
     samples.forEach(s => select.add(new Option(s.case.label, s.case.key)));

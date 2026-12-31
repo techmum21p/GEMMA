@@ -4,7 +4,10 @@
 Replays saved outputs for sample patients. No model or server runs.
 
     python demo/build_demo.py          # writes demo/public/
-    cd demo/public && vercel --prod    # publishes it publicly
+    # publishes publicly: copy demo/public/ to a folder named gemma-demo outside the repo, then
+    vercel link --project gemma-demo --scope ai4good && vercel deploy --prod --scope ai4good
+
+Live: https://gemma-demo.vercel.app
 
 To record again (Ollama running), from `backend/`:
 

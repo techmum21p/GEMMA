@@ -100,23 +100,5 @@
    "Mas hirap po huminga kapag nakahiga.",
    "Wala pong manas sa binti."
   ]
- },
- {
-  "key": "photo-skin",
-  "label": "Child with crusted sores (with photo)",
-  "name": "Gino (sample)",
-  "age": 6,
-  "sex": "M",
-  "bp": "",
-  "temp": "37.2",
-  "hr": "96",
-  "spo2": "99",
-  "complaint": "May mga sugat na may dilaw na langib sa siko, apat na araw na at kumakalat.",
-  "photo": "impetigo-01",
-  "answers": [
-   "Kusa pong lumabas, nagsimula sa maliit na butlig na kinamot.",
-   "Normal po ang pag-ihi at paglalaro niya.",
-   "Kumpleto po ang bakuna niya noong sanggol."
-  ]
  }
 ]
