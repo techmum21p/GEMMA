@@ -33,13 +33,27 @@ All data stays on the device. No account needed. Works without internet after fi
 
 ## AI Models
 
-| Model | Role |
+| Job | Model |
 |---|---|
-| **Gemma 4 E4B** (`gemma4:e4b`) | Primary clinical reasoning — triage level, SOAP note, differential diagnosis, follow-up questions |
-| **MedGemma 2 E4B** (`medgemma2:e4b`) | Second opinion on the triage level + physician-facing PDF clinical notes |
-| **MedGemma 4B** (`medgemma:4b`) | Photo analysis (wounds, rashes, lesions). A hint only: it named the condition in about half of test photos |
+| Deciding RED / YELLOW / GREEN, SOAP note, top 5 conditions, follow-up questions | `gemma4:e4b` |
+| Second opinion on the triage level | `medgemma2:e4b` |
+| Clinical notes in the PDF | `medgemma2:e4b` |
+| Reading photos | `medgemma:4b` (the older one) |
+
+For the triage level, one model checks the other: Gemma 4 decides, then MedGemma 2 rates the same patient independently. A more urgent second rating shows a warning; it never changes the level. Photos are **not** cross-checked: only `medgemma:4b` reads them.
 
 All models run locally via **Ollama** — zero cloud dependency.
+
+### Why photos still use the older MedGemma
+
+| Test | `medgemma:4b` | `medgemma2:e4b` |
+|---|---|---|
+| First 20 photos: condition named | **50%** (10) | 40% (8) |
+| First 20 photos: body-area category | 80% (16) | **90%** (18) |
+| 18 new photos: condition named | **50%** (9) | 39% (7) |
+| 18 new photos: body-area category | 67% (12) | **72%** (13) |
+
+MedGemma 2 was slightly better at the broad body-area category, but we chose by condition naming. The evidence is thin: the gap is two photos in each set, the photos are from Wikimedia Commons rather than BHW phones, and the labels are AI-written. Treat photo findings as a hint only.
 
 ---
 

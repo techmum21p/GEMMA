@@ -25,6 +25,17 @@
 - **Scoring:** under = rated less urgent than the label; over = more urgent. Intervals are 95% Wilson intervals.
 - **Who wrote what:** Claude wrote the cases, the labels and the new rules. None of it is clinician-reviewed.
 
+### Which model does what
+
+| Job | Model |
+|---|---|
+| Deciding RED / YELLOW / GREEN, SOAP note, top 5 conditions, follow-up questions | `gemma4:e4b` |
+| Second opinion on the triage level | `medgemma2:e4b` |
+| Clinical notes in the PDF | `medgemma2:e4b` |
+| Reading photos | `medgemma:4b` (the older one) |
+
+For the triage level, one model checks the other: Gemma 4 decides, then MedGemma 2 rates the same patient independently. A more urgent second rating shows a warning; it never changes the level. Photos are **not** cross-checked: only `medgemma:4b` reads them.
+
 ## 3. Reading the confusion matrix
 
 - **Errors are all one step.** All 17 disagreements are between neighbouring levels; no urgent case was rated GREEN and no GREEN case was rated RED after the new rules.
@@ -100,12 +111,14 @@ Categories with fewer than 10 cases cannot support a percentage claim. One case 
 
 ## 9. Photo analysis
 
-| 18 new photos | `medgemma:4b` (used) | `medgemma2:e4b` |
+| Test | `medgemma:4b` | `medgemma2:e4b` |
 |---|---|---|
-| Body-area category correct | 12 (67%) | 13 (72%) |
-| Condition named | 9 (50%) | 7 (39%) |
+| First 20 photos: condition named | **50%** (10) | 40% (8) |
+| First 20 photos: body-area category | 80% (16) | **90%** (18) |
+| 18 new photos: condition named | **50%** (9) | 39% (7) |
+| 18 new photos: body-area category | 67% (12) | **72%** (13) |
 
-On the earlier 20 photos the figures were 80% / 50% and 90% / 40%. Across both sets `medgemma:4b` names the condition about half the time and stays the image model. Present photo findings as a hint only. The photos are from Wikimedia Commons, not from local patients or BHW phones, and their labels are AI-authored.
+MedGemma 2 was slightly better at the broad body-area category, but the choice was made on condition naming, where the gap is only two photos in each set. Across both sets `medgemma:4b` names the condition about half the time and stays the image model. Present photo findings as a hint only. The photos are from Wikimedia Commons, not from local patients or BHW phones, and their labels are AI-authored.
 
 ## 10. Speed and reliability
 
