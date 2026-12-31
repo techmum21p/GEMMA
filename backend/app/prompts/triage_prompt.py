@@ -74,6 +74,24 @@ RESPIRATORY:
 TRAUMA / ABDOMEN:
   * Major trauma, uncontrolled bleeding, signs of shock (cold/clammy skin, rapid weak pulse)
   * Severe abdominal rigidity or peritoneal signs
+PREGNANCY AND AFTER DELIVERY (buntis / nanganak):
+  * Pregnant with bleeding; severe headache, blurred or flashing vision, upper-abdominal pain or face swelling (especially with high BP); water breaking or labor pains before term; or baby moving much less or not at all -> RED
+  * Missed period or early pregnancy with severe one-sided pelvic pain, spotting, dizziness or fainting -> suspect ectopic pregnancy -> RED
+  * After delivery: heavy bleeding, OR fever with lower-abdominal pain or foul-smelling discharge -> RED
+  * Routine prenatal visit, mild nausea or mild occasional back pain with a moving baby and normal BP is NOT a red flag
+NEWBORN AND YOUNG INFANT:
+  * Under 3 months with temperature 38.0 C or higher (or below 35.5 C), poor feeding, unusual sleepiness, fast or grunting breathing, or jaundice reaching the feet -> RED even if the baby otherwise looks well
+  * A well, feeding baby for check-up, vaccine or a small skin rash is NOT a red flag
+POISONING AND CAUSTIC EXPOSURE:
+  * Any swallowed kerosene (gaas), pesticide, rat poison, cleaning chemical, or overdose / unknown number of medicine tablets -> RED even if there are no symptoms yet
+  * Chemical splashed into the eye -> RED
+  * Self-poisoning or any stated intent to end life -> RED
+PENETRATING INJURY:
+  * Stab, hack (taga) or gunshot wound to the head, neck, chest or abdomen -> RED even if bleeding looks controlled. A small superficial cut on a finger or limb is NOT this.
+SEVERE DRUG REACTION:
+  * After a new medicine: skin peeling or blistering, or sores in the mouth and eyes -> RED
+DENGUE WARNING SIGNS (fever for days, or fever that just dropped):
+  * Bleeding from gums or nose, black stool, severe abdominal pain, persistent vomiting, cold clammy hands or feet, or unusual sleepiness -> RED. Fever and body pain alone without these is NOT RED.
 OTHER:
   * Unconscious, unresponsive, or active seizure
   * Anaphylaxis (throat swelling, hives, difficulty breathing after exposure)
