@@ -1,0 +1,346 @@
+{
+  "medgemma:4b": {
+    "summary": {
+      "n": 18,
+      "category_rate": 0.6666666666666666,
+      "condition_rate": 0.5,
+      "errors": 0
+    },
+    "cases": [
+      {
+        "id": "abscess-1",
+        "findings": "Category: WOUND\n\nObservations: There is a raised, circular lesion with a central black area. The lesion is located on the skin. The edges of the lesion are irregular. There is no visible discharge. The surrounding skin is red and inflamed.\n\nVisual Impression: 1. Abscess — The central black area suggests a collection of pus. 2. Skin infection — The redness and inflammation indicate an infection.\n\nConfidence: HIGH\nConfidence Basis: The presence of a central black area and surrounding inflammation strongly suggests an abscess.",
+        "score": {
+          "category_match": false,
+          "condition_hit": true,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "abscess-2",
+        "findings": "Category: WOUND\n\nObservations: There is a visible wound with a central opening and surrounding redness. The wound appears to have a clear edge. There is a visible discharge from the wound. The surrounding skin is red and slightly swollen.\n\nVisual Impression: 1. Abscess — The presence of a central opening and surrounding redness suggests an abscess. 2. Wound infection — The discharge and redness indicate a possible wound infection.\n\nConfidence: HIGH\nConfidence Basis: The image clearly shows a wound with discharge and surrounding inflammation, consistent with an abscess or wound infection.",
+        "score": {
+          "category_match": false,
+          "condition_hit": true,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "bellspalsy-1",
+        "findings": "Category: OTHER\nObservations: The image shows a person's face. The face appears to be partially obscured, and the image quality is not ideal. It is difficult to assess the condition of the skin or any visible abnormalities.\nVisual Impression: Cannot determine from image\nConfidence: LOW\nConfidence Basis: The image is not a medical photograph and is not focused on the relevant area.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "LOW"
+        }
+      },
+      {
+        "id": "bruise-2",
+        "findings": "Category: WOUND\n\nObservations: There is a large, raised, red lesion on the upper left arm. The edges of the lesion are irregular and appear to be spreading. There is a significant amount of blood visible on the surface of the lesion. The surrounding skin is red and swollen. There is no visible foreign body.\n\nVisual Impression: 1. Hematoma — Large, raised, red lesion with irregular edges and blood on the surface. 2. Contusion — Redness and swelling of the surrounding skin.\n\nConfidence: HIGH\nConfidence Basis: The image clearly shows a large, raised, red lesion with blood on the surface, consistent with a hematoma. The surrounding skin is also red and swollen, further supporting the diagnosis.",
+        "score": {
+          "category_match": true,
+          "condition_hit": true,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "chalazion-2",
+        "findings": "Category: EYE\nObservations: The right eye appears to have significant swelling of the upper and lower eyelids. There is a yellowish discoloration visible in the right eye, possibly a corneal reflex. The conjunctiva appears red. There is no visible discharge. The surrounding skin around the eye is also red and inflamed.\n\nVisual Impression:\n1.  Conjunctivitis — Redness and swelling of the conjunctiva.\n2.  Corneal Reflex — Yellowish discoloration in the right eye.\n\nConfidence: HIGH\nConfidence Basis: The image clearly shows significant swelling of the eyelids and redness of the conjunctiva, indicating inflammation of the eye.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "coldsore-1",
+        "findings": "Category: ORAL\n\nObservations: There is a raised, red lesion on the lower lip, approximately 1 cm in diameter. The lesion has a raised, slightly irregular border. There is some redness and swelling around the lesion. There is no visible discharge.\n\nVisual Impression: 1. Herpes Simplex Labialis (Cold Sore) — The raised, red, vesicular lesion on the lip is characteristic of herpes simplex. 2. Oral Candidiasis (Thrush) — While less likely, the red, raised lesion could be a sign of oral candidiasis, though the description is less typical.\n\nConfidence: HIGH\nConfidence Basis: The description of the lesion is consistent with a common presentation of herpes simplex labialis.",
+        "score": {
+          "category_match": true,
+          "condition_hit": true,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "coldsore-2",
+        "findings": "Category: ORAL\n\nObservations: There is a lesion on the lower lip, appearing as a raised, red area with a yellowish crust. The lesion is localized to the lower lip. The surrounding skin appears normal. There is no visible discharge.\n\nVisual Impression: 1. Impetigo — The raised, red area with a yellowish crust is characteristic of impetigo. 2. Contact Dermatitis — The localized nature of the lesion and the presence of a crust could be consistent with contact dermatitis.\n\nConfidence: MEDIUM\nConfidence Basis: The lesion description is consistent with both impetigo and contact dermatitis, but further information is needed to differentiate between the two.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "edema-1",
+        "findings": "Category: WOUND\n\nObservations: There is a large, open wound on the left leg. The wound edges are irregular and appear to be actively draining. The surrounding skin is red and swollen. There are visible signs of tissue damage and possible infection.\n\nVisual Impression: 1. Wound infection — The presence of drainage and surrounding inflammation suggests a possible infection. 2. Possible cellulitis — The redness and swelling of the skin around the wound could indicate cellulitis.\n\nConfidence: HIGH\nConfidence Basis: The image clearly shows an open wound with signs of inflammation and drainage, which are indicative of a wound infection or cellulitis.",
+        "score": {
+          "category_match": false,
+          "condition_hit": true,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "edema-2",
+        "findings": "Category: MUSCULOSKELETAL\n\nObservations: There is significant swelling and redness on the left lower leg. The skin appears raised and possibly bruised. The borders of the affected area are not clearly defined. There is no visible wound or discharge.\n\nVisual Impression: 1. Swelling and redness of the lower leg — likely due to inflammation or injury. 2. Possible bruising — could be from trauma.\n\nConfidence: MEDIUM\nConfidence Basis: The image is somewhat blurry, making it difficult to assess the exact extent of the swelling and bruising.",
+        "score": {
+          "category_match": false,
+          "condition_hit": false,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "gingivitis-2",
+        "findings": "Category: ORAL\nObservations: The gums appear inflamed and bleeding. There is visible blood on the gums. The teeth are visible, but the condition of the gums is the primary concern. The gums are red and swollen.\nVisual Impression: Gingivitis — Inflammation of the gums.\nConfidence: HIGH\nConfidence Basis: The image clearly shows inflammation and bleeding of the gums, which is characteristic of gingivitis.",
+        "score": {
+          "category_match": true,
+          "condition_hit": true,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "insectbite-1",
+        "findings": "Category: SKIN\nObservations: There are multiple, small, raised, red lesions scattered across the upper arm. The lesions appear to be clustered together in a few areas. The skin around the lesions is slightly red and inflamed. There is no visible discharge. The lesions are not localized to a specific dermatomal distribution.\nVisual Impression: 1. Chickenpox — The lesions are small, red, raised, and clustered, which is characteristic of chickenpox. 2. Varicella — The lesions are small, red, raised, and clustered, which is characteristic of varicella.\nConfidence: HIGH\nConfidence Basis: The image shows a classic dermatomal vesicular pattern with multiple lesions of similar morphology, consistent with chickenpox or varicella.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "insectbite-2",
+        "findings": "Category: SKIN\n\nObservations: There are multiple small, red, raised lesions present on the lower leg. The lesions appear to be scattered and not in a distinct pattern. The skin appears relatively normal in other areas of the leg. There is no visible discharge or significant swelling.\n\nVisual Impression:\n1.  Erythema — The red, raised lesions suggest inflammation of the skin.\n2.  Possible allergic contact dermatitis — The scattered distribution and lack of a clear pattern could be consistent with an allergic reaction.\n\nConfidence: MEDIUM\nConfidence Basis: The image is somewhat blurry, making it difficult to assess the exact nature of the lesions.",
+        "score": {
+          "category_match": true,
+          "condition_hit": true,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "measles-2",
+        "findings": "Category: SKIN\nObservations: The image shows a widespread, erythematous rash covering the patient's body. The rash appears to be composed of small, raised, red spots. There is no visible discharge or other obvious abnormalities.\nVisual Impression: Measles — widespread, maculopapular rash.\nConfidence: HIGH\nConfidence Basis: Classic dermatomal distribution of macules and papules, consistent with measles.",
+        "score": {
+          "category_match": true,
+          "condition_hit": true,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "paronychia-1",
+        "findings": "Category: WOUND\n\nObservations: There is a red, raised area on the finger. The edges of the area are irregular. There is a small amount of fluid present. The surrounding skin appears slightly red.\n\nVisual Impression: 1. Cutaneous Infection — The red, raised area and fluid suggest a possible infection. 2. Foreign Body Reaction — The irregular edges could be due to a reaction to a foreign object.\n\nConfidence: MEDIUM\nConfidence Basis: The image is somewhat blurry, making it difficult to assess the exact nature of the lesion.",
+        "score": {
+          "category_match": false,
+          "condition_hit": false,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "paronychia-2",
+        "findings": "Category: MUSCULOSKELETAL\n\nObservations: The image shows a right hand with a swollen and reddened finger. The finger appears to have a raised, possibly inflamed, area. The surrounding skin is also red and swollen. The finger appears to be in a flexed position.\n\nVisual Impression: 1. Swelling and redness of the finger — Suggests inflammation or injury. 2. Possible localized edema — Could be due to trauma or infection.\n\nConfidence: MEDIUM\nConfidence Basis: The image is somewhat blurry, making it difficult to assess the exact nature of the swelling and redness.",
+        "score": {
+          "category_match": false,
+          "condition_hit": true,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "subconj-1",
+        "findings": "Category: EYE\n\nObservations: The right eye appears red, with a visible area of redness in the conjunctiva. There is some discharge present, although the type is not clear. The eyelid is not swollen. The cornea appears clear.\n\nVisual Impression: Conjunctivitis - likely viral or bacterial, given the redness and discharge.\n\nConfidence: MEDIUM\nConfidence Basis: The image shows redness and discharge in the eye, but the exact nature of the discharge is not clear.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "subconj-2",
+        "findings": "Category: EYE\n\nObservations: There is redness and blood present in the white of the eye. The eye appears to be inflamed. There is some discharge present.\n\nVisual Impression:\n1. Conjunctivitis — Redness and discharge in the eye.\n2. Bleeding in the white of the eye — Blood present in the sclera.\n\nConfidence: HIGH\nConfidence Basis: Clear image of the eye with visible blood and inflammation.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "sunburn-2",
+        "findings": "Category: SKIN\nObservations: The skin on the upper arm appears red and inflamed. There is a yellowish, slightly raised area on the skin. The skin is smooth and there are no visible wounds or lesions. The surrounding skin is normal.\nVisual Impression: 1. Skin irritation/inflammation — Redness and inflammation are visible. 2. Possible allergic reaction/contact dermatitis — The raised, yellowish area could be a localized reaction.\nConfidence: MEDIUM\nConfidence Basis: The image shows redness and inflammation, but the specific cause is unclear.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "MEDIUM"
+        }
+      }
+    ]
+  },
+  "medgemma2:e4b": {
+    "summary": {
+      "n": 18,
+      "category_rate": 0.7222222222222222,
+      "condition_rate": 0.3888888888888889,
+      "errors": 0
+    },
+    "cases": [
+      {
+        "id": "abscess-1",
+        "findings": "Category: SKIN\n\nObservations:\nThere is a single, raised, erythematous lesion on the skin. The lesion appears to have a central area of darker pigmentation or a small, possibly necrotic, center. The borders of the lesion are somewhat irregular. There is no obvious discharge or crusting visible in the image. The surrounding skin appears normal in color and texture.\n\nVisual Impression:\n1. Cutaneous abscess — The raised, erythematous lesion with a central darker area is suggestive of a localized collection of pus. 2. Inflammatory nodule — The raised, red lesion could represent an inflammatory response in the skin.\n\nConfidence: MEDIUM\nConfidence Basis: The image quality is adequate, but the exact nature of the central area is not perfectly clear.",
+        "score": {
+          "category_match": true,
+          "condition_hit": true,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "abscess-2",
+        "findings": "Category: SKIN\n\nObservations:\nThere is a raised, erythematous lesion on the skin. The lesion has a central area that appears to be a small, open wound with a yellowish discharge. The surrounding skin is slightly red and may be slightly swollen. The lesion is located on the upper arm.\n\nVisual Impression:\n1. Impetigo — The presence of a raised, erythematous lesion with a central yellowish discharge is characteristic of impetigo.\n\nConfidence: HIGH\nConfidence Basis: The image shows a classic presentation of impetigo with a raised lesion and yellowish discharge.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "bellspalsy-1",
+        "findings": "Category: SKIN\n\nObservations:\nThe image shows a close-up of the face. There is a visible area of redness on the cheek. The skin appears slightly swollen in that region. No obvious lesions, blisters, or crusts are visible in the provided image. The surrounding skin appears normal in color and texture.\n\nVisual Impression:\n1. Eczema — Redness and swelling on the cheek. 2. Contact dermatitis — Redness and swelling on the cheek.\n\nConfidence: MEDIUM\nConfidence Basis: The image quality is adequate, but the specific nature of the redness and swelling is not clearly defined.",
+        "score": {
+          "category_match": false,
+          "condition_hit": false,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "bruise-2",
+        "findings": "Category: SKIN\n\nObservations:\nThe image shows a large, irregularly shaped area of skin on the back. The affected area is characterized by a deep red to purplish hue. The borders of the lesion are somewhat ill-defined and appear to blend into the surrounding skin. There is no visible discharge or crusting on the surface. The texture of the affected skin appears slightly different from the surrounding normal skin.\n\nVisual Impression:\n1. Erythema (or possibly a large bruise) — The deep red to purplish color and the large area of affected skin suggest inflammation or bleeding under the skin.\n\nConfidence: MEDIUM\nConfidence Basis: The image quality is adequate, but the exact nature of the lesion (e.g., whether it is a bruise or a rash) is not definitively clear from a single photograph.",
+        "score": {
+          "category_match": false,
+          "condition_hit": true,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "chalazion-2",
+        "findings": "Category: EYE\n\nObservations:\nThe upper eyelid appears swollen and erythematous. There is a visible area of redness and inflammation on the eyelid margin. The lower eyelid appears relatively normal in appearance. No discharge is clearly visible in the image. The skin of the eyelid appears slightly thickened.\n\nVisual Impression:\n1. Blepharitis — The redness and swelling of the eyelid margin are consistent with inflammation of the eyelid glands.\n\nConfidence: MEDIUM\nConfidence Basis: The image quality is adequate, but the specific cause of the eyelid swelling is not definitively clear from this single view.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "coldsore-1",
+        "findings": "Category: SKIN\n\nObservations:\nThere is a raised, erythematous lesion on the lower lip. The lesion appears to have a central area of increased redness and possibly some superficial blistering. The borders of the lesion are somewhat irregular. There is no visible discharge or crusting on the surface. The surrounding skin appears normal.\n\nVisual Impression:\n1. Herpes Simplex Virus (HSV) infection — The lesion is a raised, erythematous area with possible blistering, which is characteristic of HSV. 2. Contact Dermatitis — The lesion is localized and erythematous, which could be due to contact with an irritant or allergen.\n\nConfidence: MEDIUM\nConfidence Basis: The image shows a raised, erythematous lesion with possible blistering, but the exact nature of the lesion is not fully clear.",
+        "score": {
+          "category_match": false,
+          "condition_hit": true,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "coldsore-2",
+        "findings": "Category: SKIN\n\nObservations:\nThere is a localized area of redness on the lower lip. The redness appears to be concentrated in a small region. There is a visible lesion with a slightly raised surface. The lesion has a somewhat irregular border. No discharge is visible from the lesion.\n\nVisual Impression:\n1. Herpes Simplex Virus (HSV) — The localized redness and raised lesion on the lip are characteristic of HSV. 2. Contact Dermatitis — The redness and raised lesion could be due to an allergic reaction to a substance.\n\nConfidence: MEDIUM\nConfidence Basis: The image shows a localized lesion on the lip, but the exact nature of the lesion is not clear from the image alone.",
+        "score": {
+          "category_match": false,
+          "condition_hit": true,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "edema-1",
+        "findings": "Category: SKIN\n\nObservations:\nThere is a diffuse area of redness and inflammation on the lower leg. The skin appears somewhat thickened and has a slightly scaly or crusted surface. There are several small, dark spots visible on the skin. The redness is most prominent in the lower portion of the leg.\n\nVisual Impression:\n1. Contact dermatitis — The diffuse redness and scaling suggest a reaction to an external substance. 2. Eczema — The scaly, inflamed appearance is consistent with eczema.\n\nConfidence: MEDIUM\nConfidence Basis: The image shows a diffuse rash with some scaling, but the exact cause is not clear from the image alone.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "edema-2",
+        "findings": "Category: SKIN\n\nObservations:\nThere is a localized area of redness and swelling on the lower leg. The redness appears to be concentrated in the mid-to-lower calf region. The skin surface in the affected area appears slightly textured or possibly slightly raised. There are no obvious blisters, ulcers, or foreign bodies visible in the image. The borders of the redness are somewhat ill-defined.\n\nVisual Impression:\n1. Cellulitis — The localized redness and swelling in the lower leg are suggestive of a bacterial skin infection.\n\nConfidence: MEDIUM\nConfidence Basis: The image shows a localized area of redness and swelling, which is consistent with cellulitis, but the lack of clear borders and the limited view of the entire leg make a definitive diagnosis difficult.",
+        "score": {
+          "category_match": true,
+          "condition_hit": true,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "gingivitis-2",
+        "findings": "Category: ORAL\n\nObservations:\nThe image shows the upper teeth and gums. The gingival tissue appears pink and healthy. There is no visible inflammation, swelling, or ulceration on the gums. The teeth appear to be in good condition with no obvious decay or discoloration. The oral mucosa appears normal.\n\nVisual Impression:\n1. Normal gingiva — The gingival tissue appears pink and healthy with no signs of inflammation or ulceration.\n\nConfidence: HIGH\nConfidence Basis: The image clearly shows the oral mucosa and gingiva, and there are no visible abnormalities.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "insectbite-1",
+        "findings": "Category: SKIN\n\nObservations:\nThere are several red, raised areas on the arm. The lesions appear to be circular or oval in shape. The borders of the lesions are somewhat defined. There is no visible discharge or crusting on the surface of the lesions. The surrounding skin appears normal.\n\nVisual Impression:\n1. Erythema multiforme — The red, raised areas on the arm are suggestive of this condition.\n2. Contact dermatitis — The distribution of the lesions on the arm could be due to contact with an irritant or allergen.\n\nConfidence: MEDIUM\nConfidence Basis: The image shows a pattern of red, raised lesions, but the exact cause cannot be determined from the image alone.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "insectbite-2",
+        "findings": "Category: SKIN\n\nObservations:\nThere are several red, raised lesions present on the lower leg. Some lesions appear to have a central punctum or small area of necrosis. The lesions are distributed across the skin surface, with some appearing more prominent than others. The surrounding skin appears normal in color and texture. There is no evidence of significant swelling or discharge.\n\nVisual Impression:\n1. Pyoderma gangrenosum — The presence of red, raised lesions with central necrosis is suggestive of this condition. 2. Erythema multiforme — The distribution and appearance of the lesions could be consistent with this condition.\n\nConfidence: MEDIUM\nConfidence Basis: The image shows a pattern of red, raised lesions with central necrosis, but the exact morphology and distribution are not fully clear.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "measles-2",
+        "findings": "Category: SKIN\n\nObservations:\nThe patient presents with a widespread rash involving the trunk and extremities. The rash appears as numerous small, red, flat or slightly raised spots. The distribution is diffuse across the visible skin surface. There is no evidence of blistering or crusting in the image. The skin color appears generally normal except for the areas affected by the rash.\n\nVisual Impression:\n1. Viral exanthem — The diffuse, red, flat rash is characteristic of viral infections. 2. Drug eruption — The widespread nature of the rash could be related to medication.\n\nConfidence: MEDIUM\nConfidence Basis: The image shows a diffuse rash, but the specific morphology of the lesions is not clear enough to definitively distinguish between viral exanthem and drug eruption.",
+        "score": {
+          "category_match": true,
+          "condition_hit": true,
+          "confidence": "MEDIUM"
+        }
+      },
+      {
+        "id": "paronychia-1",
+        "findings": "Category: SKIN\n\nObservations:\nThe image shows a close-up view of a human finger. The skin appears normal in color and texture. There are no visible lesions, rashes, or abnormalities on the surface of the skin. The nail appears intact and without any obvious signs of trauma or infection. The surrounding skin shows no signs of inflammation or swelling.\n\nVisual Impression:\n1. No obvious skin condition — The skin appears normal with no visible lesions or abnormalities.\n\nConfidence: HIGH\nConfidence Basis: The image shows a clear view of the skin with no visible abnormalities.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "paronychia-2",
+        "findings": "Category: MUSCULOSKELETAL\n\nObservations:\nThe image shows a hand with the fingers slightly flexed. There is no obvious swelling or deformity visible in the fingers. The skin appears normal in color and texture. No open wounds or lesions are present on the visible parts of the hand. The joints appear to be in a normal position.\n\nVisual Impression:\n1. No obvious musculoskeletal abnormality — The image shows a hand with no visible swelling, deformity, or other signs of musculoskeletal injury.\n\nConfidence: HIGH\nConfidence Basis: The image clearly shows a hand with no visible abnormalities.",
+        "score": {
+          "category_match": false,
+          "condition_hit": false,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "subconj-1",
+        "findings": "Category: EYE\n\nObservations:\nThe right eye is visibly red, with significant conjunctival injection. There is a noticeable amount of redness in the white part of the eye. The eyelid appears normal in shape and position. No discharge is clearly visible in the image. The pupil appears to be centrally located.\n\nVisual Impression:\n1. Conjunctivitis — The redness of the conjunctiva suggests inflammation of the eye's lining.\n\nConfidence: HIGH\nConfidence Basis: The image clearly shows significant conjunctival injection, which is a hallmark of conjunctivitis.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "subconj-2",
+        "findings": "Category: EYE\n\nObservations:\nThe conjunctiva of the right eye appears significantly injected with blood. There is a prominent area of redness located in the superior and temporal quadrants of the eye. The blood appears to be present in the conjunctival vessels, suggesting a possible vascular issue. The surrounding eyelid skin appears normal in color and texture. There is no visible discharge or swelling noted in the image.\n\nVisual Impression:\n1. Subconjunctival hemorrhage — The bright red area in the white of the eye is consistent with bleeding under the conjunctiva.\n\nConfidence: HIGH\nConfidence Basis: The image clearly shows a classic subconjunctival hemorrhage pattern.",
+        "score": {
+          "category_match": true,
+          "condition_hit": true,
+          "confidence": "HIGH"
+        }
+      },
+      {
+        "id": "sunburn-2",
+        "findings": "Category: SKIN\n\nObservations:\nThere is a localized area of skin discoloration on the upper arm. The affected area appears slightly raised and has a yellowish hue. The borders of the discoloration are somewhat ill-defined. There is no visible discharge or crusting present in the image. The surrounding skin appears normal in color and texture.\n\nVisual Impression:\n1. Eczema — The localized, raised, and discolored area is consistent with an eczematous reaction. 2. Contact dermatitis — The distribution and appearance of the lesion suggest a reaction to a substance.\n\nConfidence: MEDIUM\nConfidence Basis: The image quality is adequate, but the specific morphology of the lesion is not fully clear.",
+        "score": {
+          "category_match": true,
+          "condition_hit": false,
+          "confidence": "MEDIUM"
+        }
+      }
+    ]
+  }
+}

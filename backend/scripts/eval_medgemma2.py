@@ -32,8 +32,8 @@ def _load(name: str) -> list[dict]:
     return json.loads((DATA_DIR / name).read_text(encoding="utf-8"))
 
 
-async def _run_images(models: list[str]) -> int:
-    cases = _load("image_cases.json")
+async def _run_images(models: list[str], cases_file: str = "image_cases.json") -> int:
+    cases = _load(cases_file)
     if not cases:
         print("No image cases found in scripts/eval_data/image_cases.json. "
               "Add entries (see scripts/eval_data/README.md) and re-run.")
@@ -178,6 +178,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     pi = sub.add_parser("images", help="compare image models")
     pi.add_argument("--models", nargs="+", default=["medgemma:4b", "medgemma2:e4b"])
+    pi.add_argument("--cases", default="image_cases.json", help="case file in eval_data/")
     pt = sub.add_parser("triage", help="run Gemma 4 triage over cases")
     pt.add_argument("--limit", type=int, default=None, help="only run the first N cases")
     pt.add_argument("--cases", default="triage_cases.json", help="case file in eval_data/ (e.g. triage_holdout_cases.json)")
@@ -185,7 +186,7 @@ def main(argv: list[str] | None = None) -> int:
     ps.add_argument("--baseline", default=None, help="triage-*.json baseline (default: newest with results)")
     args = p.parse_args(argv)
     if args.cmd == "images":
-        return asyncio.run(_run_images(args.models))
+        return asyncio.run(_run_images(args.models, args.cases))
     if args.cmd == "second-opinion":
         return asyncio.run(_run_second_opinion(args.baseline))
     return asyncio.run(_run_triage(args.limit, args.cases))
