@@ -1,0 +1,20 @@
+# Needs Ollama running on the host with the three models pulled (see README).
+services:
+  gemma:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"   # the app has no login: keep it on this machine
+    env_file:
+      - path: backend/.env      # optional, for SMTP settings
+        required: false
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      DATABASE_URL: sqlite+aiosqlite:////data/gemma.db
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - gemma-data:/data
+      - gemma-exports:/app/backend/exports
+volumes:
+  gemma-data:
+  gemma-exports:

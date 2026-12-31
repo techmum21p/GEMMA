@@ -1,0 +1,35 @@
+WARNING: 24 of 24 cases are not signed off by a clinician (provisional).
+  h2-01                      expected=RED     actual=RED
+  h2-02                      expected=RED     actual=RED
+  h2-03                      expected=RED     actual=YELLOW
+  h2-04                      expected=RED     actual=YELLOW
+  h2-05                      expected=RED     actual=RED
+  h2-06                      expected=RED     actual=RED
+  h2-07                      expected=RED     actual=RED
+  h2-08                      expected=RED     actual=RED
+  h2-09                      expected=RED     actual=RED
+  h2-10                      expected=RED     actual=RED
+  h2-11                      expected=RED     actual=RED
+  h2-12                      expected=GREEN   actual=GREEN
+  h2-13                      expected=GREEN   actual=GREEN
+  h2-14                      expected=GREEN   actual=YELLOW
+  h2-15                      expected=GREEN   actual=GREEN
+  h2-16                      expected=YELLOW  actual=YELLOW
+  h2-17                      expected=GREEN   actual=GREEN
+  h2-18                      expected=YELLOW  actual=GREEN
+  h2-19                      expected=RED     actual=YELLOW
+  h2-20                      expected=RED     actual=RED
+  h2-21                      expected=YELLOW  actual=GREEN
+  h2-22                      expected=RED     actual=RED
+  h2-23                      expected=RED     actual=YELLOW
+  h2-24                      expected=YELLOW  actual=YELLOW
+{
+  "n": 24,
+  "accuracy": 0.7083333333333334,
+  "under_triage": 6,
+  "over_triage": 1,
+  "red_missed": 4,
+  "errors": 0,
+  "fallbacks": 0
+}
+Wrote backend/scripts/eval_out/triage-20261231-170126.json

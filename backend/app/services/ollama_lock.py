@@ -8,8 +8,9 @@ prefetch overlapping with a new Gemma 4 triage call), the model swap can
 corrupt the in-progress generation.
 
 This module exposes a single Semaphore(1) shared by every Ollama call site
-(triage_service.py, medgemma_enrichment_service.py, image_service.py).
-All callers use `async with ollama_lock.get(): ...` to queue their requests
+(the lock is taken inside medgemma_client.generate, used by image_service.py
+and medgemma_enrichment_service.py, and inside triage_service._call_gemma).
+Callers use `async with ollama_lock.get(): ...` to queue their requests
 and guarantee only one model call is active at any moment.
 """
 import asyncio

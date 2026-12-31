@@ -43,7 +43,7 @@ async def lifespan(app: FastAPI):
     logger.info("━━━ GEMMA startup sequence initiated ━━━")
     logger.info(f"  Ollama base URL : {settings.OLLAMA_BASE_URL}")
     logger.info(f"  Primary model   : {settings.GEMMA_MODEL}")
-    logger.info(f"  Image model     : {settings.MEDGEMMA_MODEL}")
+    logger.info(f"  Image model     : {settings.MEDGEMMA_IMAGE_MODEL or settings.MEDGEMMA_MODEL}")
     logger.info(f"  Database        : {settings.DATABASE_URL}")
     logger.info("  Initializing SQLite database…")
     await init_db()

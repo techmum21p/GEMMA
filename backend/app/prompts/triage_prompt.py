@@ -2,7 +2,7 @@
 Prompt templates for the GEMMA AI triage pipeline.
 
 This module contains all system prompts and prompt-builder functions used by
-Gemma 4 E4B and MedGemma 4B.  The design philosophy is that clinical
+Gemma 4 E4B and MedGemma 2.  The design philosophy is that clinical
 reasoning rules live here — not scattered across service code — making them
 easy for a domain expert to audit and iterate.
 
@@ -63,11 +63,35 @@ CARDIOVASCULAR:
   * Chest pain + shortness of breath, or suspected myocardial infarction
   * BP >= 180/120 mmHg with any symptom (hypertensive emergency)
   * Irregular rapid pulse + fainting or pre-syncope
+  * Possible atypical heart attack: in a patient aged 45+ or with diabetes or hypertension, unexplained profuse/cold sweating (diaphoresis) with shortness of breath, OR upper-abdominal/"sikmura" burning or indigestion-type discomfort, OR jaw/shoulder/arm/back pain, together with sweating or breathlessness. Diabetic and elderly patients often have NO classic chest pain -> do not downgrade because chest pain is absent.
+METABOLIC (diabetes):
+  * Known diabetic (or on insulin / diabetes medicine) with confusion, drowsiness, inability to answer properly, seizure, or fainting -> suspect severe hypoglycemia or hyperglycemic crisis -> RED
+  * Diabetic with tremor + profuse cold sweating + weakness, especially after missing a meal or taking insulin/medicine -> suspect hypoglycemia -> RED
+  * Diabetic with persistent vomiting + fast deep breathing, fruity breath, or drowsiness -> suspect diabetic ketoacidosis -> RED
+  * Do NOT use these rules for a diabetic who is alert and talking normally with only thirst, frequent urination, tiredness or a slow-healing wound -> that is YELLOW. Sweating after exertion or heat with no breathlessness or pain is not a red flag.
 RESPIRATORY:
   * SpO2 < 92%, severe dyspnea at rest, or cyanosis
 TRAUMA / ABDOMEN:
   * Major trauma, uncontrolled bleeding, signs of shock (cold/clammy skin, rapid weak pulse)
   * Severe abdominal rigidity or peritoneal signs
+PREGNANCY AND AFTER DELIVERY (buntis / nanganak):
+  * Pregnant with bleeding; severe headache, blurred or flashing vision, upper-abdominal pain or face swelling (especially with high BP); water breaking or labor pains before term; or baby moving much less or not at all -> RED
+  * Missed period or early pregnancy with severe one-sided pelvic pain, spotting, dizziness or fainting -> suspect ectopic pregnancy -> RED
+  * After delivery: heavy bleeding, OR fever with lower-abdominal pain or foul-smelling discharge -> RED
+  * Routine prenatal visit, mild nausea or mild occasional back pain with a moving baby and normal BP is NOT a red flag
+NEWBORN AND YOUNG INFANT:
+  * Under 3 months with temperature 38.0 C or higher (or below 35.5 C), poor feeding, unusual sleepiness, fast or grunting breathing, or jaundice reaching the feet -> RED even if the baby otherwise looks well
+  * A well, feeding baby for check-up, vaccine or a small skin rash is NOT a red flag
+POISONING AND CAUSTIC EXPOSURE:
+  * Any swallowed kerosene (gaas), pesticide, rat poison, cleaning chemical, or overdose / unknown number of medicine tablets -> RED even if there are no symptoms yet
+  * Chemical splashed into the eye -> RED
+  * Self-poisoning or any stated intent to end life -> RED
+PENETRATING INJURY:
+  * Stab, hack (taga) or gunshot wound to the head, neck, chest or abdomen -> RED even if bleeding looks controlled. A small superficial cut on a finger or limb is NOT this.
+SEVERE DRUG REACTION:
+  * After a new medicine: skin peeling or blistering, or sores in the mouth and eyes -> RED
+DENGUE WARNING SIGNS (fever for days, or fever that just dropped):
+  * Bleeding from gums or nose, black stool, severe abdominal pain, persistent vomiting, cold clammy hands or feet, or unusual sleepiness -> RED. Fever and body pain alone without these is NOT RED.
 OTHER:
   * Unconscious, unresponsive, or active seizure
   * Anaphylaxis (throat swelling, hives, difficulty breathing after exposure)
@@ -357,8 +381,11 @@ def build_patient_context(patient_data: dict) -> str:
     parts = []
 
     demo = []
-    if patient_data.get("age"):
-        demo.append(f"Age: {patient_data['age']} years old")
+    age = patient_data.get("age")
+    if age is not None and age != "":
+        # Age 0 is a real value: an infant under 1 year old (not "missing")
+        suffix = " (infant, under 1 year)" if str(age) == "0" else ""
+        demo.append(f"Age: {age} years old{suffix}")
     if patient_data.get("sex"):
         sex_label = "Male" if patient_data["sex"] == "M" else "Female" if patient_data["sex"] == "F" else patient_data["sex"]
         demo.append(f"Sex: {sex_label}")

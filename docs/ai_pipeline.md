@@ -4,7 +4,7 @@
 
 GEMMA uses two models with strictly separated roles:
 
-- **MedGemma 4B** (`medgemma:4b`) — visual specialist (Stage 0) and clinical enricher (PDF time). When an image is present, it produces structured observations and a confidence-rated visual impression. At PDF generation, it annotates each confirmed diagnosis with physician-facing workup and escalation notes.
+- **MedGemma 2 E4B** (`medgemma2:e4b`) — visual specialist (Stage 0) and clinical enricher (PDF time). When an image is present, it produces structured observations and a confidence-rated visual impression. At PDF generation, it annotates each confirmed diagnosis with physician-facing workup and escalation notes.
 - **Gemma 4 E4B** (`gemma4:e4b`) — the sole clinical decision-maker. It reads all available evidence, runs red-flag checks, ranks conditions, assigns the triage level, writes the SOAP note, and generates follow-up questions. It is the only model that outputs a triage level.
 
 The two models never call each other. MedGemma's output is structured text that gets parsed and injected into Gemma 4's prompt as a labeled evidence block. Gemma 4 is then explicitly instructed to reason about how much weight to give each component based on confidence.
@@ -29,7 +29,7 @@ Both inputs pass the selected file to `_processImageFile()` in `camera.js`, whic
 
 **Trigger:** BHW captures or uploads a photo at intake. Runs before any triage call.
 **File:** `app/services/image_service.py` → `analyze_image()`
-**Call:** Direct `httpx` POST to Ollama `/api/generate` with base64 image array. Temperature 0.1. No lock acquired (intentional — runs before the triage lock window).
+**Call:** `medgemma_client.generate` (Ollama `/api/generate` with base64 image array, temperature 0.1, `think: false`). The client takes `ollama_lock` itself, so Stage 0 can wait behind a background enrichment prefetch.
 
 MedGemma receives the base64-encoded image and the chief complaint. Its system prompt (`IMAGE_SYSTEM_PROMPT` in `image_prompt.py`) instructs it to output **exactly four labeled sections**:
 
@@ -217,11 +217,24 @@ Before calling MedGemma, `enrich_triage()` filters out placeholder conditions (`
 
 ---
 
+## Second Opinion — MedGemma 2: Independent Cross-Check
+
+**Trigger:** After every successful Gemma 4 triage (Stage 1a and Stage 2a) in `POST /api/triage` and `POST /api/triage/image`.
+**File:** `app/services/second_opinion_service.py` → `attach_second_opinion()`
+
+MedGemma 2 rates the same patient data independently. It never sees Gemma 4's output. The result is attached to the response as `second_opinion` (`level`, `reason`, `relation`, `flag`). `flag` is true only when MedGemma 2 rates the patient as more urgent than Gemma 4. The second opinion never changes `triage_level`; it only drives an amber notice on the result screen ("A second AI model rated this patient as more urgent (RED). Review carefully before deciding.") with the model's one-line reason. It is skipped for `is_fallback` results, and any failure or timeout (60 s) leaves `second_opinion` as null without affecting the triage response.
+
+**Evaluation (56 cases):** the second opinion caught 3 of Gemma 4's 4 misses (catch rate 0.75; 2 of the 3 RED misses) and raised 0 false alerts across the 52 cases Gemma 4 got right. Caveats: a single run; the cases were written by the assistant and reviewed by the product owner (clinician sign-off still pending); the eval feeds Stage 1a input only (no follow-up answers); `red-atypical-mi` was missed by both models (both said YELLOW).
+
+**Added latency:** about 2 s when both models stay loaded in memory (about 17 GB); on machines that cannot hold both, each triage also pays a model reload, which slows the second opinion and the next Gemma 4 call (see the RAM note in the README requirements and troubleshooting sections) (1.9 s mean in the eval; 2.0 s measured live). The Gemma 4 call itself takes about 85-100 s on the development laptop. Live end-to-end checks: 86 s for a case where both models agreed, 101 s for a case where the second opinion flagged RED against Gemma 4's YELLOW.
+
+---
+
 ## Concurrency
 
-Both `_call_gemma()` (Stages 1a and 2a) and `enrich_triage()` (PDF enrichment) acquire `ollama_lock` before posting to Ollama — a shared asyncio semaphore in `app/services/ollama_lock.py` that prevents concurrent model calls from queuing up against a single local Ollama instance.
+`_call_gemma()` (Stages 1a and 2a) and `medgemma_client.generate` (Stage 0 image analysis and PDF enrichment) acquire `ollama_lock` before posting to Ollama — a shared asyncio semaphore in `app/services/ollama_lock.py` that prevents concurrent model calls from queuing up against a single local Ollama instance.
 
-`analyze_image()` (Stage 0) does **not** acquire the lock. This is intentional: image analysis is a one-shot call that completes before the triage lock window opens, and not acquiring it here prevents a deadlock if image analysis and a concurrent triage are running.
+`analyze_image()` (Stage 0) goes through `medgemma_client.generate`, which takes the lock and sends `think: false`. A Stage 0 call may therefore queue behind an in-flight enrichment prefetch (and vice versa); calls are serialised, one model at a time.
 
 ---
 
@@ -276,10 +289,10 @@ BHW generates PDF
 ## Why Gemma 4 as the Clinical Reasoner
 
 **MedGemma's strength is vision, not multi-factor text reasoning.**
-MedGemma 4B is fine-tuned on medical images — radiology, pathology, dermatology. Its Stage 0 Visual Impressions are genuinely useful clinical hypotheses when confidence is HIGH. But roughly half of GEMMA's triage cases will have no photo at all, and for those cases there is no reason to expect a 4B vision model to outperform a larger general model on complex multi-factor clinical reasoning.
+MedGemma 2 E4B is a medically tuned vision-language model. Its Stage 0 Visual Impressions are genuinely useful clinical hypotheses when confidence is HIGH. On the MedQA benchmark it now scores higher than Gemma 4 E4B (82.3 vs 74.0, per Google's model card; MedGemma 1.5 4B scored 69.1). Gemma 4 nonetheless stays the primary reasoner by design: roughly half of GEMMA's triage cases have no photo at all, and the Taglish triage pipeline (prompts, JSON schema, fallback handling) was built and validated around Gemma 4's general reasoning and instruction following.
 
 **The triage prompt is extremely instruction-heavy.**
-The Gemma 4 system prompt runs ~100 lines: a 7-step ordered reasoning process, red-flag condition lists with hard escalation rules, few-shot examples (stroke vs hypertensive urgency), differential diagnosis rules, SOAP note format constraints with field-by-field language rules (Taglish vs English per field), and a structured JSON schema. Gemma 4 E4B follows long, complex instruction sets reliably and produces well-formed JSON. Running this on MedGemma 4B would produce more frequent format failures, worse instruction following, and more fallbacks.
+The Gemma 4 system prompt runs ~100 lines: a 7-step ordered reasoning process, red-flag condition lists with hard escalation rules, few-shot examples (stroke vs hypertensive urgency), differential diagnosis rules, SOAP note format constraints with field-by-field language rules (Taglish vs English per field), and a structured JSON schema. Gemma 4 E4B follows long, complex instruction sets reliably and produces well-formed JSON. Switching the primary role to MedGemma 2 E4B would require re-validating this prompt and could bring more frequent format failures and more fallbacks.
 
 **Confidence gating makes the vision contribution safe.**
 MedGemma's Visual Impression now does name conditions — but Gemma 4 is the gatekeeper. A HIGH-confidence impression gets heavy weight; a LOW-confidence one is explicitly labeled weak context. This means a blurry or irrelevant field photo cannot push a misdiagnosis — Gemma 4 will downweight it by design. The architecture makes the failure mode of a poor image safe rather than dangerous.

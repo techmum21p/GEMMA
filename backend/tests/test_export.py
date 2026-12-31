@@ -90,9 +90,15 @@ def test_excel_report_patient_count():
     os.unlink(excel_path)
 
 
-def test_pdf_report_creates_file():
+@pytest.mark.asyncio
+async def test_pdf_report_creates_file(monkeypatch):
+    async def no_enrichment(_triage_output):
+        return []
+
+    # generate_pdf is async and normally asks MedGemma for enrichment; keep the test offline.
+    monkeypatch.setattr("app.services.enrichment_cache.get_or_fetch", no_enrichment)
     patient = MOCK_PATIENTS[0]
-    pdf_path = generate_pdf(patient, "Maria Santos")
+    pdf_path = await generate_pdf(patient, "Maria Santos")
     assert Path(pdf_path).exists()
     assert pdf_path.endswith(".pdf")
     os.unlink(pdf_path)

@@ -315,6 +315,11 @@
       </div>
     </div>
 
+    <div id="safety-flag-notice" role="alert" class="hidden bg-red-50 rounded-2xl shadow-sm px-5 py-4 mb-4 border-l-4 border-danger">
+        <div class="font-display font-bold text-red-900 text-base leading-snug">Danger sign detected. Refer immediately.</div>
+        <div id="safety-flag-list" class="text-base text-red-800 mt-1 leading-snug break-words"></div>
+      </div>
+
     <!-- AI result content — hidden when is_fallback=true -->
     <div id="ai-result-content">
 
@@ -326,6 +331,17 @@
           <div class="text-xs text-yellow-700 mt-1 leading-snug">
             Answer the follow-up questions below, then tap <strong>Submit Answers</strong> to confirm the triage level.
           </div>
+        </div>
+      </div>
+
+      <!-- Second-opinion notice — shown only when a second AI model rated more urgent -->
+      <div id="second-opinion-notice" class="hidden bg-amber-50 rounded-2xl shadow-sm px-5 py-4 mt-4 border-l-4 border-amber-500 items-start gap-4">
+        <span class="text-3xl leading-none mt-0.5">⚠️</span>
+        <div class="min-h-[48px] min-w-0 flex-1 break-words">
+          <div class="font-display font-bold text-amber-900 text-base leading-snug">
+            A second AI model suggests this patient may be more urgent (<strong id="second-opinion-level"></strong>) than the preliminary assessment. Review carefully before deciding.
+          </div>
+          <div id="second-opinion-reason" class="text-base text-amber-800 mt-1 leading-snug"></div>
         </div>
       </div>
 
@@ -391,6 +407,22 @@
     <div id="verdict-panel" class="rounded-2xl py-6 px-5 text-white text-center shadow-md">
       <div id="verdict-level" class="font-display font-black text-3xl tracking-wide leading-tight"></div>
       <div id="verdict-action" class="text-sm font-semibold mt-1.5 opacity-90 uppercase tracking-wide"></div>
+    </div>
+
+    <div id="summary-safety-flag-notice" role="alert" class="hidden bg-red-50 rounded-2xl shadow-sm px-5 py-4 mt-4 border-l-4 border-danger">
+        <div class="font-display font-bold text-red-900 text-base leading-snug">Danger sign detected. Refer immediately.</div>
+        <div id="summary-safety-flag-list" class="text-base text-red-800 mt-1 leading-snug break-words"></div>
+      </div>
+
+      <!-- Second-opinion notice (summary) — shown only when a second AI model rated more urgent -->
+    <div id="summary-second-opinion-notice" class="hidden bg-amber-50 rounded-2xl shadow-sm px-5 py-4 border-l-4 border-amber-500 items-start gap-4">
+      <span class="text-3xl leading-none mt-0.5">⚠️</span>
+      <div class="min-h-[48px] min-w-0 flex-1 break-words">
+        <div class="font-display font-bold text-amber-900 text-base leading-snug">
+          A second AI model rated this patient as more urgent (<strong id="summary-second-opinion-level"></strong>) than the level shown above. Review carefully before deciding.
+        </div>
+        <div id="summary-second-opinion-reason" class="text-base text-amber-800 mt-1 leading-snug"></div>
+      </div>
     </div>
 
     <!-- SOAP note — card design matching reference -->

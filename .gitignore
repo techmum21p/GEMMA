@@ -65,3 +65,8 @@ stitch_gemma_triage_assistant/
 
 # Backup files
 *.bak.py
+backend/scripts/eval_out/
+backend/scripts/eval_data/images/
+
+# Built demo output
+demo/public/

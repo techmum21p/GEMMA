@@ -1,0 +1,104 @@
+[
+ {
+  "key": "green-cold",
+  "label": "Cold and mild cough",
+  "name": "Ana (sample)",
+  "age": 24,
+  "sex": "F",
+  "bp": "110/70",
+  "temp": "36.9",
+  "hr": "80",
+  "spo2": "99",
+  "complaint": "Baradong ilong at makati ang lalamunan mula kahapon.",
+  "answers": [
+   "Unti-unti lang po, mula kahapon.",
+   "Minsan po kapag nagbabago ang panahon.",
+   "Hindi naman po lumalala."
+  ]
+ },
+ {
+  "key": "green-back",
+  "label": "Back pain after harvest",
+  "name": "Ben (sample)",
+  "age": 53,
+  "sex": "M",
+  "bp": "126/82",
+  "temp": "36.6",
+  "hr": "76",
+  "spo2": "98",
+  "complaint": "Pananakit ng likod matapos mag-ani, nakakagalaw.",
+  "answers": [
+   "Sa likod lang po, hindi bumababa sa paa. Masakit kapag yumuyuko.",
+   "Wala pong pamamanhid o panghihina.",
+   "Parang pagod na kalamnan lang po."
+  ]
+ },
+ {
+  "key": "yellow-fever",
+  "label": "Fever and productive cough",
+  "name": "Carla (sample)",
+  "age": 34,
+  "sex": "F",
+  "bp": "118/76",
+  "temp": "38.2",
+  "hr": "92",
+  "spo2": "97",
+  "complaint": "Ubo na may dilaw na plema at lagnat apat na araw na.",
+  "answers": [
+   "Wala naman po akong nakasamang may sakit.",
+   "Hindi po hinihingal at walang paninikip ng dibdib.",
+   "Medyo masakit po ang katawan."
+  ]
+ },
+ {
+  "key": "yellow-bp",
+  "label": "High blood pressure, ran out of medicine",
+  "name": "Dado (sample)",
+  "age": 55,
+  "sex": "M",
+  "bp": "164/100",
+  "temp": "36.7",
+  "hr": "84",
+  "spo2": "97",
+  "complaint": "Medyo masakit ang batok, naubusan ng gamot sa altapresyon isang linggo na.",
+  "answers": [
+   "Mas ramdam po sa umaga, hindi naman matindi.",
+   "Wala pong panlalabo ng mata, pamamanhid o pagkahilo.",
+   "Unti-unti lang po, mga tatlong araw na."
+  ]
+ },
+ {
+  "key": "red-stroke",
+  "label": "Sudden weakness and slurred speech",
+  "name": "Ester (sample)",
+  "age": 67,
+  "sex": "F",
+  "bp": "180/110",
+  "temp": "36.7",
+  "hr": "90",
+  "spo2": "96",
+  "complaint": "Biglang namanhid at nanghina ang kanang kamay at paa, bulol magsalita at nakalihis ang mukha.",
+  "answers": [
+   "Mga isang oras pa lang po ang nakalipas.",
+   "Wala pong sakit ng ulo o pagsusuka.",
+   "Medyo lumalabo po ang paningin niya."
+  ]
+ },
+ {
+  "key": "red-chest",
+  "label": "Crushing chest pain",
+  "name": "Fely (sample)",
+  "age": 58,
+  "sex": "M",
+  "bp": "160/100",
+  "temp": "36.8",
+  "hr": "110",
+  "spo2": "92",
+  "complaint": "Biglang sumakit ang dibdib, kumakalat sa braso at pawis na pawis, hirap huminga.",
+  "answers": [
+   "Tuloy-tuloy po, hindi nawawala.",
+   "Mas hirap po huminga kapag nakahiga.",
+   "Wala pong manas sa binti."
+  ]
+ }
+]

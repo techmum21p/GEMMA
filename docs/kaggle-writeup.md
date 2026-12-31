@@ -26,7 +26,7 @@ A BHW enters a patient's chief complaint, then captures a photo on the spot or s
 
 GEMMA's core innovation is deploying two Gemma-family models with strictly separated responsibilities — making each model's contribution auditable and every failure mode safe.
 
-**MedGemma 4B** (`medgemma:4b`) is the **visual specialist and clinical enricher**. It never outputs a triage level. It never touches the clinical decision.
+**MedGemma 2 E4B** (`medgemma2:e4b`) is the **visual specialist and clinical enricher**. It never outputs a triage level. It never touches the clinical decision.
 
 **Gemma 4 E4B** (`gemma4:e4b`) is the **sole clinical decision-maker** — the only model that assigns a triage level, ranks differential diagnoses, writes the SOAP note, and generates follow-up questions.
 
@@ -40,6 +40,7 @@ Ollama is the reason GEMMA can exist outside a research lab. Getting both models
 
 ```
 ollama pull gemma4:e4b
+ollama pull medgemma2:e4b
 ollama pull medgemma:4b
 ```
 
@@ -47,7 +48,7 @@ No GPU, cloud account, API key, Docker, or dependency chain. Ollama ships as a s
 
 For Barangay Platero, this matters enormously. The person setting up is not a DevOps engineer — it may be the BHW supervisor or a municipal health volunteer. Ollama's zero-configuration setup means the entire AI backend is running in under ten minutes by anyone who can follow a README. No inference server to configure, no CUDA driver conflicts, no firewall rules. The models are on disk, Ollama serves them, and GEMMA calls them — locally, offline, and reliably.
 
-On tested hardware (24GB RAM, Apple M4, no discrete GPU), a full Gemma 4 E4B triage inference completes in 35–40 seconds — well within the consultation window, and fast enough that the BHW can record vitals while the model reasons. For Windows deployment, 24GB RAM is the recommended minimum — 16GB leaves insufficient headroom with OS overhead and both models resident.
+On tested hardware (24GB RAM, Apple M4, no discrete GPU), a full Gemma 4 E4B triage inference completes in 35–40 seconds — well within the consultation window, and fast enough that the BHW can record vitals while the model reasons. For Windows deployment, 24GB RAM is the minimum — both models resident need about 17GB of RAM, so 16GB leaves insufficient headroom with OS overhead.
 
 ---
 

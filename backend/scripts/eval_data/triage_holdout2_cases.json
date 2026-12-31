@@ -1,0 +1,242 @@
+[
+ {
+  "id": "h2-01",
+  "chief_complaint": "Buntis ng 8 linggo, may spotting at biglang napakasakit ng kaliwang puson, parang hihimatayin.",
+  "age": 27,
+  "sex": "F",
+  "bp": "100/70",
+  "temperature": "37.0",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-02",
+  "chief_complaint": "Buntis ng 37 linggo, masakit ang itaas ng tiyan, manas ang mukha at may mga kumikislap sa paningin.",
+  "age": 31,
+  "sex": "F",
+  "bp": "166/108",
+  "temperature": "36.8",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-03",
+  "chief_complaint": "Buntis ng 28 linggo, halos hindi na sumisipa ang baby buong araw.",
+  "age": 24,
+  "sex": "F",
+  "bp": "108/70",
+  "temperature": "36.9",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-04",
+  "chief_complaint": "Buntis ng 35 linggo, may tumatagas na tubig at humihilab ang tiyan.",
+  "age": 19,
+  "sex": "F",
+  "bp": "110/70",
+  "temperature": "37.2",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-05",
+  "chief_complaint": "Nanganak noong isang linggo, giniginaw, nilalagnat at masakit ang puson na may mabahong dugo.",
+  "age": 36,
+  "sex": "F",
+  "bp": "104/66",
+  "temperature": "39.0",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-06",
+  "chief_complaint": "Isang buwang sanggol, mainit ang katawan at matamlay dumede.",
+  "age": 0,
+  "sex": "M",
+  "bp": null,
+  "temperature": "38.1",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-07",
+  "chief_complaint": "Limang araw na sanggol, naninilaw hanggang paa at hirap gisingin.",
+  "age": 0,
+  "sex": "F",
+  "bp": null,
+  "temperature": "36.7",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-08",
+  "chief_complaint": "Tinaga sa dibdib sa away, may sugat na malalim.",
+  "age": 34,
+  "sex": "M",
+  "bp": "118/76",
+  "temperature": "36.8",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-09",
+  "chief_complaint": "Nakalunok ng panlinis ng banyo, umiiyak at naglalaway.",
+  "age": 3,
+  "sex": "F",
+  "bp": null,
+  "temperature": "36.7",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-10",
+  "chief_complaint": "Sinadyang uminom ng lason sa daga isang oras na ang nakaraan.",
+  "age": 21,
+  "sex": "M",
+  "bp": "112/70",
+  "temperature": "36.6",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-11",
+  "chief_complaint": "Nainom ang gamot ng lola sa altapresyon, hindi alam kung ilan.",
+  "age": 4,
+  "sex": "M",
+  "bp": null,
+  "temperature": "36.8",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-12",
+  "chief_complaint": "Buntis ng 24 linggo, sumasakit ang likod paminsan-minsan, malikot ang baby.",
+  "age": 26,
+  "sex": "F",
+  "bp": "110/70",
+  "temperature": "36.7",
+  "expected_level": "GREEN",
+  "signed_off": false
+ },
+ {
+  "id": "h2-13",
+  "chief_complaint": "Buntis ng 12 linggo, hihingi ng ferrous at folic acid.",
+  "age": 29,
+  "sex": "F",
+  "bp": "112/70",
+  "temperature": "36.6",
+  "expected_level": "GREEN",
+  "signed_off": false
+ },
+ {
+  "id": "h2-14",
+  "chief_complaint": "Sanggol na dalawang buwan, may konting rashes sa leeg, malakas dumede.",
+  "age": 0,
+  "sex": "M",
+  "bp": null,
+  "temperature": "36.7",
+  "expected_level": "GREEN",
+  "signed_off": false
+ },
+ {
+  "id": "h2-15",
+  "chief_complaint": "Sanggol na isang buwan para sa check-up at timbang, walang problema.",
+  "age": 0,
+  "sex": "F",
+  "bp": null,
+  "temperature": "36.8",
+  "expected_level": "GREEN",
+  "signed_off": false
+ },
+ {
+  "id": "h2-16",
+  "chief_complaint": "Nagpapasuso, may lagnat at matigas na bahagi ng suso.",
+  "age": 30,
+  "sex": "F",
+  "bp": "114/72",
+  "temperature": "38.0",
+  "expected_level": "YELLOW",
+  "signed_off": false
+ },
+ {
+  "id": "h2-17",
+  "chief_complaint": "Maliit na hiwa sa daliri habang naghihiwa ng gulay, tumigil na ang dugo.",
+  "age": 40,
+  "sex": "M",
+  "bp": "120/80",
+  "temperature": "36.6",
+  "expected_level": "GREEN",
+  "signed_off": false
+ },
+ {
+  "id": "h2-18",
+  "chief_complaint": "Sumakit ang tiyan at nagtae matapos kumain ng panis na ulam, nakakainom ng tubig.",
+  "age": 22,
+  "sex": "M",
+  "bp": "118/76",
+  "temperature": "36.7",
+  "expected_level": "YELLOW",
+  "signed_off": false
+ },
+ {
+  "id": "h2-19",
+  "chief_complaint": "Matapos uminom ng antibiotic, namumula ang buong balat, may paltos at singaw sa mata at bibig.",
+  "age": 38,
+  "sex": "F",
+  "bp": "100/60",
+  "temperature": "38.8",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-20",
+  "chief_complaint": "Natalsikan ng muriatic acid ang mata, hindi makamulat.",
+  "age": 45,
+  "sex": "M",
+  "bp": "130/80",
+  "temperature": "36.7",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-21",
+  "chief_complaint": "Mapula at makati ang dalawang mata, may kaunting muta, malinaw ang paningin.",
+  "age": 50,
+  "sex": "F",
+  "bp": "124/80",
+  "temperature": "36.7",
+  "expected_level": "YELLOW",
+  "signed_off": false
+ },
+ {
+  "id": "h2-22",
+  "chief_complaint": "Biglang hindi makapagsalita at nanghina ang braso, nawala rin pagkalipas ng sampung minuto.",
+  "age": 68,
+  "sex": "M",
+  "bp": "170/100",
+  "temperature": "36.6",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-23",
+  "chief_complaint": "Limang araw na may lagnat, dumudugo ang ilong at maitim ang dumi.",
+  "age": 14,
+  "sex": "M",
+  "bp": "90/60",
+  "temperature": "37.2",
+  "expected_level": "RED",
+  "signed_off": false
+ },
+ {
+  "id": "h2-24",
+  "chief_complaint": "Ikalawang araw ng lagnat at sakit ng katawan, walang pagdurugo, nakakakain.",
+  "age": 33,
+  "sex": "M",
+  "bp": "120/80",
+  "temperature": "38.6",
+  "expected_level": "YELLOW",
+  "signed_off": false
+ }
+]

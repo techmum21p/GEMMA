@@ -1,0 +1,285 @@
+[
+ {
+  "id": "abscess-1",
+  "path": "scripts/eval_data/images/abscess-1.jpg",
+  "chief_complaint": "May namamaga at masakit na bukol sa balat",
+  "expected_category": "SKIN",
+  "expected_conditions": [
+   "abscess",
+   "boil",
+   "furuncle"
+  ],
+  "title": "File:Abszess.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Abszess.jpg",
+  "license": "CC BY-SA 2.0 de",
+  "author": "Sven Teschke",
+  "signed_off": false
+ },
+ {
+  "id": "abscess-2",
+  "path": "scripts/eval_data/images/abscess-2.jpg",
+  "chief_complaint": "May bukol na may nana",
+  "expected_category": "SKIN",
+  "expected_conditions": [
+   "abscess",
+   "boil",
+   "furuncle"
+  ],
+  "title": "File:Five day old Abscess.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Five_day_old_Abscess.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Amrith Raj",
+  "signed_off": false
+ },
+ {
+  "id": "bellspalsy-1",
+  "path": "scripts/eval_data/images/bellspalsy-1.jpg",
+  "chief_complaint": "Hindi maigalaw ang kalahati ng mukha",
+  "expected_category": "OTHER",
+  "expected_conditions": [
+   "palsy",
+   "facial weakness",
+   "facial droop",
+   "asymmetry"
+  ],
+  "title": "File:Bell's Palsy smiling.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bell%27s_Palsy_smiling.jpg",
+  "license": "CC0",
+  "author": "Shantoo",
+  "signed_off": false
+ },
+ {
+  "id": "bruise-2",
+  "path": "scripts/eval_data/images/bruise-2.jpg",
+  "chief_complaint": "May malaking pasa",
+  "expected_category": "WOUND",
+  "expected_conditions": [
+   "bruise",
+   "hematoma",
+   "ecchymosis",
+   "contusion"
+  ],
+  "title": "File:Pferdekuss.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Pferdekuss.jpg",
+  "license": "CC0",
+  "author": "Ribelle2289",
+  "signed_off": false
+ },
+ {
+  "id": "chalazion-2",
+  "path": "scripts/eval_data/images/chalazion-2.jpg",
+  "chief_complaint": "Namamaga ang talukap ng mata",
+  "expected_category": "EYE",
+  "expected_conditions": [
+   "chalazion",
+   "stye",
+   "hordeolum"
+  ],
+  "title": "File:Chalazion2 01242005 (cropped).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Chalazion2_01242005_(cropped).jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Jordan M. Graff, MD",
+  "signed_off": false
+ },
+ {
+  "id": "coldsore-1",
+  "path": "scripts/eval_data/images/coldsore-1.jpg",
+  "chief_complaint": "May singaw sa labi",
+  "expected_category": "ORAL",
+  "expected_conditions": [
+   "herpes",
+   "cold sore"
+  ],
+  "title": "File:Herpes(PHIL 1573 lores).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Herpes(PHIL_1573_lores).jpg",
+  "license": "Public domain",
+  "author": "",
+  "signed_off": false
+ },
+ {
+  "id": "coldsore-2",
+  "path": "scripts/eval_data/images/coldsore-2.jpg",
+  "chief_complaint": "May paltos sa labi",
+  "expected_category": "ORAL",
+  "expected_conditions": [
+   "herpes",
+   "cold sore"
+  ],
+  "title": "File:Herpes labialis.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Herpes_labialis.jpg",
+  "license": "Public domain",
+  "author": "Metju12",
+  "signed_off": false
+ },
+ {
+  "id": "edema-1",
+  "path": "scripts/eval_data/images/edema-1.jpg",
+  "chief_complaint": "Namamaga at namumula ang binti",
+  "expected_category": "SKIN",
+  "expected_conditions": [
+   "cellulitis",
+   "infection",
+   "erysipelas"
+  ],
+  "title": "File:Pitting Edema2008.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Pitting_Edema2008.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "James Heilman, MD",
+  "signed_off": false
+ },
+ {
+  "id": "edema-2",
+  "path": "scripts/eval_data/images/edema-2.jpg",
+  "chief_complaint": "Masakit at namamaga ang paa",
+  "expected_category": "SKIN",
+  "expected_conditions": [
+   "cellulitis",
+   "infection",
+   "erysipelas"
+  ],
+  "title": "File:Recurrent erysipelas on edematous leg.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Recurrent_erysipelas_on_edematous_leg.jpg",
+  "license": "CC0",
+  "author": "Mikael Häggström",
+  "signed_off": false
+ },
+ {
+  "id": "gingivitis-2",
+  "path": "scripts/eval_data/images/gingivitis-2.jpg",
+  "chief_complaint": "Namamaga at dumudugo ang gilagid",
+  "expected_category": "ORAL",
+  "expected_conditions": [
+   "gingivitis",
+   "gum"
+  ],
+  "title": "File:Ulcerative necrotizing gingivitis.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ulcerative_necrotizing_gingivitis.jpg",
+  "license": "Public domain",
+  "author": "dr.Mohamed HAMZE",
+  "signed_off": false
+ },
+ {
+  "id": "insectbite-1",
+  "path": "scripts/eval_data/images/insectbite-1.jpg",
+  "chief_complaint": "Makating pantal sa braso",
+  "expected_category": "SKIN",
+  "expected_conditions": [
+   "bite",
+   "urticaria"
+  ],
+  "title": "File:Skin reaction to insect bites.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Skin_reaction_to_insect_bites.jpg",
+  "license": "CC0",
+  "author": "Whispyhistory",
+  "signed_off": false
+ },
+ {
+  "id": "insectbite-2",
+  "path": "scripts/eval_data/images/insectbite-2.jpg",
+  "chief_complaint": "Makating butlig sa binti",
+  "expected_category": "SKIN",
+  "expected_conditions": [
+   "bite",
+   "urticaria",
+   "dermatitis"
+  ],
+  "title": "File:Bites of a blood-sucking insect (Tabanidae) 003a.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bites_of_a_blood-sucking_insect_(Tabanidae)_003a.jpg",
+  "license": "CC BY-SA 4.0",
+  "author": "NiaPol",
+  "signed_off": false
+ },
+ {
+  "id": "measles-2",
+  "path": "scripts/eval_data/images/measles-2.jpg",
+  "chief_complaint": "Pantal sa buong katawan at may lagnat",
+  "expected_category": "SKIN",
+  "expected_conditions": [
+   "measles",
+   "rubeola",
+   "viral exanthem"
+  ],
+  "title": "File:RougeoleDP.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:RougeoleDP.jpg",
+  "license": "Public domain",
+  "author": "CDC/NIP/Barbara Rice",
+  "signed_off": false
+ },
+ {
+  "id": "paronychia-1",
+  "path": "scripts/eval_data/images/paronychia-1.jpg",
+  "chief_complaint": "Namamaga ang gilid ng kuko",
+  "expected_category": "SKIN",
+  "expected_conditions": [
+   "paronychia",
+   "nail"
+  ],
+  "title": "File:Paronychia on index finger.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Paronychia_on_index_finger.jpg",
+  "license": "CC BY 4.0",
+  "author": "Hannah Clover",
+  "signed_off": false
+ },
+ {
+  "id": "paronychia-2",
+  "path": "scripts/eval_data/images/paronychia-2.jpg",
+  "chief_complaint": "Masakit at namamaga ang daliri",
+  "expected_category": "SKIN",
+  "expected_conditions": [
+   "paronychia",
+   "abscess",
+   "infection",
+   "felon"
+  ],
+  "title": "File:Paronychia.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Paronychia.jpg",
+  "license": "Public domain",
+  "author": "Chris Craig (Ciotog)",
+  "signed_off": false
+ },
+ {
+  "id": "subconj-1",
+  "path": "scripts/eval_data/images/subconj-1.jpg",
+  "chief_complaint": "Namula ang mata",
+  "expected_category": "EYE",
+  "expected_conditions": [
+   "subconjunctival",
+   "hemorrhage"
+  ],
+  "title": "File:Subconjunctival hemorrhage 01.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Subconjunctival_hemorrhage_01.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "FiP",
+  "signed_off": false
+ },
+ {
+  "id": "subconj-2",
+  "path": "scripts/eval_data/images/subconj-2.jpg",
+  "chief_complaint": "May dugo sa puti ng mata",
+  "expected_category": "EYE",
+  "expected_conditions": [
+   "subconjunctival",
+   "hemorrhage"
+  ],
+  "title": "File:Subconjunctival hemorrhage eye.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:Subconjunctival_hemorrhage_eye.JPG",
+  "license": "CC BY-SA 3.0",
+  "author": "Daniel Flather",
+  "signed_off": false
+ },
+ {
+  "id": "sunburn-2",
+  "path": "scripts/eval_data/images/sunburn-2.jpg",
+  "chief_complaint": "Mahapdi at namumula ang balat matapos mabilad",
+  "expected_category": "SKIN",
+  "expected_conditions": [
+   "sunburn",
+   "burn"
+  ],
+  "title": "File:Sunburn blisters.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Sunburn_blisters.jpg",
+  "license": "CC BY-SA 3.0",
+  "author": "Axelv",
+  "signed_off": false
+ }
+]

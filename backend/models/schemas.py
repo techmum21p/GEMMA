@@ -42,6 +42,13 @@ class SoapNote(BaseModel):
     P: str
 
 
+class SecondOpinion(BaseModel):
+    level: str
+    reason: str
+    relation: str
+    flag: bool
+
+
 class TriageResponse(BaseModel):
     triage_level: str
     triage_reason: str
@@ -50,6 +57,11 @@ class TriageResponse(BaseModel):
     soap_summary: SoapNote
     disclaimer: str
     is_fallback: bool = False
+    safety_flags: list[str] = []
+    second_opinion: SecondOpinion | None = None
+    # Set only by /api/triage/image
+    image_path: str | None = None
+    image_findings: str | None = None
 
 
 # ── Image ─────────────────────────────────────────────────────────────────────

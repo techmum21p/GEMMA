@@ -34,6 +34,7 @@ import time
 
 import httpx
 
+from app.services.red_flag_floor import apply_red_flag_floor
 from app.core.config import settings
 from app.services import ollama_lock
 from app.prompts.triage_prompt import (
@@ -79,7 +80,7 @@ def _build_fallback_with_patient_data(patient_data: dict) -> dict:
         vitals.append(f"HR: {patient_data['heart_rate']} bpm")
     if patient_data.get("spo2"):
         vitals.append(f"SpO2: {patient_data['spo2']}%")
-    if patient_data.get("age"):
+    if patient_data.get("age") is not None and patient_data.get("age") != "":
         vitals.append(f"Age: {patient_data['age']}")
     if patient_data.get("sex"):
         vitals.append(f"Sex: {patient_data['sex']}")
@@ -341,7 +342,7 @@ async def _run_initial_triage(patient_data: dict) -> dict:
     """
     _stage_header("Stage 1a", "Initial Triage Assessment — Gemma 4 E4B")
     complaint = (patient_data.get("chief_complaint") or "")[:80]
-    age = patient_data.get("age") or "?"
+    age = patient_data.get("age") if patient_data.get("age") is not None else "?"
     sex = patient_data.get("sex") or "?"
     vitals = []
     if patient_data.get("bp"):
@@ -361,7 +362,7 @@ async def _run_initial_triage(patient_data: dict) -> dict:
     t0 = time.perf_counter()
     try:
         triage_prompt = build_gemma4_triage_prompt(patient_data)
-        raw = await _call_gemma(triage_prompt, num_predict=4096, num_ctx=8192, temperature=1.0)
+        raw = await _call_gemma(triage_prompt, num_predict=4096, num_ctx=8192, temperature=settings.GEMMA_TEMPERATURE)
 
         parse_t0 = time.perf_counter()
         result = _parse_triage_json(raw)
@@ -400,7 +401,7 @@ async def _run_refined_triage(patient_data: dict) -> dict:
     t0 = time.perf_counter()
     try:
         triage_prompt = build_gemma4_triage_prompt(patient_data)
-        raw = await _call_gemma(triage_prompt, num_predict=4096, num_ctx=8192, temperature=1.0)
+        raw = await _call_gemma(triage_prompt, num_predict=4096, num_ctx=8192, temperature=settings.GEMMA_TEMPERATURE)
 
         parse_t0 = time.perf_counter()
         result = _parse_triage_json(raw)
@@ -442,8 +443,10 @@ async def run_triage(patient_data: dict) -> dict:
     stage = "Stage 2a (refined)" if patient_data.get("followup_answers") else "Stage 1a (initial)"
     logger.info(f"  ▶ run_triage called → routing to {stage}")
     if patient_data.get("followup_answers"):
-        return await _run_refined_triage(patient_data)
-    return await _run_initial_triage(patient_data)
+        result = await _run_refined_triage(patient_data)
+    else:
+        result = await _run_initial_triage(patient_data)
+    return apply_red_flag_floor(patient_data, result)
 
 
 async def run_fallback_stress_test(patient_data: dict) -> dict:

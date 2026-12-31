@@ -307,8 +307,35 @@ async function submitTriage() {
   }
 }
 
+function renderSecondOpinion(result, prefix = '') {
+  const notice = document.getElementById(`${prefix}second-opinion-notice`);
+  if (!notice) return;
+  const so = result && result.second_opinion;
+  const show = !!so && so.flag === true && !result.is_fallback;
+  const levelEl = document.getElementById(`${prefix}second-opinion-level`);
+  const reasonEl = document.getElementById(`${prefix}second-opinion-reason`);
+  if (levelEl) levelEl.textContent = show ? String(so.level || '') : '';
+  if (reasonEl) {
+    let reason = show ? String(so.reason || '') : '';
+    if (reason.length > 300) reason = reason.slice(0, 297) + '...';
+    reasonEl.textContent = reason;
+  }
+  notice.classList.toggle('hidden', !show);
+  notice.classList.toggle('flex', show);
+}
+
+function renderSafetyFlags(result, prefix = '') {
+  const notice = document.getElementById(`${prefix}safety-flag-notice`);
+  if (!notice) return;
+  const flags = (result && result.safety_flags) || [];
+  document.getElementById(`${prefix}safety-flag-list`).textContent = flags.join(', ');
+  notice.classList.toggle('hidden', flags.length === 0);
+}
+
 function renderTriageResult(result) {
   const isFallback = result.is_fallback === true;
+  renderSecondOpinion(result);
+  renderSafetyFlags(result);
 
   const fallbackBanner = document.getElementById('fallback-banner');
   const aiContent = document.getElementById('ai-result-content');
@@ -326,7 +353,10 @@ function renderTriageResult(result) {
     btnSave.textContent = isFallback ? '💾 Save with Manual Level' : '✅ Skip & Save Patient';
   }
 
-  if (isFallback) return;
+  if (isFallback) {
+    if (result.safety_flags?.length) selectManualLevel('RED');
+    return;
+  }
 
   // Render chief complaint as bullet list
   const complaintEl = document.getElementById('result-complaint-list');
@@ -398,7 +428,7 @@ async function simulateAIFailure() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         chief_complaint: complaint,
-        age: parseInt(document.getElementById('input-age')?.value) || null,
+        age: Number.isNaN(parseInt(document.getElementById('input-age')?.value)) ? null : parseInt(document.getElementById('input-age').value),
         sex: sexEl ? sexEl.value : null,
         bp: bp || null,
         temperature: document.getElementById('input-temp')?.value.trim() || null,
@@ -498,6 +528,9 @@ async function proceedToSummary() {
     result.soap_summary.P = `Refer to physician for evaluation. Manual triage level: ${state.manualTriageLevel}.`;
   }
 
+  renderSecondOpinion(result, 'summary-');
+  renderSafetyFlags(result, 'summary-');
+
   const soap = result.soap_summary || {};
   document.getElementById('soap-s').textContent = soap.S || '';
   document.getElementById('soap-o').textContent = soap.O || '';
@@ -526,7 +559,8 @@ async function proceedToSummary() {
 
   const complaint = readComplaint();
   const name      = document.getElementById('input-name').value.trim() || null;
-  const age       = parseInt(document.getElementById('input-age').value) || null;
+  const ageParsed = parseInt(document.getElementById('input-age').value);
+  const age       = Number.isNaN(ageParsed) ? null : ageParsed;  // 0 = infant, a real age
   const address   = document.getElementById('input-address').value.trim() || null;
   const bpSysP = document.getElementById('input-bp-sys')?.value.trim() || '';
   const bpDiaP = document.getElementById('input-bp-dia')?.value.trim() || '';
@@ -542,7 +576,7 @@ async function proceedToSummary() {
 
   // Age chip
   const chipAge = document.getElementById('chip-age');
-  if (age) { chipAge.textContent = `${age}y`; chipAge.classList.remove('hidden'); }
+  if (age !== null && age !== undefined) { chipAge.textContent = `${age}y`; chipAge.classList.remove('hidden'); }
   else chipAge.classList.add('hidden');
 
   // Sex chip
@@ -756,6 +790,10 @@ function clearIntakeForm() {
   state.currentPatientId = null;
   state.followupQA = null;
   state.manualTriageLevel = null;
+  renderSecondOpinion(null);
+  renderSecondOpinion(null, 'summary-');
+  renderSafetyFlags(null);
+  renderSafetyFlags(null, 'summary-');
   document.getElementById('image-findings-card').classList.add('hidden');
 }
 
@@ -824,7 +862,7 @@ function renderPatientLog() {
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-3 h-3 rounded-full flex-shrink-0 ${dotColors[p.triage_level] || 'bg-yellow-400'}"></div>
           <span class="font-semibold text-sm truncate">${p.name || 'Anonymous'}</span>
-          ${p.age ? `<span class="text-xs text-gray-400 flex-shrink-0">${p.age}${p.sex || ''}</span>` : ''}
+          ${p.age !== null && p.age !== undefined ? `<span class="text-xs text-gray-400 flex-shrink-0">${p.age}${p.sex || ''}</span>` : ''}
         </div>
         <span class="text-xs text-gray-400 flex-shrink-0">${timeStr}</span>
       </div>
