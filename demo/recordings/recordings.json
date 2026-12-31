@@ -1,0 +1,997 @@
+{
+ "samples": [
+  {
+   "case": {
+    "key": "green-cold",
+    "label": "Cold and mild cough",
+    "name": "Ana (sample)",
+    "age": 24,
+    "sex": "F",
+    "bp": "110/70",
+    "temp": "36.9",
+    "hr": "80",
+    "spo2": "99",
+    "complaint": "Baradong ilong at makati ang lalamunan mula kahapon.",
+    "answers": [
+     "Unti-unti lang po, mula kahapon.",
+     "Minsan po kapag nagbabago ang panahon.",
+     "Hindi naman po lumalala."
+    ]
+   },
+   "initial": {
+    "triage_level": "GREEN",
+    "triage_reason": "Dahil ang mga symptoms (baradong ilong at makating lalamunan) ay mild at kumpleto ang vitals ni patient, at wala ring red flag na nakita, ang kaso ay pwedeng-pwede pang i-manage sa bahay (home care). Dapat monitor lang natin kung may bumaya o lumala.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Viral Upper Respiratory Tract Infection (Common Cold)",
+      "plain_explanation": "Ito ang pinaka-karaniwan. Ito ay sanhi ng iba't ibang virus na nagpapabara ng ilong at nagpapakalanta ng lalamunan. Kadalasan itong mild at kusang gumagaling sa loob ng 7-10 araw."
+     },
+     {
+      "rank": 2,
+      "condition": "Allergic Rhinitis",
+      "plain_explanation": "Ito naman ay reaksyon ng katawan sa allergens (tulad ng pollen, alikabok, o dumi). Ang sintomas ay baradong ilong, pangangati, at pagbahing. Kinakailangan i-check kung may exposure sa allergens."
+     },
+     {
+      "rank": 3,
+      "condition": "COVID-19 / Influenza",
+      "plain_explanation": "Dahil may respiratory symptoms, hindi natin pwedeng i-exclude ang flu o COVID-19. Ito ay dapat i-consider, lalo na kung magkakaroon ng lagnat o pananakit ng katawan."
+     },
+     {
+      "rank": 4,
+      "condition": "Acute Sinusitis",
+      "plain_explanation": "Ito ay pamamaga ng mga sinuses (butil sa mukha) na nagdudulot ng matinding baradong ilong at minsan may kaakibat na pananakit ng mukha. Dapat itong bantayan."
+     },
+     {
+      "rank": 5,
+      "condition": "Mild Pharyngitis",
+      "plain_explanation": "Ito ay pamamaga lang ng lalamunan. Kahit na kasama ang baradong ilong, ang makating lalamunan ay maaaring simple lang na irritation mula sa viral infection."
+     }
+    ],
+    "followup_questions": [
+     "Noong nagsimula ang mga sintomas, biglaan ba itong naramdaman, o unti-unti lang?",
+     "May history po ba siya dati na ganyan ang symptoms, lalo na pag may pagbabago sa season o kapaligiran?",
+     "Mas lumalala ba ang baradong ilong o pangangati sa lalamunan pag nag-exercise, o pag nasa exposed area?"
+    ],
+    "soap_summary": {
+     "S": "Patient reports nasal congestion and a scratchy throat that started yesterday.",
+     "O": "BP: 110/70 mmHg | Temp: 36.9 °C | HR: 80 bpm | SpO2: 99%",
+     "A": "Working Dx: Viral Upper Respiratory Tract Infection (Common Cold) — Mild, typical presentation of rhinitis and pharyngitis in a stable young patient. R/O Allergic Rhinitis — Clinical picture is supportive; R/O Mild Sinusitis — Must monitor for signs of facial pain or thick colored discharge.",
+     "P": "GREEN. Ang payo ay mag-rest, uminom ng maligamgam na likido (tulad ng tea) para sa lalamunan, at mag-humidify ng hangin sa loob ng bahay. Watch for: Difficulty breathing, high fever, severe facial pain, or drainage na kulay berde/dilaw."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "GREEN",
+     "reason": "The patient presents with mild symptoms of nasal congestion and throat irritation without any signs of severe illness or distress.",
+     "relation": "agree",
+     "flag": false
+    }
+   },
+   "refined": {
+    "triage_level": "GREEN",
+    "triage_reason": "Dahil ang mga sintomas (baradong ilong at makati ang lalamunan) ay mild lang, unti-unti ang pagsisimula, at stable ang vitals, hindi ito emergency. Ang focus ay sa home care at self-management para maibsan ang discomfort.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Allergic Rhinitis",
+      "plain_explanation": "Ito ay pamamaga ng lining ng ilong at sinuses dahil sa allergy (pollen, dust, etc.). Ito ang pinakamalamang dahil nabanggit niya na minsan itong lumalala kapag nagbabago ang panahon."
+     },
+     {
+      "rank": 2,
+      "condition": "Viral Upper Respiratory Tract Infection (Common Cold)",
+      "plain_explanation": "Ito ay simpleng sipon na dulot ng virus. Ang sintomas ay karaniwan: baradong ilong, at minsan kasama ang kasikipan o ubo. Ang gradual onset ay akma dito."
+     },
+     {
+      "rank": 3,
+      "condition": "Non-Allergic Rhinitis",
+      "plain_explanation": "Ito ay pamamaga ng ilong na walang kinalaman sa allergy. Maaari itong dulot ng irritants sa kapaligiran (hangin, usok, matapang na amoy)."
+     },
+     {
+      "rank": 4,
+      "condition": "Acute Sinusitis",
+      "plain_explanation": "Pamamaga ng sinuses (sinong mga butas sa mukha) na kadalasang kasunod ng matinding sipon. Karaniwan itong may mas matindi at matagal na sintomas."
+     },
+     {
+      "rank": 5,
+      "condition": "Mild Mild Bronchitis",
+      "plain_explanation": "Pangangitim ng bronchial tubes (daanan ng hangin sa baga) na nagdudulot ng pagka-ubo at paminsan-minsang kasikipan."
+     }
+    ],
+    "followup_questions": [],
+    "soap_summary": {
+     "S": "Patient reports baradong ilong at makati ang lalamunan mula kahapon, na nagsimula nang unti-unti.",
+     "O": "BP: 110/70 mmHg | Temp: 36.9 °C | HR: 80 bpm | SpO2: 99%",
+     "A": "Working Dx: Allergic Rhinitis — Nagpapakita ng seasonal history at mild symptoms na nagpapahiwatig ng allergic reaction. R/O Common Cold — Ang gradual onset ay pwedeng viral, pero mas nagpapahiwatig ng irritation. R/O Environmental Rhinitis — Iba pang irritants na maaaring sanhi ng sintomas.",
+     "P": "GREEN. BHW counseling: Mag-advise ng steam inhalation, saline rinse, at sufficient fluids. Watch for: Paglala ng sintomas (severe difficulty breathing), kasama itong lagnat, o paglabas ng kulay na plema."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "GREEN",
+     "reason": "The patient's symptoms are mild and not associated with any immediate life-threatening signs or severe exacerbations.",
+     "relation": "agree",
+     "flag": false
+    },
+    "image_path": null,
+    "image_findings": null
+   },
+   "patient": {
+    "id": 1,
+    "shift_id": "c3ebaff3-d0d4-4cc9-b2dd-cedc82251cc6",
+    "timestamp": "2026-12-31T13:06:21.098898",
+    "name": "Ana (sample)",
+    "age": 24,
+    "sex": "F",
+    "address": "Sample only",
+    "bp": "110/70",
+    "temperature": "36.9",
+    "heart_rate": "80",
+    "spo2": "99",
+    "chief_complaint": "Baradong ilong at makati ang lalamunan mula kahapon.",
+    "image_path": null,
+    "image_findings": null,
+    "followup_questions": "[]",
+    "followup_qa": "{\"Noong nagsimula ang mga sintomas, biglaan ba itong naramdaman, o unti-unti lang?\": \"Unti-unti lang po, mula kahapon.\", \"May history po ba siya dati na ganyan ang symptoms, lalo na pag may pagbabago sa season o kapaligiran?\": \"Minsan po kapag nagbabago ang panahon.\", \"Mas lumalala ba ang baradong ilong o pangangati sa lalamunan pag nag-exercise, o pag nasa exposed area?\": \"Hindi naman po lumalala.\"}",
+    "triage_level": "GREEN",
+    "triage_reason": "Dahil ang mga sintomas (baradong ilong at makati ang lalamunan) ay mild lang, unti-unti ang pagsisimula, at stable ang vitals, hindi ito emergency. Ang focus ay sa home care at self-management para maibsan ang discomfort.",
+    "top_conditions": "[{\"rank\": 1, \"condition\": \"Allergic Rhinitis\", \"plain_explanation\": \"Ito ay pamamaga ng lining ng ilong at sinuses dahil sa allergy (pollen, dust, etc.). Ito ang pinakamalamang dahil nabanggit niya na minsan itong lumalala kapag nagbabago ang panahon.\"}, {\"rank\": 2, \"condition\": \"Viral Upper Respiratory Tract Infection (Common Cold)\", \"plain_explanation\": \"Ito ay simpleng sipon na dulot ng virus. Ang sintomas ay karaniwan: baradong ilong, at minsan kasama ang kasikipan o ubo. Ang gradual onset ay akma dito.\"}, {\"rank\": 3, \"condition\": \"Non-Allergic Rhinitis\", \"plain_explanation\": \"Ito ay pamamaga ng ilong na walang kinalaman sa allergy. Maaari itong dulot ng irritants sa kapaligiran (hangin, usok, matapang na amoy).\"}, {\"rank\": 4, \"condition\": \"Acute Sinusitis\", \"plain_explanation\": \"Pamamaga ng sinuses (sinong mga butas sa mukha) na kadalasang kasunod ng matinding sipon. Karaniwan itong may mas matindi at matagal na sintomas.\"}, {\"rank\": 5, \"condition\": \"Mild Mild Bronchitis\", \"plain_explanation\": \"Pangangitim ng bronchial tubes (daanan ng hangin sa baga) na nagdudulot ng pagka-ubo at paminsan-minsang kasikipan.\"}]",
+    "soap_notes": "{\"S\": \"Patient reports baradong ilong at makati ang lalamunan mula kahapon, na nagsimula nang unti-unti.\", \"O\": \"BP: 110/70 mmHg | Temp: 36.9 \\u00b0C | HR: 80 bpm | SpO2: 99%\", \"A\": \"Working Dx: Allergic Rhinitis \\u2014 Nagpapakita ng seasonal history at mild symptoms na nagpapahiwatig ng allergic reaction. R/O Common Cold \\u2014 Ang gradual onset ay pwedeng viral, pero mas nagpapahiwatig ng irritation. R/O Environmental Rhinitis \\u2014 Iba pang irritants na maaaring sanhi ng sintomas.\", \"P\": \"GREEN. BHW counseling: Mag-advise ng steam inhalation, saline rinse, at sufficient fluids. Watch for: Paglala ng sintomas (severe difficulty breathing), kasama itong lagnat, o paglabas ng kulay na plema.\"}",
+    "status": "Pending",
+    "pdf_path": null
+   }
+  },
+  {
+   "case": {
+    "key": "green-back",
+    "label": "Back pain after harvest",
+    "name": "Ben (sample)",
+    "age": 53,
+    "sex": "M",
+    "bp": "126/82",
+    "temp": "36.6",
+    "hr": "76",
+    "spo2": "98",
+    "complaint": "Pananakit ng likod matapos mag-ani, nakakagalaw.",
+    "answers": [
+     "Sa likod lang po, hindi bumababa sa paa. Masakit kapag yumuyuko.",
+     "Wala pong pamamanhid o panghihina.",
+     "Parang pagod na kalamnan lang po."
+    ]
+   },
+   "initial": {
+    "triage_level": "GREEN",
+    "triage_reason": "Walang RED flags. Ang back pain ay mukhang mechanical o muscle strain lang dahil sa pisikal na trabaho (mag-ani). Normal ang vital signs, at hindi may signs ng stroke, internal bleeding, o matinding emergency. Ang pangangalaga ay sa bahay lang, pero kailangan pa rin ng check-up para masigurong hindi ito disc problem.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Lumbosacral Musculoskeletal Strain",
+      "plain_explanation": "Ito ay pamamaga o pilay lang ng mga muscles o ligaments sa likod. Ito ang pinaka-karaniwan pagkatapos ng matinding pisikal na trabaho tulad ng pag-aani. Usually, sa bahay lang naagamot."
+     },
+     {
+      "rank": 2,
+      "condition": "Lumbar Disc Herniation",
+      "plain_explanation": "Ito ay paglabas o pagkapunit ng disc cushion sa pagitan ng vertebrae. Nagdudulot ito ng matinding sakit na minsan ay bumababa pa sa paa (sciatic pain) at kailangan ng mas detalyadong atensyon."
+     },
+     {
+      "rank": 3,
+      "condition": "Lumbar Spinal Stenosis",
+      "plain_explanation": "Ito ay pagliit ng space sa spinal canal kung saan dumadaan ang nerves. Nagdudulot ito ng sakit o pamamanhid lalo na kapag matagal maglakad o tumayo. Dapat itong i-check para sa matinding kaso."
+     },
+     {
+      "rank": 4,
+      "condition": "Sciatica",
+      "plain_explanation": "Hindi ito sakit mismo, kundi ang pangalan ng sakit na nararamdaman kapag na-irita o na-compress ang sciatic nerve, na kadalasan ay sanhi ng lalo na ng herniated disc."
+     },
+     {
+      "rank": 5,
+      "condition": "Mechanical Back Pain",
+      "plain_explanation": "Ito ang general term para sa back pain na nauugnay sa postura, paggalaw, o pagod. Ito ang pangkalahatang kategorya ng nararanasan mo."
+     }
+    ],
+    "followup_questions": [
+     "Kapag gumagalaw ka o nagtatawid, lumalala ba ang sakit? Sa saan masakit, sa likod mismo ba o bumababa hanggang paa?",
+     "May kasama bang pamamanhid (numbness) o panghihina sa paa o binti mo?",
+     "Saan mo nararamdaman ang pinakamatinding kirot? Ito ba ay parang muscle ache, o mas parang electric shock?"
+    ],
+    "soap_summary": {
+     "S": "Patient reports back pain (pananakit ng likod) that began after doing physical labor (mag-ani), and the pain is movable/radiating.",
+     "O": "BP: 126/82 mmHg | Temp: 36.6 °C | HR: 76 bpm | SpO2: 98%",
+     "A": "Working Dx: Lumbosacral Musculoskeletal Strain — Acute onset of back pain following strenuous physical activity (harvesting). R/O Lumbar Disc Herniation — Pain radiating, worse with movement. R/O Lumbar Spinal Stenosis — Should assess for specific movements (e.g., walking distance) and positional relief.",
+     "P": "GREEN. Magpahinga muna at magbigay ng mga over-the-counter pain relievers (NSAIDs, if safe). Mag-apply ng ice/heat at iwasan ang matitinding paggalaw. Watch for: Hindi bumubuti ang sakit pagkalipas ng 3 araw, numbness/weakness sa paa, o panghihina na hindi normal."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "GREEN",
+     "reason": "The patient presents with back pain after harvesting, which is manageable with home care and routine follow-up, as vital signs are stable.",
+     "relation": "agree",
+     "flag": false
+    }
+   },
+   "refined": {
+    "triage_level": "GREEN",
+    "triage_reason": "Dahil stable ang vitals at ang ulat ng pasyente ay nagpapakita ng mechanical pain na masakit kapag gumagalaw o yumuyuko, at wala siyang numbness, tingling, o weakness sa paa. Ito ay karaniwang epekto ng sobrang pagod ng kalamnan (muscle strain) pagkatapos mag-ehardor. Dahil walang red flags at ang symptoms ay pang-home care at rest lang, GREEN ang tahi.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Lumbosacral Musculoskeletal Strain",
+      "plain_explanation": "Ito ay strain o sugat lang sa kalamnan (muscles) o ligaments sa likod na dulot ng sobrang pagod o biglaang matinding physical activity, tulad ng pag-ani. Dahil mechanical ito, lumalala kapag gumalaw ka at gumagaling sa pahinga."
+     },
+     {
+      "rank": 2,
+      "condition": "Lumbar Disc Herniation",
+      "plain_explanation": "Ito ay paglabas ng padding (disc material) sa pagitan ng vertebrae ng likod. Karaniwan, nagdudulot ito ng pananakit na bumababa hanggang paa (sciatica) kasama ng pamamanhid o panghihina sa binti."
+     },
+     {
+      "rank": 3,
+      "condition": "Lumbar Spinal Stenosis",
+      "plain_explanation": "Ito ay pagliit ng espasyo sa likod ng spinal cord. Kadalasan, ang sintomas nito ay pagkahilo o pananakit sa binti na bumabalik kapag naglalakad nang matagal at nawawala pag nagre-rest ka o yumuyuko."
+     },
+     {
+      "rank": 4,
+      "condition": "Sciatica",
+      "plain_explanation": "Ito ay isang sintomas (hindi isang diagnosis) na tumutukoy sa pagkirot na sumusunod sa sciatic nerve. Kung ang sakit mo ay bumababa hanggang paa, at matindi ito, dapat iisipin ito, pero mas mababa ang chance dahil wala kang numbness o weakness."
+     },
+     {
+      "rank": 5,
+      "condition": "Piriformis Syndrome",
+      "plain_explanation": "Ang pamamaga o iritasyon ng muscle sa puwit (buttock) na pwedeng maingay o kumalat pababa sa binti. Ito rin ay mechanical at minsan ginagawan ito ng pagkakamali na herniated disc."
+     }
+    ],
+    "followup_questions": [],
+    "soap_summary": {
+     "S": "Umatayaw ang pasyente na may pananakit sa likod dahil sa pag-ani, na lumalala kapag gumagalaw o yumuyuko. Ayon sa kanya, ang sakit ay parang pagod lang ng kalamnan at wala siyang nararamdaman na numbness o panghihina.",
+     "O": "BP: 126/82 mmHg | Temp: 36.6 °C | HR: 76 bpm | SpO2: 98%",
+     "A": "Working Dx: Lumbosacral Musculoskeletal Strain — Mechanical pain aggravated by movement, localized to the back, and associated with normal neurological examination (no numbness or weakness). R/O Lumbar Disc Herniation — Unlikely, as there are no signs of radiating pain (sciatica) or objective neurological deficits; R/O Lumbar Spinal Stenosis — Unlikely, as symptoms are localized and not related to walking patterns (neurogenic claudication).",
+     "P": "[GREEN]. Ibigay ang paunang first aid: kailangan ng rest at cold compression sa unang 48 oras. Paalalahanan ang pasyente na iwasan ang mabibigat na pag-angat at matutulog sa posisyon na komportable para sa likod. Bantayan ang: Paglala ng tingling, numbness, o weakness sa paa (signs of nerve compression)."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "GREEN",
+     "reason": "The patient's back pain is described as muscle ache related to physical labor and is not associated with neurological deficits or severe symptoms.",
+     "relation": "agree",
+     "flag": false
+    },
+    "image_path": null,
+    "image_findings": null
+   },
+   "patient": {
+    "id": 2,
+    "shift_id": "c3ebaff3-d0d4-4cc9-b2dd-cedc82251cc6",
+    "timestamp": "2026-12-31T13:08:33.878887",
+    "name": "Ben (sample)",
+    "age": 53,
+    "sex": "M",
+    "address": "Sample only",
+    "bp": "126/82",
+    "temperature": "36.6",
+    "heart_rate": "76",
+    "spo2": "98",
+    "chief_complaint": "Pananakit ng likod matapos mag-ani, nakakagalaw.",
+    "image_path": null,
+    "image_findings": null,
+    "followup_questions": "[]",
+    "followup_qa": "{\"Kapag gumagalaw ka o nagtatawid, lumalala ba ang sakit? Sa saan masakit, sa likod mismo ba o bumababa hanggang paa?\": \"Sa likod lang po, hindi bumababa sa paa. Masakit kapag yumuyuko.\", \"May kasama bang pamamanhid (numbness) o panghihina sa paa o binti mo?\": \"Wala pong pamamanhid o panghihina.\", \"Saan mo nararamdaman ang pinakamatinding kirot? Ito ba ay parang muscle ache, o mas parang electric shock?\": \"Parang pagod na kalamnan lang po.\"}",
+    "triage_level": "GREEN",
+    "triage_reason": "Dahil stable ang vitals at ang ulat ng pasyente ay nagpapakita ng mechanical pain na masakit kapag gumagalaw o yumuyuko, at wala siyang numbness, tingling, o weakness sa paa. Ito ay karaniwang epekto ng sobrang pagod ng kalamnan (muscle strain) pagkatapos mag-ehardor. Dahil walang red flags at ang symptoms ay pang-home care at rest lang, GREEN ang tahi.",
+    "top_conditions": "[{\"rank\": 1, \"condition\": \"Lumbosacral Musculoskeletal Strain\", \"plain_explanation\": \"Ito ay strain o sugat lang sa kalamnan (muscles) o ligaments sa likod na dulot ng sobrang pagod o biglaang matinding physical activity, tulad ng pag-ani. Dahil mechanical ito, lumalala kapag gumalaw ka at gumagaling sa pahinga.\"}, {\"rank\": 2, \"condition\": \"Lumbar Disc Herniation\", \"plain_explanation\": \"Ito ay paglabas ng padding (disc material) sa pagitan ng vertebrae ng likod. Karaniwan, nagdudulot ito ng pananakit na bumababa hanggang paa (sciatica) kasama ng pamamanhid o panghihina sa binti.\"}, {\"rank\": 3, \"condition\": \"Lumbar Spinal Stenosis\", \"plain_explanation\": \"Ito ay pagliit ng espasyo sa likod ng spinal cord. Kadalasan, ang sintomas nito ay pagkahilo o pananakit sa binti na bumabalik kapag naglalakad nang matagal at nawawala pag nagre-rest ka o yumuyuko.\"}, {\"rank\": 4, \"condition\": \"Sciatica\", \"plain_explanation\": \"Ito ay isang sintomas (hindi isang diagnosis) na tumutukoy sa pagkirot na sumusunod sa sciatic nerve. Kung ang sakit mo ay bumababa hanggang paa, at matindi ito, dapat iisipin ito, pero mas mababa ang chance dahil wala kang numbness o weakness.\"}, {\"rank\": 5, \"condition\": \"Piriformis Syndrome\", \"plain_explanation\": \"Ang pamamaga o iritasyon ng muscle sa puwit (buttock) na pwedeng maingay o kumalat pababa sa binti. Ito rin ay mechanical at minsan ginagawan ito ng pagkakamali na herniated disc.\"}]",
+    "soap_notes": "{\"S\": \"Umatayaw ang pasyente na may pananakit sa likod dahil sa pag-ani, na lumalala kapag gumagalaw o yumuyuko. Ayon sa kanya, ang sakit ay parang pagod lang ng kalamnan at wala siyang nararamdaman na numbness o panghihina.\", \"O\": \"BP: 126/82 mmHg | Temp: 36.6 \\u00b0C | HR: 76 bpm | SpO2: 98%\", \"A\": \"Working Dx: Lumbosacral Musculoskeletal Strain \\u2014 Mechanical pain aggravated by movement, localized to the back, and associated with normal neurological examination (no numbness or weakness). R/O Lumbar Disc Herniation \\u2014 Unlikely, as there are no signs of radiating pain (sciatica) or objective neurological deficits; R/O Lumbar Spinal Stenosis \\u2014 Unlikely, as symptoms are localized and not related to walking patterns (neurogenic claudication).\", \"P\": \"[GREEN]. Ibigay ang paunang first aid: kailangan ng rest at cold compression sa unang 48 oras. Paalalahanan ang pasyente na iwasan ang mabibigat na pag-angat at matutulog sa posisyon na komportable para sa likod. Bantayan ang: Paglala ng tingling, numbness, o weakness sa paa (signs of nerve compression).\"}",
+    "status": "Pending",
+    "pdf_path": null
+   }
+  },
+  {
+   "case": {
+    "key": "yellow-fever",
+    "label": "Fever and productive cough",
+    "name": "Carla (sample)",
+    "age": 34,
+    "sex": "F",
+    "bp": "118/76",
+    "temp": "38.2",
+    "hr": "92",
+    "spo2": "97",
+    "complaint": "Ubo na may dilaw na plema at lagnat apat na araw na.",
+    "answers": [
+     "Wala naman po akong nakasamang may sakit.",
+     "Hindi po hinihingal at walang paninikip ng dibdib.",
+     "Medyo masakit po ang katawan."
+    ]
+   },
+   "initial": {
+    "triage_level": "YELLOW",
+    "triage_reason": "Ang pasyente ay may lagnat at productive cough for 4 days. Ito ay nagpapakita ng acute respiratory infection. Walang nakitang 'red flag' sa vitals (SpO2 97%, BP stable) o neurological status. Kailangan pa rin itong masuri ng doktor para malaman kung bacterial pneumonia ito o simpleng viral bronchitis. Hindi naman siya emergency (RED), pero kailangan pa ring ma-monitor at ipasuri.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Acute Bronchitis",
+      "plain_explanation": "Ito ay pamamaga ng bronchial tubes na karaniwang nagdudulot ng matinding ubo na may plema. Madalas itong sanhi ng viral infection, at ang mga sintomas (productive cough, fever) ay akma dito."
+     },
+     {
+      "rank": 2,
+      "condition": "Community-Acquired Pneumonia (CAP)",
+      "plain_explanation": "Ito ay impeksyon sa baga (lungs) na mas seryoso. Dapat itong i-rule out dahil ang lagnat at malumang ubo ay maaari ring indikasyon. Nangangailangan ito ng masusing pag-e-examine ng doktor."
+     },
+     {
+      "rank": 3,
+      "condition": "Viral Upper Respiratory Infection (URI)",
+      "plain_explanation": "Ito ang pinakakaraniwan. Ang ubo, sipon, at lagnat ay madalas dahil sa simpleng virus (tulad ng common cold) na nagdudulot ng sintomas sa itaas na bahagi ng respiratory system."
+     },
+     {
+      "rank": 4,
+      "condition": "Influenza (Flu)",
+      "plain_explanation": "Ito ay isang viral infection na kadalasan nagdudulot ng biglaang lagnat, ubo, at body aches. Dapat ito ma-confirm ng medical professional."
+     },
+     {
+      "rank": 5,
+      "condition": "Sinusitis",
+      "plain_explanation": "Ang pamamaga ng sinuses ay maaaring magresulta sa pag-uubo at paglabas ng dilaw na plema dahil sa pagtulo ng mucus."
+     }
+    ],
+    "followup_questions": [
+     "Dati na ba kayong nagka-trangkaso o may exposure sa may maysakit bago nagsimula ang ubo at lagnat?",
+     "Kapag umuubo, may kasama ring hirap huminga o parang kinakausap ang dibdib (chest tightness)?",
+     "Nang araw na nagsimula ang lagnat, may kasama ring pagsakit ba sa ulo o katawan (body aches)?"
+    ],
+    "soap_summary": {
+     "S": "Ang pasyente ay nagre-report ng ubo na may dilaw na plema at may kasamang lagnat na tumatagal na ng apat na araw.",
+     "O": "BP: 118/76 mmHg | Temp: 38.2 C | HR: 92 bpm | SpO2: 97%",
+     "A": "Working Dx: Acute Bronchitis or Viral Upper Respiratory Infection — Productive cough and fever over days, with stable vital signs and no signs of respiratory distress. R/O Community-Acquired Pneumonia — Must rule out based on physical exam (breath sounds) and potential need for chest X-ray; R/O Influenza — Given the typical onset and fever pattern.",
+     "P": "YELLOW. Magpa-monitor ng pasyente para sa signs of respiratory distress (pagkahilo, hirap huminga). Magpahinga at mag-inom ng maraming tubig. Watch for: Pagbaba ng SpO2 (<92%), hirap huminga, pagtaas ng lagnat (over 39.5°C) na hindi ma-manage ng gamot."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "YELLOW",
+     "reason": "The patient has a fever and cough with yellow phlegm for four days, which requires clinical evaluation today but is not immediately life-threatening.",
+     "relation": "agree",
+     "flag": false
+    }
+   },
+   "refined": {
+    "triage_level": "YELLOW",
+    "triage_reason": "Stable ang vital signs ng pasyente at walang mga RED FLAG (tulad ng severe difficulty breathing, high fever, o signs of shock). Gayunpaman, dahil apat na araw na ang ubo at lagnat, kailangan pa ring i-check kung Pneumonia o mas malalang impeksiyon ito. Kailangan pa rin ng paalala sa pamilya para bumalik sa klinika kung lumala.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Acute Bronchitis",
+      "plain_explanation": "Ito ay pamamaga ng bronchi (daanan ng hangin sa baga) na nagdudulot ng ubo at plema. Madalas itong viral at ang lagnat at body aches ay pangkalahatang sintomas ng impeksiyon, at hindi ito kasing-delikado ng Pneumonia."
+     },
+     {
+      "rank": 2,
+      "condition": "Community-Acquired Pneumonia (CAP)",
+      "plain_explanation": "Ito ay impeksiyon sa baga. Kailangan itong i-rule out dahil ang matagal na lagnat at ubo ay posibleng tanda nito. Ngunit stable ang vital signs niya, kaya hindi ito urgent RED."
+     },
+     {
+      "rank": 3,
+      "condition": "Viral Upper Respiratory Infection (URI)",
+      "plain_explanation": "Ito ang pinaka-common na sanhi ng ubo at lagnat (tulad ng common cold). Kadalasan itong hindi kailangan ng matinding gamot, maliban sa pahinga at hydration."
+     },
+     {
+      "rank": 4,
+      "condition": "Influenza",
+      "plain_explanation": "Ito ay viral infection na nagdudulot ng biglaang lagnat, ubo, at matinding body aches. Dapat bantayan ang mga sintomas, lalo na kung tataas pa ang lagnat."
+     },
+     {
+      "rank": 5,
+      "condition": "Sinusitis",
+      "plain_explanation": "Puwede itong sanhi ng pagdumi ng plema sa ubo. Ito ay nangyayari kapag namamaga ang sinus cavities, na madalas sinasamahan ng sipon at fever."
+     }
+    ],
+    "followup_questions": [],
+    "soap_summary": {
+     "S": "Ang pasyente ay uubo na may dilaw na plema at may lagnat na tumagal na ng apat na araw. Kasama rin ang mild body aches.",
+     "O": "BP: 118/76 mmHg | Temp: 38.2 C | HR: 92 bpm | SpO2: 97%",
+     "A": "Working Dx: Acute Bronchitis — Pangkalahatang respiratory symptoms (ubo, plema, fever) na tumagal na. Walang kasabay na severe SOB o chest tightness. R/O Community-Acquired Pneumonia (CAP) — Kailangan pa ring i-rule out ang Pneumonia dahil sa patuloy na lagnat at ubo, ngunit stable ang signs. R/O Viral Upper Respiratory Infection (URI) — Dahil ang body aches at fever ay common sa viral infections at hindi siya exposed sa may maysakit.",
+     "P": "[YELLOW]. I-advisse ang pasyente na magpahinga, uminom ng maraming tubig, at magpatuloy sa monitoring sa bahay. Bumalik agad sa klinika (OR tumawag) kung: (1) biglang bumaba ang SpO2, (2) tumaas pa ang lagnat, (3) o lumala ang hirap huminga (difficulty breathing). Watch for: Worsening dyspnea, High fever (>39°C), Signs of infection (e.g., severe abdominal pain)."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "YELLOW",
+     "reason": "The patient has a fever and cough with yellow phlegm for four days, but is not experiencing shortness of breath or chest tightness, making it a non-emergency but requiring clinical evaluation today.",
+     "relation": "agree",
+     "flag": false
+    },
+    "image_path": null,
+    "image_findings": null
+   },
+   "patient": {
+    "id": 3,
+    "shift_id": "c3ebaff3-d0d4-4cc9-b2dd-cedc82251cc6",
+    "timestamp": "2026-12-31T13:10:35.362098",
+    "name": "Carla (sample)",
+    "age": 34,
+    "sex": "F",
+    "address": "Sample only",
+    "bp": "118/76",
+    "temperature": "38.2",
+    "heart_rate": "92",
+    "spo2": "97",
+    "chief_complaint": "Ubo na may dilaw na plema at lagnat apat na araw na.",
+    "image_path": null,
+    "image_findings": null,
+    "followup_questions": "[]",
+    "followup_qa": "{\"Dati na ba kayong nagka-trangkaso o may exposure sa may maysakit bago nagsimula ang ubo at lagnat?\": \"Wala naman po akong nakasamang may sakit.\", \"Kapag umuubo, may kasama ring hirap huminga o parang kinakausap ang dibdib (chest tightness)?\": \"Hindi po hinihingal at walang paninikip ng dibdib.\", \"Nang araw na nagsimula ang lagnat, may kasama ring pagsakit ba sa ulo o katawan (body aches)?\": \"Medyo masakit po ang katawan.\"}",
+    "triage_level": "YELLOW",
+    "triage_reason": "Stable ang vital signs ng pasyente at walang mga RED FLAG (tulad ng severe difficulty breathing, high fever, o signs of shock). Gayunpaman, dahil apat na araw na ang ubo at lagnat, kailangan pa ring i-check kung Pneumonia o mas malalang impeksiyon ito. Kailangan pa rin ng paalala sa pamilya para bumalik sa klinika kung lumala.",
+    "top_conditions": "[{\"rank\": 1, \"condition\": \"Acute Bronchitis\", \"plain_explanation\": \"Ito ay pamamaga ng bronchi (daanan ng hangin sa baga) na nagdudulot ng ubo at plema. Madalas itong viral at ang lagnat at body aches ay pangkalahatang sintomas ng impeksiyon, at hindi ito kasing-delikado ng Pneumonia.\"}, {\"rank\": 2, \"condition\": \"Community-Acquired Pneumonia (CAP)\", \"plain_explanation\": \"Ito ay impeksiyon sa baga. Kailangan itong i-rule out dahil ang matagal na lagnat at ubo ay posibleng tanda nito. Ngunit stable ang vital signs niya, kaya hindi ito urgent RED.\"}, {\"rank\": 3, \"condition\": \"Viral Upper Respiratory Infection (URI)\", \"plain_explanation\": \"Ito ang pinaka-common na sanhi ng ubo at lagnat (tulad ng common cold). Kadalasan itong hindi kailangan ng matinding gamot, maliban sa pahinga at hydration.\"}, {\"rank\": 4, \"condition\": \"Influenza\", \"plain_explanation\": \"Ito ay viral infection na nagdudulot ng biglaang lagnat, ubo, at matinding body aches. Dapat bantayan ang mga sintomas, lalo na kung tataas pa ang lagnat.\"}, {\"rank\": 5, \"condition\": \"Sinusitis\", \"plain_explanation\": \"Puwede itong sanhi ng pagdumi ng plema sa ubo. Ito ay nangyayari kapag namamaga ang sinus cavities, na madalas sinasamahan ng sipon at fever.\"}]",
+    "soap_notes": "{\"S\": \"Ang pasyente ay uubo na may dilaw na plema at may lagnat na tumagal na ng apat na araw. Kasama rin ang mild body aches.\", \"O\": \"BP: 118/76 mmHg | Temp: 38.2 C | HR: 92 bpm | SpO2: 97%\", \"A\": \"Working Dx: Acute Bronchitis \\u2014 Pangkalahatang respiratory symptoms (ubo, plema, fever) na tumagal na. Walang kasabay na severe SOB o chest tightness. R/O Community-Acquired Pneumonia (CAP) \\u2014 Kailangan pa ring i-rule out ang Pneumonia dahil sa patuloy na lagnat at ubo, ngunit stable ang signs. R/O Viral Upper Respiratory Infection (URI) \\u2014 Dahil ang body aches at fever ay common sa viral infections at hindi siya exposed sa may maysakit.\", \"P\": \"[YELLOW]. I-advisse ang pasyente na magpahinga, uminom ng maraming tubig, at magpatuloy sa monitoring sa bahay. Bumalik agad sa klinika (OR tumawag) kung: (1) biglang bumaba ang SpO2, (2) tumaas pa ang lagnat, (3) o lumala ang hirap huminga (difficulty breathing). Watch for: Worsening dyspnea, High fever (>39\\u00b0C), Signs of infection (e.g., severe abdominal pain).\"}",
+    "status": "Pending",
+    "pdf_path": null
+   }
+  },
+  {
+   "case": {
+    "key": "yellow-bp",
+    "label": "High blood pressure, ran out of medicine",
+    "name": "Dado (sample)",
+    "age": 55,
+    "sex": "M",
+    "bp": "164/100",
+    "temp": "36.7",
+    "hr": "84",
+    "spo2": "97",
+    "complaint": "Medyo masakit ang batok, naubusan ng gamot sa altapresyon isang linggo na.",
+    "answers": [
+     "Mas ramdam po sa umaga, hindi naman matindi.",
+     "Wala pong panlalabo ng mata, pamamanhid o pagkahilo.",
+     "Unti-unti lang po, mga tatlong araw na."
+    ]
+   },
+   "initial": {
+    "triage_level": "YELLOW",
+    "triage_reason": "Ang pasyente ay may mataas na blood pressure (elevated BP) at nagrereklamo ng headache. Bagama't hindi pa ito emergency (hindi pa hypertensive crisis), kailangan pa rin ng check-up at adjustment ng gamot dahil sa panganib ng stroke o damage sa organs.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Hypertensive Urgency",
+      "plain_explanation": "Ito ang sitwasyon kung saan mataas ang blood pressure (BP) pero hindi pa ito life-threatening emergency (hindi pa hypertensive crisis). Dahil naubusan ka ng gamot, nag-elevate ang BP mo (164/100 mmHg), at ito ang nagdudulot ng headache. Kailangan mo ng maagap na check-up para mag-adjust ang gamot."
+     },
+     {
+      "rank": 2,
+      "condition": "Uncontrolled Essential Hypertension",
+      "plain_explanation": "Ito ang pangunahing sakit na kailangan i-manage. Ang hypertension o mataas presyon ay chronic condition na kailangang inumin ang gamot araw-araw para hindi ma-damage ang puso, kidney, at utak mo. Hindi ito nag-iiba, kundi kailangan lang ng tuluy-tuloy na pangangalaga."
+     },
+     {
+      "rank": 3,
+      "condition": "Primary Tension Headache",
+      "plain_explanation": "Ito ay sakit ng ulo na madalas dahil sa stress, pagkakababad, o stress sa kalamnan ng ulo at leeg. Maaaring ito lang ang sanhi ng sakit, pero dahil high ang BP mo, dapat i-check pa rin para malaman kung ang BP ang nagdudulot ng headache."
+     },
+     {
+      "rank": 4,
+      "condition": "Stroke/TIA (Mini-stroke)",
+      "plain_explanation": "Dahil mataas ang BP mo, may risk ka ng stroke o minsan mas banayad na mini-stroke (TIA). Ito ay napaka-seryoso at kailangan ma-monitor. Dapat bantayan ang anumang biglaang kahinaan o panghihilo."
+     },
+     {
+      "rank": 5,
+      "condition": "Kidney Impairment (due to HTN)",
+      "plain_explanation": "Ang matagal na uncontrolled high blood pressure ay maaaring maka-apekto sa mga bato o kidneys mo. Kaya importante na regular kang magpa-check-up at magpa-test sa kidney function para ma-monitor ito."
+     }
+    ],
+    "followup_questions": [
+     "Malakas ba ang sakit ng batok pagdating sa umaga o paggising? Ito ba ay lumalala kapag stressful o pagkatapos mag-ehersisyo?",
+     "May kasama ba itong headache, tulad ng panlalabo ng mata, pamamanhid, o biglang pagkahilo?",
+     "Kailan po nag-start ang sakit ng ulo? Ito ba ay unti-unti lang, o biglaan at malakas?"
+    ],
+    "soap_summary": {
+     "S": "Patient reports occasional occipital headache and states that he ran out of his altapresyon medicine one week ago.",
+     "O": "BP: 164/100 mmHg | Temp: 36.7 °C | HR: 84 bpm | SpO2: 97%",
+     "A": "Working Dx: Hypertensive Urgency — Elevated BP (164/100 mmHg) causing headache symptoms due to missed medication. R/O Uncontrolled Essential Hypertension — Underlying risk factor that needs consistent management; R/O Primary Tension Headache — Must differentiate if headache is solely musculoskeletal.",
+     "P": "YELLOW. Konsultahin agad ang doktor para i-check ang BP at i-adjust ang gamot. Mag-advising ng rest at pag-inom ng gamot sa tamang oras. Watch for: Sudden onset neurological deficits (numbness, weakness, confusion) or chest pain."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "YELLOW",
+     "reason": "The patient has hypertension with a high blood pressure reading and has missed a week of medication, which requires clinical evaluation today.",
+     "relation": "agree",
+     "flag": false
+    }
+   },
+   "refined": {
+    "triage_level": "YELLOW",
+    "triage_reason": "Ang pasyente ay may elevated BP (164/100 mmHg) at may sakit ng ulo, lalo na dahil nawalan siya ng gamot sa altapresyon. Ito ay senyales ng Hypertensive Urgency. Hindi ito emergency (RED) dahil walang biglaang sintomas tulad ng pamamanhid o pagkahilo, pero kailangan pa rin siyang makita ng doktor para maayos ang BP at ma-manage ang headache.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Hypertensive Urgency",
+      "plain_explanation": "Ito ay sitwasyon kung saan mataas ang blood pressure (BP) na mapanganib, pero wala pang pangyayari na emergency (tulad ng stroke o panghihina). Ang BP mo na 164/100 ay malaki nang senyales na kailangan mo nang makita agad ang doktor para ma-manage ang BP mo."
+     },
+     {
+      "rank": 2,
+      "condition": "Uncontrolled Essential Hypertension",
+      "plain_explanation": "Ito ang pangunahing sanhi ng mataas na BP mo. Dahil nag-miss ka ng gamot sa altapresyon mo, nagpapahiwatig ito na kailangan mo nang ayusin ang pag-inom mo ng gamot para bumaba ang BP mo nang ligtas."
+     },
+     {
+      "rank": 3,
+      "condition": "Primary Tension Headache",
+      "plain_explanation": "Ito ay tipikal na headache na madalas dulot ng stress, pagod, o tension sa muscles (lalo na sa leeg at batok). Maaari itong maging ka-related sa mataas na BP mo."
+     },
+     {
+      "rank": 4,
+      "condition": "Cervicogenic Headache",
+      "plain_explanation": "Maaaring nagmumula ang sakit ng batok sa problema sa muscles o joints ng leeg (cervical spine). Ito ay madalas mas lumalala sa umaga dahil sa posisyon ng tulog."
+     },
+     {
+      "rank": 5,
+      "condition": "Secondary Headache (due to HTN)",
+      "plain_explanation": "Ito ay sakit ng ulo na direktang dulot ng pagtaas ng blood pressure. Mahalagang i-check ito dahil kailangan ng medikal na atensyon ang iyong BP."
+     }
+    ],
+    "followup_questions": [],
+    "soap_summary": {
+     "S": "Nag-uulat ang pasyente ng mild headache sa batok (occipital area). Nakuha niya na hindi ito naging malala at bumabawas sa paggising. Binanggit din niyang tumigil siya ng pag-inom ng altapresyon gamot mga isang linggo na ang nakakaraan.",
+     "O": "BP: 164/100 mmHg | Temp: 36.7 °C | HR: 84 bpm | SpO2: 97%",
+     "A": "Working Dx: Hypertensive Urgency — Elevated BP (164/100 mmHg) and headache, consistent with missed medication and uncontrolled HTN. R/O Uncontrolled Essential Hypertension — The underlying condition causing the BP spike. R/O Primary Tension Headache — Given the vague onset and lack of focal neurological signs.",
+     "P": "YELLOW. Ipa-monitor ang BP regular at i-refer para sa medikal na check-up/consultation. Watch for: Sudden headache, blurred/flashing vision, or numbness/weakness in any limb."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "YELLOW",
+     "reason": "The patient has hypertension with a high blood pressure reading and a headache, which requires clinical evaluation today.",
+     "relation": "agree",
+     "flag": false
+    },
+    "image_path": null,
+    "image_findings": null
+   },
+   "patient": {
+    "id": 4,
+    "shift_id": "c3ebaff3-d0d4-4cc9-b2dd-cedc82251cc6",
+    "timestamp": "2026-12-31T13:12:41.630911",
+    "name": "Dado (sample)",
+    "age": 55,
+    "sex": "M",
+    "address": "Sample only",
+    "bp": "164/100",
+    "temperature": "36.7",
+    "heart_rate": "84",
+    "spo2": "97",
+    "chief_complaint": "Medyo masakit ang batok, naubusan ng gamot sa altapresyon isang linggo na.",
+    "image_path": null,
+    "image_findings": null,
+    "followup_questions": "[]",
+    "followup_qa": "{\"Malakas ba ang sakit ng batok pagdating sa umaga o paggising? Ito ba ay lumalala kapag stressful o pagkatapos mag-ehersisyo?\": \"Mas ramdam po sa umaga, hindi naman matindi.\", \"May kasama ba itong headache, tulad ng panlalabo ng mata, pamamanhid, o biglang pagkahilo?\": \"Wala pong panlalabo ng mata, pamamanhid o pagkahilo.\", \"Kailan po nag-start ang sakit ng ulo? Ito ba ay unti-unti lang, o biglaan at malakas?\": \"Unti-unti lang po, mga tatlong araw na.\"}",
+    "triage_level": "YELLOW",
+    "triage_reason": "Ang pasyente ay may elevated BP (164/100 mmHg) at may sakit ng ulo, lalo na dahil nawalan siya ng gamot sa altapresyon. Ito ay senyales ng Hypertensive Urgency. Hindi ito emergency (RED) dahil walang biglaang sintomas tulad ng pamamanhid o pagkahilo, pero kailangan pa rin siyang makita ng doktor para maayos ang BP at ma-manage ang headache.",
+    "top_conditions": "[{\"rank\": 1, \"condition\": \"Hypertensive Urgency\", \"plain_explanation\": \"Ito ay sitwasyon kung saan mataas ang blood pressure (BP) na mapanganib, pero wala pang pangyayari na emergency (tulad ng stroke o panghihina). Ang BP mo na 164/100 ay malaki nang senyales na kailangan mo nang makita agad ang doktor para ma-manage ang BP mo.\"}, {\"rank\": 2, \"condition\": \"Uncontrolled Essential Hypertension\", \"plain_explanation\": \"Ito ang pangunahing sanhi ng mataas na BP mo. Dahil nag-miss ka ng gamot sa altapresyon mo, nagpapahiwatig ito na kailangan mo nang ayusin ang pag-inom mo ng gamot para bumaba ang BP mo nang ligtas.\"}, {\"rank\": 3, \"condition\": \"Primary Tension Headache\", \"plain_explanation\": \"Ito ay tipikal na headache na madalas dulot ng stress, pagod, o tension sa muscles (lalo na sa leeg at batok). Maaari itong maging ka-related sa mataas na BP mo.\"}, {\"rank\": 4, \"condition\": \"Cervicogenic Headache\", \"plain_explanation\": \"Maaaring nagmumula ang sakit ng batok sa problema sa muscles o joints ng leeg (cervical spine). Ito ay madalas mas lumalala sa umaga dahil sa posisyon ng tulog.\"}, {\"rank\": 5, \"condition\": \"Secondary Headache (due to HTN)\", \"plain_explanation\": \"Ito ay sakit ng ulo na direktang dulot ng pagtaas ng blood pressure. Mahalagang i-check ito dahil kailangan ng medikal na atensyon ang iyong BP.\"}]",
+    "soap_notes": "{\"S\": \"Nag-uulat ang pasyente ng mild headache sa batok (occipital area). Nakuha niya na hindi ito naging malala at bumabawas sa paggising. Binanggit din niyang tumigil siya ng pag-inom ng altapresyon gamot mga isang linggo na ang nakakaraan.\", \"O\": \"BP: 164/100 mmHg | Temp: 36.7 \\u00b0C | HR: 84 bpm | SpO2: 97%\", \"A\": \"Working Dx: Hypertensive Urgency \\u2014 Elevated BP (164/100 mmHg) and headache, consistent with missed medication and uncontrolled HTN. R/O Uncontrolled Essential Hypertension \\u2014 The underlying condition causing the BP spike. R/O Primary Tension Headache \\u2014 Given the vague onset and lack of focal neurological signs.\", \"P\": \"YELLOW. Ipa-monitor ang BP regular at i-refer para sa medikal na check-up/consultation. Watch for: Sudden headache, blurred/flashing vision, or numbness/weakness in any limb.\"}",
+    "status": "Pending",
+    "pdf_path": null
+   }
+  },
+  {
+   "case": {
+    "key": "red-stroke",
+    "label": "Sudden weakness and slurred speech",
+    "name": "Ester (sample)",
+    "age": 67,
+    "sex": "F",
+    "bp": "180/110",
+    "temp": "36.7",
+    "hr": "90",
+    "spo2": "96",
+    "complaint": "Biglang namanhid at nanghina ang kanang kamay at paa, bulol magsalita at nakalihis ang mukha.",
+    "answers": [
+     "Mga isang oras pa lang po ang nakalipas.",
+     "Wala pong sakit ng ulo o pagsusuka.",
+     "Medyo lumalabo po ang paningin niya."
+    ]
+   },
+   "initial": {
+    "triage_level": "RED",
+    "triage_reason": "Dahil ang pasyente ay may biglaang pagkamanhid at pagkahiwa ng kanang bahagi ng katawan (right hemiparesis), kasama ang bulol na pagsasalita at pagkalihis ng mukha, ito ay highly suggestive ng Acute Ischemic Stroke o TIA. Ang mga signs na ito ay time-sensitive at kailangan ng agarang referral sa hospital para sa possible clot-busting therapy. Hindi pwedeng maghintay o i-delay ang atensyon.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Acute Ischemic Stroke/TIA",
+      "plain_explanation": "Ito ay nangyayari kapag humarang ang blood clot sa isang ugat sa brain ninyo, na nagiging sanhi ng biglaang pamamamanhid o kahinaan sa isang bahagi ng katawan. Dahil bigla at acute ang signs, ito ang pinaka-malamang at pinaka-delikadong diagnosis."
+     },
+     {
+      "rank": 2,
+      "condition": "Hypertensive Encephalopathy",
+      "plain_explanation": "Ito ay namamagang brain tissue dahil sa matataas na blood pressure (BP 180/110 mmHg). Kahit neurological ang signs, kailangan itong i-monitor dahil ang BP ay nagpapataas ng risk sa stroke."
+     },
+     {
+      "rank": 3,
+      "condition": "Posterior Circulation Stroke",
+      "plain_explanation": "Tumutukoy ito sa mga clots na nangyayari sa back part ng brain. Madalas itong nagdudulot ng symptoms tulad ng facial droop at slurred speech, kaya dapat ito ay i-rule out."
+     },
+     {
+      "rank": 4,
+      "condition": "Cerebral Venous Thrombosis (CVT)",
+      "plain_explanation": "Ito ay pamamaga o paghaharangan ng veins sa brain. Maaari rin itong magdulot ng biglaang neurological deficits at dapat itong isama sa considerations."
+     },
+     {
+      "rank": 5,
+      "condition": "Brain Aneurysm Rupture",
+      "plain_explanation": "Ito ay pagputok o pagduugo ng blood vessel sa utak. Bagamat may kasamang malakas na sakit ng ulo (which is not reported), kailangan itong isaisip dahil ito ay nagdudulot din ng biglaang neurological emergency."
+     }
+    ],
+    "followup_questions": [
+     "Kailan po eksaktong nagsimula ang nararamdaman ninyong pamamanhid o panghihina? May time frame po ba?",
+     "Noong nagsimula po ang nararamdaman, may kasabay po ba itong matinding sakit ng ulo (headache), o pagsusuka (vomiting)?",
+     "May nagbago po ba sa paningin ninyo (vision), tulad ng pagkalabo o pagtingala ng mga kulay?"
+    ],
+    "soap_summary": {
+     "S": "Biglaang pagkamanhid at pagkahiwa ng kanang kamay at paa, bulol na pagsasalita, at nakalihis ang mukha.",
+     "O": "BP: 180/110 mmHg | Temp: 36.7 °C | HR: 90 bpm | SpO2: 96%",
+     "A": "Working Dx: Acute Ischemic Stroke/TIA — sudden onset right-sided weakness, facial droop, and dysarthria. R/O Hypertensive Encephalopathy — elevated BP (180/110 mmHg) as a contributing factor; R/O Posterior Circulation Stroke — must differentiate the source of the deficits.",
+     "P": "RED. Immediate emergency transfer to the RHU or hospital. Magbantay para sa: Any change in level of consciousness, worsening deficit (weakness/numbness), or sudden severe headache (HA) at any point."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "RED",
+     "reason": "The patient presents with sudden onset of weakness, slurred speech, and facial drooping, which are classic signs of a stroke, and the high blood pressure indicates a critical situation requiring immediate emergency referral.",
+     "relation": "agree",
+     "flag": false
+    }
+   },
+   "refined": {
+    "triage_level": "RED",
+    "triage_reason": "Ang pasyente ay may biglaan at malalang neurological deficits (right-sided weakness, facial droop, slurred speech, blurry vision) na nagsimula lang mga isang oras ang nakalipas. Ito ay classic signs ng Acute Ischemic Stroke o TIA, na time-sensitive at nangangailangan ng agarang atensyon sa ospital. Ang mataas na BP ay risk factor din. Hindi pwedeng mag-delay dito.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Acute Ischemic Stroke/TIA",
+      "plain_explanation": "Ito ay nangyayari kapag nabarahan ang isang ugat sa utak, kaya hindi dumadaan ang dugo (na nagdadala ng oxygen) sa isang parte ng utak. Dahil biglaan at focal ang sintomas (kanang side), mataas ang posibilidad na ito ang nangyari."
+     },
+     {
+      "rank": 2,
+      "condition": "Hypertensive Encephalopathy",
+      "plain_explanation": "Ito ay pagka-malabo o pag-apekto ng utak dahil sa sobrang taas ng blood pressure (high BP). Kahit hindi ito 'stroke,' kailangan itong i-exclude dahil sa mataas na BP at neurological signs."
+     },
+     {
+      "rank": 3,
+      "condition": "Posterior Circulation Stroke",
+      "plain_explanation": "Ito ay stroke na nangyayari sa mga bahagi ng utak na minamanege ang mga nerve na nakakaapekto sa mata, salita, at balanse (tulad ng naramdaman sa pasyente). Dapat ito i-check dahil sa facial droop at slurred speech."
+     },
+     {
+      "rank": 4,
+      "condition": "Metabolic Derangement",
+      "plain_explanation": "Maaaring maging sanhi ng neurological deficits ang pagbabago sa electrolytes, sugar level, o oxygen sa dugo. Kailangan itong i-check para malaman kung may ibang internal issue."
+     },
+     {
+      "rank": 5,
+      "condition": "Transient Global Amnesia",
+      "plain_explanation": "Ito ay biglaang pagkalimot ng impormasyon na panandalian lamang. Dapat itong i-distinguish sa stroke dahil pareho silang may biglaang pagkalabo sa kaisipan."
+     }
+    ],
+    "followup_questions": [],
+    "soap_summary": {
+     "S": "Ayon sa pasyente, biglang namanhid at nanghina ang kanang kamay at paa, bulol magsalita, at nakalihis ang mukha. Mayroon ding slight blurring ng paningin.",
+     "O": "BP: 180/110 mmHg | Temp: 36.7 °C | HR: 90 bpm | SpO2: 96%",
+     "A": "Working Dx: Acute Ischemic Stroke/TIA — sudden onset of right-sided focal neurological deficit (weakness, facial droop, slurred speech) within 1 hour. R/O Hypertensive Encephalopathy — Elevated BP and neurological signs suggest potential end-organ damage; R/O Posterior Circulation Stroke — Must rule out specific location of occlusion.",
+     "P": "RED. Agarang referral sa RHU/Hospital para sa CT scan at urgent Neurological evaluation. Watch for: Rapidly worsening weakness or sudden onset of consciousness change."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "RED",
+     "reason": "The patient presents with sudden onset of right-sided weakness, facial drooping, and slurred speech, which are classic signs of a stroke and require immediate emergency evaluation.",
+     "relation": "agree",
+     "flag": false
+    },
+    "image_path": null,
+    "image_findings": null
+   },
+   "patient": {
+    "id": 5,
+    "shift_id": "c3ebaff3-d0d4-4cc9-b2dd-cedc82251cc6",
+    "timestamp": "2026-12-31T13:14:50.137822",
+    "name": "Ester (sample)",
+    "age": 67,
+    "sex": "F",
+    "address": "Sample only",
+    "bp": "180/110",
+    "temperature": "36.7",
+    "heart_rate": "90",
+    "spo2": "96",
+    "chief_complaint": "Biglang namanhid at nanghina ang kanang kamay at paa, bulol magsalita at nakalihis ang mukha.",
+    "image_path": null,
+    "image_findings": null,
+    "followup_questions": "[]",
+    "followup_qa": "{\"Kailan po eksaktong nagsimula ang nararamdaman ninyong pamamanhid o panghihina? May time frame po ba?\": \"Mga isang oras pa lang po ang nakalipas.\", \"Noong nagsimula po ang nararamdaman, may kasabay po ba itong matinding sakit ng ulo (headache), o pagsusuka (vomiting)?\": \"Wala pong sakit ng ulo o pagsusuka.\", \"May nagbago po ba sa paningin ninyo (vision), tulad ng pagkalabo o pagtingala ng mga kulay?\": \"Medyo lumalabo po ang paningin niya.\"}",
+    "triage_level": "RED",
+    "triage_reason": "Ang pasyente ay may biglaan at malalang neurological deficits (right-sided weakness, facial droop, slurred speech, blurry vision) na nagsimula lang mga isang oras ang nakalipas. Ito ay classic signs ng Acute Ischemic Stroke o TIA, na time-sensitive at nangangailangan ng agarang atensyon sa ospital. Ang mataas na BP ay risk factor din. Hindi pwedeng mag-delay dito.",
+    "top_conditions": "[{\"rank\": 1, \"condition\": \"Acute Ischemic Stroke/TIA\", \"plain_explanation\": \"Ito ay nangyayari kapag nabarahan ang isang ugat sa utak, kaya hindi dumadaan ang dugo (na nagdadala ng oxygen) sa isang parte ng utak. Dahil biglaan at focal ang sintomas (kanang side), mataas ang posibilidad na ito ang nangyari.\"}, {\"rank\": 2, \"condition\": \"Hypertensive Encephalopathy\", \"plain_explanation\": \"Ito ay pagka-malabo o pag-apekto ng utak dahil sa sobrang taas ng blood pressure (high BP). Kahit hindi ito 'stroke,' kailangan itong i-exclude dahil sa mataas na BP at neurological signs.\"}, {\"rank\": 3, \"condition\": \"Posterior Circulation Stroke\", \"plain_explanation\": \"Ito ay stroke na nangyayari sa mga bahagi ng utak na minamanege ang mga nerve na nakakaapekto sa mata, salita, at balanse (tulad ng naramdaman sa pasyente). Dapat ito i-check dahil sa facial droop at slurred speech.\"}, {\"rank\": 4, \"condition\": \"Metabolic Derangement\", \"plain_explanation\": \"Maaaring maging sanhi ng neurological deficits ang pagbabago sa electrolytes, sugar level, o oxygen sa dugo. Kailangan itong i-check para malaman kung may ibang internal issue.\"}, {\"rank\": 5, \"condition\": \"Transient Global Amnesia\", \"plain_explanation\": \"Ito ay biglaang pagkalimot ng impormasyon na panandalian lamang. Dapat itong i-distinguish sa stroke dahil pareho silang may biglaang pagkalabo sa kaisipan.\"}]",
+    "soap_notes": "{\"S\": \"Ayon sa pasyente, biglang namanhid at nanghina ang kanang kamay at paa, bulol magsalita, at nakalihis ang mukha. Mayroon ding slight blurring ng paningin.\", \"O\": \"BP: 180/110 mmHg | Temp: 36.7 \\u00b0C | HR: 90 bpm | SpO2: 96%\", \"A\": \"Working Dx: Acute Ischemic Stroke/TIA \\u2014 sudden onset of right-sided focal neurological deficit (weakness, facial droop, slurred speech) within 1 hour. R/O Hypertensive Encephalopathy \\u2014 Elevated BP and neurological signs suggest potential end-organ damage; R/O Posterior Circulation Stroke \\u2014 Must rule out specific location of occlusion.\", \"P\": \"RED. Agarang referral sa RHU/Hospital para sa CT scan at urgent Neurological evaluation. Watch for: Rapidly worsening weakness or sudden onset of consciousness change.\"}",
+    "status": "Pending",
+    "pdf_path": null
+   }
+  },
+  {
+   "case": {
+    "key": "red-chest",
+    "label": "Crushing chest pain",
+    "name": "Fely (sample)",
+    "age": 58,
+    "sex": "M",
+    "bp": "160/100",
+    "temp": "36.8",
+    "hr": "110",
+    "spo2": "92",
+    "complaint": "Biglang sumakit ang dibdib, kumakalat sa braso at pawis na pawis, hirap huminga.",
+    "answers": [
+     "Tuloy-tuloy po, hindi nawawala.",
+     "Mas hirap po huminga kapag nakahiga.",
+     "Wala pong manas sa binti."
+    ]
+   },
+   "initial": {
+    "triage_level": "RED",
+    "triage_reason": "Dahil may biglaang chest pain na kumakalat sa braso, kasabay ng hirap huminga (dyspnea), pawis, at napababa ang SpO2 (92%), ito ay nagpapahiwatig ng kagyat at life-threatening na emergency, malamang na isyu sa puso o baga (cardiac/pulmonary). Kailangan itong magpatingin agad sa Rural Health Unit (RHU) o sa ospital; huwag nang ipagpaliban ang pagkuha ng tulong medikal.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Acute Coronary Syndrome (ACS)",
+      "plain_explanation": "Ito ay nangyayari kapag bumara o lumiit ang daloy ng dugo sa arteries na nagsu-supply ng dugo sa puso. Ang mga sintomas tulad ng biglaang sakit sa dibdib, pagpapawis, at hirap huminga (dyspnea) ay klasikong senyales nito at nangangailangan ng agarang atensyon."
+     },
+     {
+      "rank": 2,
+      "condition": "Pulmonary Embolism (PE)",
+      "plain_explanation": "Ito ay ang pagbara ng isang blood clot sa pulmonary arteries (blood vessels sa baga). Ang mga sintomas ay kadalasang biglaan at kinabibilangan ng hirap huminga, pagkirot ng dibdib, at tachycardia. Ito ay life-threatening at kailangan ng mabilis na pagsusuri."
+     },
+     {
+      "rank": 3,
+      "condition": "Acute Heart Failure",
+      "plain_explanation": "Ito ay nangyayari kapag hindi makapag-pump nang maayos ang puso ng dugo (pump failure). Ang pangunahing sintomas ay hirap huminga (especially when lying down) at pagkirot ng dibdib dahil sa pagdami ng fluid sa baga."
+     },
+     {
+      "rank": 4,
+      "condition": "Pneumonia",
+      "plain_explanation": "Ito ay impeksiyon sa baga na maaaring magdulot ng ubo, pag-ubo na may kulay na plema, at hirap huminga. Bagamat ito ay posibleng dahilan ng dyspnea, ang mga pangunahing sintomas (chest pain at sweating) ay mas tumuturo sa cardiac cause."
+     },
+     {
+      "rank": 5,
+      "condition": "Pericarditis",
+      "plain_explanation": "Ito ay pamamaga ng layer ng puso (pericardium). Karaniwang lumalala ito kapag may paghinga (pleuritic pain) at minsan ay kasama ng pagkirot sa dibdib, ngunit hindi ito kasing laki ng panganib ng ACS."
+     }
+    ],
+    "followup_questions": [
+     "Ang sakit sa dibdib ba ay tuloy-tuloy, o bigla itong sumasakit at nawawala din paminsan-minsan?",
+     "Mayroon ba kayong naramdaman na pag-ubo, o parang mas mahirap kayong huminga lalo na kapag nakahiga kayo?",
+     "May mga kasamang sintomas po ba (e.g., binti na namamaga, o may kasaysayan ng pamamaga ng dugo) na ipinapahiwatig ang blood clot?"
+    ],
+    "soap_summary": {
+     "S": "Ang pasyente ay nagsabing biglaang sumakit ang dibdib, kumakalat sa braso, at namumuo ng pawis, kasabay ng hirap huminga.",
+     "O": "BP: 160/100 mmHg | Temp: 36.8 C | HR: 110 bpm | SpO2: 92%",
+     "A": "Working Dx: Acute Coronary Syndrome (ACS) — Chest pain radiating to the arm, profuse sweating, and hypoxia (SpO2 92%) in a middle-aged male. R/O Pulmonary Embolism (PE) — Acute dyspnea and tachycardia are concerning for PE, necessitating urgent evaluation. R/O Acute Heart Failure — Hypoxia and tachycardia can be signs of volume overload or acute cardiac decompensation.",
+     "P": "RED. Immediate referral to RHU/Hospital. Watch for: Signs of cardiogenic shock, severe worsening shortness of breath, or loss of consciousness. Do not delay transport."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "RED",
+     "reason": "The patient presents with classic symptoms of a myocardial infarction, including chest pain radiating to the arm, diaphoresis, shortness of breath, and hypertension, requiring immediate emergency evaluation.",
+     "relation": "agree",
+     "flag": false
+    }
+   },
+   "refined": {
+    "triage_level": "RED",
+    "triage_reason": "RED ito dahil may multiple life-threatening signs: Chest pain na nagpapakalat (suspect cardiac event), kasama ang biglaang pagbaba ng Oxygen saturation (SpO2 92%), at paghihirap huminga na lalo lalo pa kapag nakahiga (Orthopnea). Ang mga ito ay nangangailangan ng agarang at instant referral sa ospital.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Acute Coronary Syndrome (ACS)",
+      "plain_explanation": "Ito ay nangangahulugang may pagbara (clot) sa mga ugat na nagdadala ng dugo papunta sa puso (heart muscle). Ito ang nagpaparamdam ng sakit sa dibdib na nagpapakalat (angina), pawis, at nagdudulot ng pagtaas ng heart rate. Kailangan ito ng agarang atensyon dahil life-threatening ito."
+     },
+     {
+      "rank": 2,
+      "condition": "Acute Heart Failure (AHF)",
+      "plain_explanation": "Ito ay nangangahulugang hindi na sapat ang pagbobomba ng puso (pump function). Ang ebidensya nito ay ang pagiging hirap huminga lalo na kapag nakahiga (orthopnea) at ang mababang SpO2. Nagpaparamdam ito ng pagka-pagod at pagiging hirap huminga."
+     },
+     {
+      "rank": 3,
+      "condition": "Pulmonary Embolism (PE)",
+      "plain_explanation": "Ito ay ang pagbara sa maliliit na ugat sa baga (lung blood vessels) ng dugo. Kahit wala pong manas sa binti, kailangan pa ring i-consider ang PE dahil nagdudulot ito ng biglaang hirap huminga, mabilis na tibok ng puso (tachycardia), at pagbaba ng oxygen (hypoxemia)."
+     },
+     {
+      "rank": 4,
+      "condition": "Pneumonia/Acute Respiratory Distress",
+      "plain_explanation": "Ito ay pamamaga o impeksiyon sa baga. Ito ay maaaring maging sanhi ng hirap huminga (dyspnea) at mababang SpO2. Ngunit, ang specific na pattern ng chest pain na kumakalat sa braso ay mas malakas na pahiwatig ng cardiac issue."
+     },
+     {
+      "rank": 5,
+      "condition": "Aortic Dissection",
+      "plain_explanation": "Ito ay pagkapunit ng lining ng pangunahing ugat (aorta). Ito ay napakadelikado at kailangan itong i-rule out, lalo na kung ang sakit sa dibdib ay bigla at parang 'tearing' sa likod ng dibdib."
+     }
+    ],
+    "followup_questions": [],
+    "soap_summary": {
+     "S": "Ang pasyente ay nagreklamo ng biglang pananakit sa dibdib na tuloy-tuloy (constant) at kumakalat patungo sa braso, kasabay ng pagpapawis at hirap huminga.",
+     "O": "BP: 160/100 mmHg | Temp: 36.8 C | HR: 110 bpm | SpO2: 92%",
+     "A": "Working Dx: Acute Coronary Syndrome (ACS) — Chest pain (angina pattern) with diaphoresis and profound hypoxemia (SpO2 92%). Must rule out Pulmonary Embolism (PE) — Acute dyspnea, tachycardia, and low SpO2 are key signs. R/O Acute Heart Failure (AHF) — Orthopnea (worse when lying down) supports underlying cardiac compromise.",
+     "P": "RED. Agarang i-refer sa Rural Health Unit (RHU)/Hospital. Watch for: Loss of consciousness, sudden drop in SpO2, or collapse."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "RED",
+     "reason": "The patient presents with classic symptoms of a myocardial infarction, including chest pain radiating to the arm, diaphoresis, shortness of breath, and elevated blood pressure and heart rate.",
+     "relation": "agree",
+     "flag": false
+    },
+    "image_path": null,
+    "image_findings": null
+   },
+   "patient": {
+    "id": 6,
+    "shift_id": "c3ebaff3-d0d4-4cc9-b2dd-cedc82251cc6",
+    "timestamp": "2026-12-31T13:17:08.206214",
+    "name": "Fely (sample)",
+    "age": 58,
+    "sex": "M",
+    "address": "Sample only",
+    "bp": "160/100",
+    "temperature": "36.8",
+    "heart_rate": "110",
+    "spo2": "92",
+    "chief_complaint": "Biglang sumakit ang dibdib, kumakalat sa braso at pawis na pawis, hirap huminga.",
+    "image_path": null,
+    "image_findings": null,
+    "followup_questions": "[]",
+    "followup_qa": "{\"Ang sakit sa dibdib ba ay tuloy-tuloy, o bigla itong sumasakit at nawawala din paminsan-minsan?\": \"Tuloy-tuloy po, hindi nawawala.\", \"Mayroon ba kayong naramdaman na pag-ubo, o parang mas mahirap kayong huminga lalo na kapag nakahiga kayo?\": \"Mas hirap po huminga kapag nakahiga.\", \"May mga kasamang sintomas po ba (e.g., binti na namamaga, o may kasaysayan ng pamamaga ng dugo) na ipinapahiwatig ang blood clot?\": \"Wala pong manas sa binti.\"}",
+    "triage_level": "RED",
+    "triage_reason": "RED ito dahil may multiple life-threatening signs: Chest pain na nagpapakalat (suspect cardiac event), kasama ang biglaang pagbaba ng Oxygen saturation (SpO2 92%), at paghihirap huminga na lalo lalo pa kapag nakahiga (Orthopnea). Ang mga ito ay nangangailangan ng agarang at instant referral sa ospital.",
+    "top_conditions": "[{\"rank\": 1, \"condition\": \"Acute Coronary Syndrome (ACS)\", \"plain_explanation\": \"Ito ay nangangahulugang may pagbara (clot) sa mga ugat na nagdadala ng dugo papunta sa puso (heart muscle). Ito ang nagpaparamdam ng sakit sa dibdib na nagpapakalat (angina), pawis, at nagdudulot ng pagtaas ng heart rate. Kailangan ito ng agarang atensyon dahil life-threatening ito.\"}, {\"rank\": 2, \"condition\": \"Acute Heart Failure (AHF)\", \"plain_explanation\": \"Ito ay nangangahulugang hindi na sapat ang pagbobomba ng puso (pump function). Ang ebidensya nito ay ang pagiging hirap huminga lalo na kapag nakahiga (orthopnea) at ang mababang SpO2. Nagpaparamdam ito ng pagka-pagod at pagiging hirap huminga.\"}, {\"rank\": 3, \"condition\": \"Pulmonary Embolism (PE)\", \"plain_explanation\": \"Ito ay ang pagbara sa maliliit na ugat sa baga (lung blood vessels) ng dugo. Kahit wala pong manas sa binti, kailangan pa ring i-consider ang PE dahil nagdudulot ito ng biglaang hirap huminga, mabilis na tibok ng puso (tachycardia), at pagbaba ng oxygen (hypoxemia).\"}, {\"rank\": 4, \"condition\": \"Pneumonia/Acute Respiratory Distress\", \"plain_explanation\": \"Ito ay pamamaga o impeksiyon sa baga. Ito ay maaaring maging sanhi ng hirap huminga (dyspnea) at mababang SpO2. Ngunit, ang specific na pattern ng chest pain na kumakalat sa braso ay mas malakas na pahiwatig ng cardiac issue.\"}, {\"rank\": 5, \"condition\": \"Aortic Dissection\", \"plain_explanation\": \"Ito ay pagkapunit ng lining ng pangunahing ugat (aorta). Ito ay napakadelikado at kailangan itong i-rule out, lalo na kung ang sakit sa dibdib ay bigla at parang 'tearing' sa likod ng dibdib.\"}]",
+    "soap_notes": "{\"S\": \"Ang pasyente ay nagreklamo ng biglang pananakit sa dibdib na tuloy-tuloy (constant) at kumakalat patungo sa braso, kasabay ng pagpapawis at hirap huminga.\", \"O\": \"BP: 160/100 mmHg | Temp: 36.8 C | HR: 110 bpm | SpO2: 92%\", \"A\": \"Working Dx: Acute Coronary Syndrome (ACS) \\u2014 Chest pain (angina pattern) with diaphoresis and profound hypoxemia (SpO2 92%). Must rule out Pulmonary Embolism (PE) \\u2014 Acute dyspnea, tachycardia, and low SpO2 are key signs. R/O Acute Heart Failure (AHF) \\u2014 Orthopnea (worse when lying down) supports underlying cardiac compromise.\", \"P\": \"RED. Agarang i-refer sa Rural Health Unit (RHU)/Hospital. Watch for: Loss of consciousness, sudden drop in SpO2, or collapse.\"}",
+    "status": "Pending",
+    "pdf_path": null
+   }
+  },
+  {
+   "case": {
+    "key": "photo-skin",
+    "label": "Child with crusted sores (with photo)",
+    "name": "Gino (sample)",
+    "age": 6,
+    "sex": "M",
+    "bp": "",
+    "temp": "37.2",
+    "hr": "96",
+    "spo2": "99",
+    "complaint": "May mga sugat na may dilaw na langib sa siko, apat na araw na at kumakalat.",
+    "photo": "impetigo-01",
+    "answers": [
+     "Kusa pong lumabas, nagsimula sa maliit na butlig na kinamot.",
+     "Normal po ang pag-ihi at paglalaro niya.",
+     "Kumpleto po ang bakuna niya noong sanggol."
+    ]
+   },
+   "initial": {
+    "triage_level": "YELLOW",
+    "triage_reason": "Ang pangunahing problema ay ang mga sugat na mukhang nag-i-infect (may dilaw na discharge at kumakalat ang pamumula). Dahil stable ang vital signs (BP, temp, SpO2) at walang signs ng systemic shock, hindi ito RED. Pero kailangan pa rin itong tingnan ng doktor para malaman kung cellulitis ba ito, abscess, o tetanus, at kailangan ng antibiotics. Kaya, YELLOW ito para ma-manage sa clinic, pero kailangan ng referral.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Acute Cellulitis/Wound Infection",
+      "plain_explanation": "Ito ay bacterial infection ng skin at layer sa ilalim nito. Ang pagiging kumakalat (spreading) at ang dilaw na discharge (pus) sa loob ng 4 araw ay matibay na senyales na may impeksiyon. Hindi dapat iwanan lang ito sa bahay dahil kailangan ng antibiotics at proper wound care."
+     },
+     {
+      "rank": 2,
+      "condition": "Tetanus-Prone Wound",
+      "plain_explanation": "Dahil sa abrasions/wounds, lalo na kung galing sa maruming lugar, kailangan i-check kung kailangan siya ng Tetanus booster shot. Ito ay importanteng bakuna para maiwasan ang malubhang bacterial infection."
+     },
+     {
+      "rank": 3,
+      "condition": "Impetigo or Furuncolith/Abscess",
+      "plain_explanation": "Maaari ring bacteria ang sanhi ng discharge; ang impetigo ay superficial skin infection. Kailangan lang malaman kung shallow lang ba ito o may nabubuo bang malalim na kuttis/pustula (abscess) na kailangan i-drain."
+     },
+     {
+      "rank": 4,
+      "condition": "Soft Tissue Injury (Abrasions/Scratches)",
+      "plain_explanation": "Ito ang initial injury. Ang mga ito ay superficial at simple na pinsala, pero dahil sa pagdaan ng araw, nagkaroon na ito ng secondary infection."
+     },
+     {
+      "rank": 5,
+      "condition": "Osteomyelitis (Delayed consideration)",
+      "plain_explanation": "Ito ay malalim na impeksiyon sa bone. Bagaman mas bihira, kailangan itong isaalang-alang kung ang impeksiyon ay lalalim at makakarating sa buto (kahit 4 days na). Kaya kailangan ng professional checkup."
+     }
+    ],
+    "followup_questions": [
+     "May kasama po ba sa sugat na malaking foreign object, tulad ng bato o matalim na bagay na na-trap?",
+     "Bago pa po mangyari ang sugat na iyon, may na-vaccine ba siya laban sa tetanus o ano pa po?",
+     "May kasama rin po ba siyang lagnat (fever) or lumalala ba ang sakit niya (pain) kumpara kahapon?"
+    ],
+    "soap_summary": {
+     "S": "Nagsasabi ang bata na may sugat na sa siko, na may dilaw na discharge, na apat na araw na at kumakalat.",
+     "O": "BP: Not provided | Temp: 37.2 °C | HR: 96 bpm | SpO2: 99%",
+     "A": "Working Dx: Acute Cellulitis/Wound Infection — The combination of superficial abrasions, spreading erythema, and purulent discharge over 4 days suggests a localized skin infection (cellulitis or abscess). R/O Cellulitis Progression — Must monitor for systemic signs of infection; R/O Deep Space Infection — Needs proper wound cleansing and assessment to rule out deep infection or retained foreign body.",
+     "P": "YELLOW. Linisin nang maayos ang sugat, panatilihing dry, at magbigay ng oral antibiotics (kung maibibigay ng doctor). Watch for: Increasing pain, fever (lalo na kung mataas), spreading redness with lines (lymphangitic streaking), or signs of systemic toxicity."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "GREEN",
+     "reason": "The patient has superficial scratches/abrasions with mild inflammation that can be managed with home care and routine follow-up.",
+     "relation": "second_lower",
+     "flag": false
+    },
+    "image_path": "exports/images/1ee9b7d4-e68b-4799-b44b-6b05fc26f7f5.jpg",
+    "image_findings": "Category: WOUND\n\nObservations: There are multiple wounds on the arm, appearing to be scratches or abrasions. The wounds are located on the upper arm, on the right side. The wounds are relatively shallow, with visible skin and underlying tissue. There is some redness and swelling around the wounds. The wounds are not actively bleeding, but there is some evidence of healing.\n\nVisual Impression: 1. Scratches/Abrasions — The wounds appear to be superficial scratches or abrasions, likely caused by friction or contact with a rough surface. 2. Mild Inflammation — The redness and swelling around the wounds suggest some mild inflammation.\n\nConfidence: HIGH\nConfidence Basis: The image clearly shows multiple wounds with visible skin and underlying tissue, indicating a superficial injury. The presence of redness and swelling further supports the diagnosis of scratches or abrasions."
+   },
+   "refined": {
+    "triage_level": "YELLOW",
+    "triage_reason": "Ang bata ay stable ang vital signs niya (Heart Rate, SpO2, Temp), kaya hindi siya RED. Pero dahil sa sugat na kumakalat na at may dilaw na discharge, mukhang may secondary bacterial infection na siya. Kailangan siyang makita ng doktor para malaman kung kailangan ba ng antibiotics o deep wound care para hindi lalong kumalat ang impeksiyon.",
+    "top_conditions": [
+     {
+      "rank": 1,
+      "condition": "Acute Cellulitis/Wound Infection",
+      "plain_explanation": "Ito ang pagdami at pagkalat ng bacteria sa ilalim ng skin. Dahil kumakalat ang pamumula at may pus (yellow discharge) na nandoon, ito ang pinaka-suspek. Kailangan ito i-check para ma-isolate kung bacterial ito at kailangan ng antibiotics."
+     },
+     {
+      "rank": 2,
+      "condition": "Tetanus-Prone Wound",
+      "plain_explanation": "Kahit na may bakuna siya, ang mga sugat mula sa labas (abrasions) ay laging may risk ng contamination mula sa kapaligiran (soil, rust, etc.). Kailangan i-assess ang kailangan pang booster o local prophylaxis."
+     },
+     {
+      "rank": 3,
+      "condition": "Impetigo",
+      "plain_explanation": "Ito ay superficial na skin infection na madalas makita sa scratches. Ang yellow/honey-colored discharge at crusting ay karaniwan dito, na karaniwan lang, pero kailangan pa ring i-treat para hindi malala."
+     },
+     {
+      "rank": 4,
+      "condition": "Soft Tissue Injury",
+      "plain_explanation": "Ito ang mismong physical damage sa balat. Ito ang pinagmulan ng infection, at kailangan itong linisin at i-manage nang maayos para hindi ito lumala."
+     },
+     {
+      "rank": 5,
+      "condition": "Foreign Body Reaction",
+      "plain_explanation": "Kailangan ding i-check kung may maliit na debris o matitigas na bagay na nag-iwan sa sugat na pwedeng maging source ng impeksiyon."
+     }
+    ],
+    "followup_questions": [],
+    "soap_summary": {
+     "S": "Ang bata ay sinabing may sugat sa siko na may dilaw na langis (discharge) na nagsimula apat na araw na at kumakalat.",
+     "O": "BP: Not provided | Temp: 37.2 °C | HR: 96 bpm | SpO2: 99%",
+     "A": "Working Dx: Acute Cellulitis/Wound Infection — Spreading erythema and yellow discharge over a superficial abrasion in a 4-day period. R/O Tetanus-Prone Wound — History of superficial scratches, though child was previously vaccinated. R/O Impetigo — Characteristic yellow/honey-colored crusting and discharge suggest a superficial bacterial skin infection.",
+     "P": "YELLOW. Dapat ma-examine ng doktor ang sugat para malaman kung kailangan ng local cleaning, ointment, o oral antibiotics. Watch for: spreading erythema (redness), lymphangitic streaking (red streaks running away from the wound), or fever/systemic symptoms."
+    },
+    "disclaimer": "For BHW reference only. This is not a doctor's diagnosis.",
+    "is_fallback": false,
+    "second_opinion": {
+     "level": "GREEN",
+     "reason": "The patient has superficial scratches/abrasions with mild inflammation and no signs of systemic illness or severe infection.",
+     "relation": "second_lower",
+     "flag": false
+    },
+    "image_path": null,
+    "image_findings": null
+   },
+   "patient": {
+    "id": 7,
+    "shift_id": "c3ebaff3-d0d4-4cc9-b2dd-cedc82251cc6",
+    "timestamp": "2026-12-31T13:22:17.718100",
+    "name": "Gino (sample)",
+    "age": 6,
+    "sex": "M",
+    "address": "Sample only",
+    "bp": null,
+    "temperature": "37.2",
+    "heart_rate": "96",
+    "spo2": "99",
+    "chief_complaint": "May mga sugat na may dilaw na langib sa siko, apat na araw na at kumakalat.",
+    "image_path": "exports/images/1ee9b7d4-e68b-4799-b44b-6b05fc26f7f5.jpg",
+    "image_findings": "Category: WOUND\n\nObservations: There are multiple wounds on the arm, appearing to be scratches or abrasions. The wounds are located on the upper arm, on the right side. The wounds are relatively shallow, with visible skin and underlying tissue. There is some redness and swelling around the wounds. The wounds are not actively bleeding, but there is some evidence of healing.\n\nVisual Impression: 1. Scratches/Abrasions — The wounds appear to be superficial scratches or abrasions, likely caused by friction or contact with a rough surface. 2. Mild Inflammation — The redness and swelling around the wounds suggest some mild inflammation.\n\nConfidence: HIGH\nConfidence Basis: The image clearly shows multiple wounds with visible skin and underlying tissue, indicating a superficial injury. The presence of redness and swelling further supports the diagnosis of scratches or abrasions.",
+    "followup_questions": "[]",
+    "followup_qa": "{\"May kasama po ba sa sugat na malaking foreign object, tulad ng bato o matalim na bagay na na-trap?\": \"Kusa pong lumabas, nagsimula sa maliit na butlig na kinamot.\", \"Bago pa po mangyari ang sugat na iyon, may na-vaccine ba siya laban sa tetanus o ano pa po?\": \"Normal po ang pag-ihi at paglalaro niya.\", \"May kasama rin po ba siyang lagnat (fever) or lumalala ba ang sakit niya (pain) kumpara kahapon?\": \"Kumpleto po ang bakuna niya noong sanggol.\"}",
+    "triage_level": "YELLOW",
+    "triage_reason": "Ang bata ay stable ang vital signs niya (Heart Rate, SpO2, Temp), kaya hindi siya RED. Pero dahil sa sugat na kumakalat na at may dilaw na discharge, mukhang may secondary bacterial infection na siya. Kailangan siyang makita ng doktor para malaman kung kailangan ba ng antibiotics o deep wound care para hindi lalong kumalat ang impeksiyon.",
+    "top_conditions": "[{\"rank\": 1, \"condition\": \"Acute Cellulitis/Wound Infection\", \"plain_explanation\": \"Ito ang pagdami at pagkalat ng bacteria sa ilalim ng skin. Dahil kumakalat ang pamumula at may pus (yellow discharge) na nandoon, ito ang pinaka-suspek. Kailangan ito i-check para ma-isolate kung bacterial ito at kailangan ng antibiotics.\"}, {\"rank\": 2, \"condition\": \"Tetanus-Prone Wound\", \"plain_explanation\": \"Kahit na may bakuna siya, ang mga sugat mula sa labas (abrasions) ay laging may risk ng contamination mula sa kapaligiran (soil, rust, etc.). Kailangan i-assess ang kailangan pang booster o local prophylaxis.\"}, {\"rank\": 3, \"condition\": \"Impetigo\", \"plain_explanation\": \"Ito ay superficial na skin infection na madalas makita sa scratches. Ang yellow/honey-colored discharge at crusting ay karaniwan dito, na karaniwan lang, pero kailangan pa ring i-treat para hindi malala.\"}, {\"rank\": 4, \"condition\": \"Soft Tissue Injury\", \"plain_explanation\": \"Ito ang mismong physical damage sa balat. Ito ang pinagmulan ng infection, at kailangan itong linisin at i-manage nang maayos para hindi ito lumala.\"}, {\"rank\": 5, \"condition\": \"Foreign Body Reaction\", \"plain_explanation\": \"Kailangan ding i-check kung may maliit na debris o matitigas na bagay na nag-iwan sa sugat na pwedeng maging source ng impeksiyon.\"}]",
+    "soap_notes": "{\"S\": \"Ang bata ay sinabing may sugat sa siko na may dilaw na langis (discharge) na nagsimula apat na araw na at kumakalat.\", \"O\": \"BP: Not provided | Temp: 37.2 \\u00b0C | HR: 96 bpm | SpO2: 99%\", \"A\": \"Working Dx: Acute Cellulitis/Wound Infection \\u2014 Spreading erythema and yellow discharge over a superficial abrasion in a 4-day period. R/O Tetanus-Prone Wound \\u2014 History of superficial scratches, though child was previously vaccinated. R/O Impetigo \\u2014 Characteristic yellow/honey-colored crusting and discharge suggest a superficial bacterial skin infection.\", \"P\": \"YELLOW. Dapat ma-examine ng doktor ang sugat para malaman kung kailangan ng local cleaning, ointment, o oral antibiotics. Watch for: spreading erythema (redness), lymphangitic streaking (red streaks running away from the wound), or fever/systemic symptoms.\"}",
+    "status": "Pending",
+    "pdf_path": null
+   }
+  }
+ ],
+ "credits": [
+  "impetigo-01: Evanherk at Dutch Wikipedia (CC BY-SA 3.0) https://commons.wikimedia.org/wiki/File:Impetigo_elbow.jpg"
+ ]
+}

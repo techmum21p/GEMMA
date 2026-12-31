@@ -1,0 +1,12 @@
+*
+!backend
+!frontend
+**/.env
+**/.env.*
+**/*.db
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+backend/exports
+backend/scripts/eval_data/images
+backend/scripts/eval_out
