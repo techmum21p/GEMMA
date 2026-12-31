@@ -7,14 +7,18 @@ GEMMA is an AI-powered triage decision-support PWA built for **Barangay Health W
 
 Built for the **Kaggle × Google DeepMind — Gemma 4 Good Hackathon 2026**.
 
-# Video Demo of the App
-https://www.youtube.com/@GenXAI-21
+## Try It
+
+- **Recorded demo:** https://gemma-demo.vercel.app — sample patients only. It replays outputs generated earlier on a laptop; no model runs while you use it.
+- **Video:** https://www.youtube.com/@GenXAI-21
+
+> **Status:** prototype. Tested on synthetic cases that no clinician has reviewed. Not for unsupervised use with real patients. See [Safety and Evaluation](#safety-and-evaluation).
 
 ---
 
 ## What It Does
 
-A BHW opens GEMMA on their phone or laptop. They enter a patient's chief complaint, optionally take a photo of a visible condition, and within seconds GEMMA outputs:
+A BHW opens GEMMA on their phone or laptop. They enter a patient's chief complaint, optionally take a photo of a visible condition, and GEMMA outputs the following (about 90 seconds per triage on an Apple M4 with 24 GB):
 
 - **Triage level** — RED (refer immediately), YELLOW (needs doctor), or GREEN (BHW can manage)
 - **Top 5 possible conditions** in plain Filipino/Taglish — not medical jargon
@@ -32,15 +36,38 @@ All data stays on the device. No account needed. Works without internet after fi
 | Model | Role |
 |---|---|
 | **Gemma 4 E4B** (`gemma4:e4b`) | Primary clinical reasoning — triage level, SOAP note, differential diagnosis, follow-up questions |
-| **MedGemma 2 E4B** (`medgemma2:e4b`) | Medical image analysis (wounds, rashes, lesions) + physician-facing PDF clinical notes |
+| **MedGemma 2 E4B** (`medgemma2:e4b`) | Second opinion on the triage level + physician-facing PDF clinical notes |
+| **MedGemma 4B** (`medgemma:4b`) | Photo analysis (wounds, rashes, lesions). A hint only: it named the condition in about half of test photos |
 
-Both models run locally via **Ollama** — zero cloud dependency.
+All models run locally via **Ollama** — zero cloud dependency.
 
 ---
 
-### Second opinion
+## Safety and Evaluation
 
-After Gemma 4 sets the triage level, MedGemma 2 independently rates the same patient. If it rates the patient as more urgent, the result screen shows an amber notice with its one-line reason. It never changes the triage level, is skipped if it fails or times out, and adds about 2 s when both models stay loaded in memory (about 17 GB); on machines that cannot hold both, each triage also pays a model reload, which slows the second opinion and the next Gemma 4 call (see the RAM note in the README requirements and troubleshooting sections). In the 56-case evaluation it caught 3 of Gemma 4's 4 misses (2 of 3 RED misses) with 0 false alerts across the 52 cases Gemma 4 got right. This is a single run on cases written by the assistant and reviewed by the product owner (clinician sign-off still pending); it feeds Stage 1a input only (no follow-up answers), and `red-atypical-mi` was missed by both models (both said YELLOW). See `docs/ai_pipeline.md` for details.
+Three layers, and the BHW always decides:
+
+1. **Red-flag rules in the prompt** for stroke, heart attack, diabetes, pregnancy, newborns, poisoning, penetrating wounds and dengue warning signs.
+2. **A code-level check** (`backend/app/services/red_flag_floor.py`) that raises listed danger signs to RED and shows a warning. It never lowers a level.
+3. **A second opinion** from MedGemma 2. A more urgent rating shows an amber notice; it never changes the level.
+
+### Results on 134 synthetic barangay health center cases
+
+| Gemma 4, before the code-level check | Before new prompt rules | After |
+|---|---|---|
+| Agreement with labels | 80% | 87% |
+| Urgent (RED) cases rated too low, of 52 | 15 | 8 |
+| Same, if the BHW follows the second opinion | 9 | 5 |
+
+**Read these with care:**
+- Cases and expected levels were written by an AI assistant and are **not clinician-reviewed**, so this is agreement with provisional labels, not clinical accuracy.
+- The prompt rules were written after seeing these misses. On 24 fresh cases matches went only from 16 to 17.
+- The code-level check catches all remaining misses in the saved results, but its keywords were written from those cases. On reworded danger sentences the first version caught 0 of 20 and the widened version 18 of 20. **No warning does not mean a patient is safe.**
+- Follow-up questions were not part of the evaluation.
+
+Full analysis, every disagreement and raw outputs: [`docs/expanded-eval-report-v2.md`](docs/expanded-eval-report-v2.md). Earlier tests: [`docs/medgemma2-upgrade-results.md`](docs/medgemma2-upgrade-results.md).
+
+---
 
 ## Tech Stack
 
@@ -67,6 +94,19 @@ After Gemma 4 sets the triage level, MedGemma 2 independently rates the same pat
 | OS | Windows 10/11 or macOS 12+ | Linux also works |
 
 MedGemma 2 is distributed under the HAI-DEF Terms of Use.
+
+---
+
+## Run with Docker (macOS / Windows)
+
+Ollama stays installed on your computer so it can use the GPU; only the app runs in the container. Pull the three models first (see below), then from the repo root:
+
+```bash
+docker compose up -d --build     # open http://localhost:8000
+docker compose down              # stop (add -v to erase patient data)
+```
+
+The container accepts connections from this computer only, because the app has no login.
 
 ---
 
@@ -100,7 +140,7 @@ ollama pull medgemma2:e4b
 ollama pull medgemma:4b
 ```
 
-Verify both are ready:
+Verify all three are ready:
 
 ```bash
 ollama list
@@ -193,7 +233,7 @@ ollama pull medgemma2:e4b
 ollama pull medgemma:4b
 ```
 
-Verify both are ready:
+Verify all three are ready:
 
 ```powershell
 ollama list
@@ -261,6 +301,8 @@ Open [http://localhost:8000](http://localhost:8000) in your browser.
 ## Connecting a Mobile Phone (Android Chrome)
 
 GEMMA is a Progressive Web App (PWA) designed to be used on-site by BHWs on their phones. You can connect any Android device on the same network as the laptop running GEMMA.
+
+> **Not yet tested on a real Android phone.** Chrome only allows the live camera, the service worker and app installation on HTTPS or `localhost`, so over a plain `http://<ip>` address expect the page to work but not those features. The Docker setup does not accept phone connections.
 
 ### Option A — Same WiFi Network
 
@@ -408,6 +450,8 @@ The backend exposes a REST API at `http://localhost:8000/api/`. Interactive docs
 | `GET` | `/api/export/pdf/{patient_id}` | Generate and download handoff PDF |
 | `GET` | `/health` | Health check |
 
+Triage responses include `safety_flags`, a list of danger signs found by the code-level check. When it is not empty, `triage_level` is `RED`.
+
 ---
 
 ## Generated Files
@@ -498,6 +542,8 @@ GEMMA/
 │   │   ├── services/
 │   │   │   ├── triage_service.py       ← Gemma 4 pipeline (Stages 1a, 2a)
 │   │   │   ├── image_service.py        ← MedGemma Stage 0 image analysis
+│   │   │   ├── red_flag_floor.py       ← code-level danger-sign check
+│   │   │   ├── second_opinion_service.py ← MedGemma 2 second opinion
 │   │   │   ├── medgemma_enrichment_service.py  ← MedGemma PDF enrichment
 │   │   │   ├── enrichment_cache.py     ← background prefetch + cache
 │   │   │   ├── ollama_lock.py          ← asyncio semaphore for Ollama
@@ -508,7 +554,11 @@ GEMMA/
 │   │       ├── triage_prompt.py        ← Gemma 4 system + user prompts
 │   │       └── image_prompt.py         ← MedGemma image prompt
 │   ├── models/schemas.py               ← Pydantic request/response schemas
+│   ├── scripts/                        ← evaluation cases, runners and reports
+│   ├── tests/
 │   └── exports/                        ← generated PDFs, Excel, images (gitignored)
+├── demo/                               ← recorded static demo (see demo/README.md)
+├── Dockerfile, docker-compose.yml
 ├── frontend/
 │   ├── templates/index.html            ← single-page PWA (all screens)
 │   └── static/
@@ -520,8 +570,23 @@ GEMMA/
 │       ├── manifest.json               ← PWA manifest
 │       └── icons/                      ← app icons (192px, 512px)
 └── docs/
-    ├── kaggle_writeup.md               ← hackathon technical write-up
+    ├── kaggle-writeup.md               ← hackathon technical write-up
+    ├── expanded-eval-report-v2.md      ← 134-case evaluation and analysis
+    ├── medgemma2-upgrade-results.md
+    ├── eval-evidence/                  ← raw evaluation outputs
     └── ai_pipeline.md                  ← detailed AI pipeline documentation
+```
+
+---
+
+## Development
+
+From `backend/`, with your virtual environment active:
+
+```bash
+pip install pytest pytest-asyncio ruff
+pytest -q tests
+python -m scripts.eval_floor        # needs saved results in scripts/eval_out/
 ```
 
 ---
@@ -547,4 +612,4 @@ GEMMA/
 ---
 
 *GEMMA — Guided Emergency & Medical Management Assistant*
-*Built with Gemma 4 E4B + MedGemma 2 E4B via Ollama*
+*Built with Gemma 4 E4B, MedGemma 2 E4B and MedGemma 4B via Ollama*
