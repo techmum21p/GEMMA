@@ -19,12 +19,13 @@ handler to stream as a file download or email attachment.
 import json
 import logging
 from collections import Counter
-from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
 from openpyxl.styles import PatternFill, Font, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
+
+from app.core.time import local_now, to_local
 
 logger = logging.getLogger(__name__)
 
@@ -46,7 +47,7 @@ def generate_excel_report(shift: dict, patients: list[dict]) -> str:
     ExcelWriter, then applies openpyxl styling (navy headers, triage colour
     fills, column widths, text wrapping).
     """
-    ts = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
+    ts = local_now().strftime("%Y%m%d_%H%M%S")
     safe_name = shift.get("bhw_name", "BHW").replace(" ", "_")
     file_path = EXPORT_DIR / f"shift_{safe_name}_{ts}.xlsx"
 
@@ -68,7 +69,7 @@ def generate_excel_report(shift: dict, patients: list[dict]) -> str:
 
         timestamp = p.get("timestamp", "")
         if hasattr(timestamp, "strftime"):
-            time_str = timestamp.strftime("%Y-%m-%d %H:%M")
+            time_str = to_local(timestamp).strftime("%Y-%m-%d %H:%M")
         else:
             time_str = str(timestamp)[:16]
 
@@ -113,11 +114,11 @@ def generate_excel_report(shift: dict, patients: list[dict]) -> str:
     start_time = shift.get("start_time", "")
     end_time = shift.get("end_time", "")
     if hasattr(start_time, "strftime"):
-        start_str = start_time.strftime("%Y-%m-%d %H:%M")
+        start_str = to_local(start_time).strftime("%Y-%m-%d %H:%M")
     else:
         start_str = str(start_time)[:16]
     if end_time and hasattr(end_time, "strftime"):
-        end_str = end_time.strftime("%Y-%m-%d %H:%M")
+        end_str = to_local(end_time).strftime("%Y-%m-%d %H:%M")
     elif end_time:
         end_str = str(end_time)[:16]
     else:

@@ -32,6 +32,7 @@ class Settings(BaseSettings):
 
     APP_HOST: str = "0.0.0.0"
     APP_PORT: int = 8000
+    APP_TIMEZONE: str = "Asia/Manila"  # times shown in the app and reports
 
 
 settings = Settings()

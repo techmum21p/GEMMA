@@ -119,7 +119,7 @@
    "patient": {
     "id": 1,
     "shift_id": "c3ebaff3-d0d4-4cc9-b2dd-cedc82251cc6",
-    "timestamp": "2026-12-31T13:06:21.098898",
+    "timestamp": "2026-12-31T13:06:21.098898Z",
     "name": "Ana (sample)",
     "age": 24,
     "sex": "F",
@@ -260,7 +260,7 @@
    "patient": {
     "id": 2,
     "shift_id": "c3ebaff3-d0d4-4cc9-b2dd-cedc82251cc6",
-    "timestamp": "2026-12-31T13:08:33.878887",
+    "timestamp": "2026-12-31T13:08:33.878887Z",
     "name": "Ben (sample)",
     "age": 53,
     "sex": "M",
@@ -401,7 +401,7 @@
    "patient": {
     "id": 3,
     "shift_id": "c3ebaff3-d0d4-4cc9-b2dd-cedc82251cc6",
-    "timestamp": "2026-12-31T13:10:35.362098",
+    "timestamp": "2026-12-31T13:10:35.362098Z",
     "name": "Carla (sample)",
     "age": 34,
     "sex": "F",
@@ -542,7 +542,7 @@
    "patient": {
     "id": 4,
     "shift_id": "c3ebaff3-d0d4-4cc9-b2dd-cedc82251cc6",
-    "timestamp": "2026-12-31T13:12:41.630911",
+    "timestamp": "2026-12-31T13:12:41.630911Z",
     "name": "Dado (sample)",
     "age": 55,
     "sex": "M",
@@ -683,7 +683,7 @@
    "patient": {
     "id": 5,
     "shift_id": "c3ebaff3-d0d4-4cc9-b2dd-cedc82251cc6",
-    "timestamp": "2026-12-31T13:14:50.137822",
+    "timestamp": "2026-12-31T13:14:50.137822Z",
     "name": "Ester (sample)",
     "age": 67,
     "sex": "F",
@@ -824,7 +824,7 @@
    "patient": {
     "id": 6,
     "shift_id": "c3ebaff3-d0d4-4cc9-b2dd-cedc82251cc6",
-    "timestamp": "2026-12-31T13:17:08.206214",
+    "timestamp": "2026-12-31T13:17:08.206214Z",
     "name": "Fely (sample)",
     "age": 58,
     "sex": "M",

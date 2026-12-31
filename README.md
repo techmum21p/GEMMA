@@ -491,6 +491,7 @@ All settings are in `backend/.env`. See `backend/.env.example` for the full temp
 | `GEMMA_MODEL` | `gemma4:e4b` | Primary reasoning model |
 | `MEDGEMMA_MODEL` | `medgemma2:e4b` | Image analysis + PDF enrichment model |
 | `MEDGEMMA_IMAGE_MODEL` | `medgemma:4b` | Model for image analysis only. Kept on the older model because MedGemma 2 scored lower on our 20-photo comparison; set empty to use `MEDGEMMA_MODEL` |
+| `APP_TIMEZONE` | `Asia/Manila` | Time zone for times shown in reports and for the shift date. Times are stored in UTC |
 | `DATABASE_URL` | `sqlite+aiosqlite:///./gemma.db` | SQLite database path |
 | `APP_HOST` | `0.0.0.0` | Server bind host (`0.0.0.0` allows LAN/hotspot access) |
 | `APP_PORT` | `8000` | Server port |

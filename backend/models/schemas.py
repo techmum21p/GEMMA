@@ -15,13 +15,23 @@ amber banner and a RED/YELLOW/GREEN selector when this flag is True.
 from __future__ import annotations
 
 import json
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 from typing import Any
 
-from pydantic import BaseModel, field_validator
+from typing import Annotated
+
+from pydantic import AfterValidator, BaseModel, field_validator
 
 
 # ── Triage ────────────────────────────────────────────────────────────────────
+
+def _mark_utc(value: datetime) -> datetime:
+    """Stored times are naive UTC; say so, or the browser reads them as local."""
+    return value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+
+
+UtcDatetime = Annotated[datetime, AfterValidator(_mark_utc)]
+
 
 class TriageRequest(BaseModel):
     chief_complaint: str
@@ -100,7 +110,7 @@ class PatientStatusUpdate(BaseModel):
 class PatientOut(BaseModel):
     id: int
     shift_id: str
-    timestamp: datetime
+    timestamp: UtcDatetime
     name: str | None
     age: int | None
     sex: str | None
@@ -135,8 +145,8 @@ class ShiftOut(BaseModel):
     id: str
     bhw_name: str
     date: date
-    start_time: datetime
-    end_time: datetime | None
+    start_time: UtcDatetime
+    end_time: UtcDatetime | None
     coordinator_email: str
 
     model_config = {"from_attributes": True}

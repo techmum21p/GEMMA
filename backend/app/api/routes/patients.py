@@ -14,12 +14,12 @@ passed in from the frontend state and persisted as-is.
 """
 import json
 import logging
-from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.time import utc_now
 from app.db.database import get_db
 from app.db.models import Patient
 from models.schemas import PatientCreate, PatientOut, PatientStatusUpdate
@@ -35,7 +35,7 @@ async def create_patient(payload: PatientCreate, db: AsyncSession = Depends(get_
     """Persist a triaged patient to the database; initial status is Pending."""
     patient = Patient(
         shift_id=payload.shift_id,
-        timestamp=datetime.utcnow(),
+        timestamp=utc_now(),
         name=payload.name,
         age=payload.age,
         sex=payload.sex,

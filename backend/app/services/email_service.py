@@ -12,14 +12,20 @@ offline and only phones home when the BHW explicitly triggers the send.
 """
 import logging
 import smtplib
+from datetime import datetime
 from email.mime.application import MIMEApplication
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
 
 from app.core.config import settings
+from app.core.time import to_local
 
 logger = logging.getLogger(__name__)
+
+
+def _format_time(value: object) -> str:
+    return to_local(value).strftime("%Y-%m-%d %H:%M") if isinstance(value, datetime) else "N/A"
 
 
 def _build_body(shift: dict, patients: list[dict]) -> str:
@@ -39,8 +45,8 @@ Narito ang shift report mula sa GEMMA — Guided Emergency & Medical Management 
 === SHIFT SUMMARY ===
 BHW: {shift.get('bhw_name', '')}
 Petsa: {shift.get('date', '')}
-Simula ng Shift: {start_time}
-Katapusan ng Shift: {end_time}
+Simula ng Shift: {_format_time(start_time)}
+Katapusan ng Shift: {_format_time(end_time)}
 
 === BILANG NG PASYENTE ===
 Kabuuan: {total}
