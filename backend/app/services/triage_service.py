@@ -34,6 +34,7 @@ import time
 
 import httpx
 
+from app.services.red_flag_floor import apply_red_flag_floor
 from app.core.config import settings
 from app.services import ollama_lock
 from app.prompts.triage_prompt import (
@@ -442,8 +443,10 @@ async def run_triage(patient_data: dict) -> dict:
     stage = "Stage 2a (refined)" if patient_data.get("followup_answers") else "Stage 1a (initial)"
     logger.info(f"  ▶ run_triage called → routing to {stage}")
     if patient_data.get("followup_answers"):
-        return await _run_refined_triage(patient_data)
-    return await _run_initial_triage(patient_data)
+        result = await _run_refined_triage(patient_data)
+    else:
+        result = await _run_initial_triage(patient_data)
+    return apply_red_flag_floor(patient_data, result)
 
 
 async def run_fallback_stress_test(patient_data: dict) -> dict:

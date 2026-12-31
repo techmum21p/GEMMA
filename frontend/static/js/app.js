@@ -324,9 +324,18 @@ function renderSecondOpinion(result, prefix = '') {
   notice.classList.toggle('flex', show);
 }
 
+function renderSafetyFlags(result, prefix = '') {
+  const notice = document.getElementById(`${prefix}safety-flag-notice`);
+  if (!notice) return;
+  const flags = (result && result.safety_flags) || [];
+  document.getElementById(`${prefix}safety-flag-list`).textContent = flags.join(', ');
+  notice.classList.toggle('hidden', flags.length === 0);
+}
+
 function renderTriageResult(result) {
   const isFallback = result.is_fallback === true;
   renderSecondOpinion(result);
+  renderSafetyFlags(result);
 
   const fallbackBanner = document.getElementById('fallback-banner');
   const aiContent = document.getElementById('ai-result-content');
@@ -344,7 +353,10 @@ function renderTriageResult(result) {
     btnSave.textContent = isFallback ? '💾 Save with Manual Level' : '✅ Skip & Save Patient';
   }
 
-  if (isFallback) return;
+  if (isFallback) {
+    if (result.safety_flags?.length) selectManualLevel('RED');
+    return;
+  }
 
   // Render chief complaint as bullet list
   const complaintEl = document.getElementById('result-complaint-list');
@@ -517,6 +529,7 @@ async function proceedToSummary() {
   }
 
   renderSecondOpinion(result, 'summary-');
+  renderSafetyFlags(result, 'summary-');
 
   const soap = result.soap_summary || {};
   document.getElementById('soap-s').textContent = soap.S || '';
@@ -779,6 +792,8 @@ function clearIntakeForm() {
   state.manualTriageLevel = null;
   renderSecondOpinion(null);
   renderSecondOpinion(null, 'summary-');
+  renderSafetyFlags(null);
+  renderSafetyFlags(null, 'summary-');
   document.getElementById('image-findings-card').classList.add('hidden');
 }
 
